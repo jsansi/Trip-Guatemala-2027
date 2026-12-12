@@ -38,7 +38,7 @@ const PENDING = [
   { t: "¿En cuál carro van Jenny y Milton?", done: false },
   { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
-  { t: "¿Última noche en Antigua? Depende de la hora del vuelo de regreso de Ariel", done: false, go: "#votar", cta: "Votar" },
+  { t: "Antigua (lo pidió Ariel): ¿dormir allá el domingo o pasar el lunes? Depende del vuelo de regreso", done: false, go: "#votar", cta: "Votar" },
   { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
   { t: "Presupuesto por pareja", done: false },
   { t: "¿Se une más gente?", done: false }
@@ -76,7 +76,7 @@ const LODGING = {
       pros: ["Piscina temperada y jacuzzi.", "La más barata.", "En Panajachel."],
       cons: ["Al revisarla decía «Fechas no disponibles».", "Piscina y jacuzzi compartidos con otras villas.", "4 camas en 3 cuartos: alguna pareja podría quedar en camas separadas."] }
   ],
-  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
+  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Si eligen dormir en Antigua el domingo (opción A), la casa del lago sería solo 2 noches (15–17 ene) y habría que buscar algo en Antigua para el 17. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
 };
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.
@@ -111,16 +111,15 @@ const DAYS = [
     ]
   },
   {
-    date: "2027-01-17", dow: "Dom", title: "Un pueblo en lancha, sin correr",
+    date: "2027-01-17", dow: "Dom", title: "San Juan La Laguna (y quizá Antigua)",
     places: ["panajachel", "san-juan", "panajachel"],
     ask: "¿Qué hacemos y dónde almorzamos en San Juan La Laguna?",
     ev: [
-      ["Sin alarma", "Desayuno tarde", "Después de la noche de baile.", ["rest"]],
-      ["10:00", "Lancha a San Juan La Laguna", "Q25 por persona en lancha pública; pregunten el precio antes de subir. Solo efectivo.", []],
-      ["10:45", "Pasear San Juan", "Murales, cooperativas de tejido y chocolate. Almorzar allá.", []],
-      ["Antes de las 2:30 pm", "Regreso a Panajachel", "En la tarde el lago se pone picado: no esperen la última lancha.", ["warn"]],
-      ["Tarde", "Piscina y atardecer en la casa", "", ["rest"]],
-      ["Noche", "Última cena juntos", "Si el vuelo de Ariel es temprano el lunes: dormir en Antigua (a ~1 h del aeropuerto).", ["tbd"]]
+      ["9:00", "Desayuno y lancha a San Juan La Laguna", "Lo pidió Ariel. Q25 por persona en lancha pública; pregunten el precio antes de subir. Solo efectivo.", []],
+      ["9:45", "Pasear San Juan", "Murales, cooperativas de tejido y chocolate.", []],
+      ["12:30", "Regreso a Panajachel y almuerzo", "En la tarde el lago se pone picado: mejor volver antes del mediodía.", ["warn"]],
+      ["Opción A · 2:00 pm", "Manejar a Antigua y dormir allá", "Unos 2.5–3 h por Sololá y Chimaltenango; llegar antes de que oscurezca (~6 pm). En la noche: salsa en Las Palmas (jueves y domingo, 9 pm). El lunes quedan a ~1 h del aeropuerto.", ["tbd", "warn"]],
+      ["Opción B · tarde", "Quedarse en el lago: piscina y última cena", "Antigua se visita de paso el lunes (ver Lunes).", ["rest", "tbd"]]
     ]
   },
   {
@@ -129,9 +128,10 @@ const DAYS = [
     road: { label: "Hacia Sololá · CA-1", dir: "out" },
     ask: "¿A qué hora salimos del lago para llegar a tiempo al aeropuerto?",
     ev: [
-      ["Según el vuelo", "Desayuno y salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
+      ["Opción A", "Mañana en Antigua", "Ya durmieron allá: caminar el centro, desayunar y salir al aeropuerto (~1 h).", ["tbd"]],
+      ["Opción B", "Salir del lago temprano y parar en Antigua", "Lago → Antigua 2.5–3 h, 2–3 h de paseo, Antigua → aeropuerto ~1 h. Solo sirve si el vuelo de Ariel es en la tarde o noche.", ["tbd", "warn"]],
       ["Por confirmar", "Dejar a Ariel en La Aurora", "Llegar 3 h antes de un vuelo internacional.", ["tbd"]],
-      ["Tarde", "Frontera y casa", "Cruzar con luz de día.", ["warn"]]
+      ["Tarde", "Frontera y casa", "Cruzar con luz de día. Desde Antigua o el aeropuerto a San Cristóbal: pasar por Ciudad de Guatemala, evitar la hora pico (4–6 pm).", ["warn"]]
     ]
   }
 ];
@@ -280,7 +280,8 @@ const VOTES = [
   { id: "sanjuan", t: "Lancha a San Juan el domingo" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en la Nariz del Indio (4 am, con guía)" },
-  { id: "antigua", t: "Última noche en Antigua" },
+  { id: "antigua-a", t: "Antigua opción A: dormir allá el domingo (lago solo 2 noches)" },
+  { id: "antigua-b", t: "Antigua opción B: de paso el lunes, antes del aeropuerto" },
   { id: "kayak", t: "Kayak en el lago" },
   { id: "sanpedro-noche", t: "Noche de fiesta en San Pedro" }
 ];
