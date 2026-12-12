@@ -16,32 +16,59 @@ const TRIP = {
   fallbackRateNote: "Banguat, marzo 2026"
 };
 
-/* Viajeros: agrega o quita personas aquí. color = su color fijo */
+/* Viajeros: agrega o quita personas aquí. color = su color fijo.
+   couple = pareja (las cuentas se cuadran por pareja). car = en qué auto va (null = por definir) */
 const PEOPLE = [
-  { id: "jaime",  name: "Jaime",  color: "#E0A100", from: "Santa Tecla",   car: "bt50" },
-  { id: "ariel",  name: "Ariel",  color: "#D2557A", from: "Richmond (vuela a La Aurora)", car: "bt50" },
-  { id: "angel",  name: "Angel",  color: "#2E8B57", from: "Santa Tecla",   car: "cx30" },
-  { id: "nicole", name: "Nicole", color: "#7AA63A", from: "Santa Tecla",   car: "cx30" },
-  { id: "jenny",  name: "Jenny",  color: "#2F7FC1", from: "Chalatenango",  car: null },
-  { id: "milton", name: "Milton", color: "#1F4E8C", from: "Chalatenango",  car: null }
+  { id: "jaime",  name: "Jaime",  color: "#E0A100", from: "Santa Tecla",   car: "bt50", couple: "jaime-ariel" },
+  { id: "ariel",  name: "Ariel",  color: "#D2557A", from: "Richmond (vuela a La Aurora)", car: "bt50", couple: "jaime-ariel" },
+  { id: "angel",  name: "Angel",  color: "#2E8B57", from: "Santa Tecla",   car: "cx30", couple: "angel-nicole" },
+  { id: "nicole", name: "Nicole", color: "#7AA63A", from: "Santa Tecla",   car: "cx30", couple: "angel-nicole" },
+  { id: "jenny",  name: "Jenny",  color: "#2F7FC1", from: "Chalatenango",  car: null, couple: "jenny-milton" },
+  { id: "milton", name: "Milton", color: "#1F4E8C", from: "Chalatenango",  car: null, couple: "jenny-milton" }
 ];
 
 const CARS = [
-  { id: "bt50", name: "BT-50 2008", driver: "Jaime", seats: 5, note: "Recoge y deja a Ariel en el aeropuerto. Carga del palangana tapada y con candado.", status: "confirmado" },
-  { id: "cx30", name: "CX-30 2021", driver: "Angel", seats: 5, note: "Segundo auto, aún sin confirmar.", status: "pendiente" }
+  { id: "bt50", name: "BT-50 2008", driver: "Jaime", seats: 5, note: "Es de Jaime. Recoge y deja a Ariel en el aeropuerto. Carga del palangana tapada y con candado.", status: "confirmado" },
+  { id: "cx30", name: "CX-30 2021", driver: "Angel", seats: 5, note: "Es de Angel.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva */
 const PENDING = [
   { t: "Boleto de Ariel (Richmond → La Aurora): número de vuelo y horarios de llegada y salida", done: false },
-  { t: "Confirmar si van 1 o 2 autos y quién viaja en cuál", done: false },
+  { t: "¿En cuál auto van Jenny y Milton?", done: false },
   { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
-  { t: "Hospedaje en el lago (zona y reserva)", done: false },
+  { t: "Hospedaje: acceso al lago, piscina y 3 habitaciones (una por pareja)", done: false },
   { t: "¿Última noche en Antigua? Depende de la hora del vuelo de regreso de Ariel", done: false },
-  { t: "Carta poder notariada si alguno maneja un carro que no está a su nombre", done: false },
+  { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
   { t: "Presupuesto por pareja", done: false },
   { t: "¿Se une más gente?", done: false }
 ];
+
+/* Tipos de gasto (para ver en qué se va el dinero) */
+const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y entradas", "Fiesta", "Frontera y peajes", "Otros"];
+
+/* Hospedaje: lo que buscamos y opciones para revisar.
+   Precios = "desde" en sitios de reserva, fecha desconocida o enero 2026: confirmar para nuestras fechas. */
+const LODGING = {
+  status: "Aún buscando. 3 habitaciones, una por pareja, 15–18 ene (3 noches).",
+  wants: [
+    "Acceso directo al lago.",
+    "Piscina. En enero el agua de una piscina normal está fría (noches de ~12 °C): mejor si es temperada o tiene jacuzzi. Preguntar al reservar.",
+    "Tres habitaciones privadas, una por pareja.",
+    "Parqueo para la BT-50 y la CX-30.",
+    "Ideal en Panajachel o cerca: ahí salen las lanchas y hay restaurantes, y se llega en carro."
+  ],
+  options: [
+    { name: "Hotel Atitlán", town: "Panajachel · orilla del lago", what: "Piscina al aire libre y jacuzzi, jardines junto al lago. Un listado dice piscina climatizada: confirmar. La piscina cierra a las 6 pm.", price: "~$255", unit: "noche (ene 2026)" },
+    { name: "Hotel Jardines del Lago", town: "Panajachel · orilla del lago", what: "Playa privada, piscina al aire libre y restaurante. Calefacción de piscina: Dato no disponible.", price: null, unit: "" },
+    { name: "Porta Hotel del Lago", town: "Panajachel · a 3–5 min del lago", what: "Piscina al aire libre, jacuzzi, sauna y gimnasio. No está a la orilla.", price: "desde $187", unit: "noche" },
+    { name: "Posada de Don Rodrigo", town: "Panajachel · Calle Santander, junto al lago", what: "Hotel con vista al lago. Piscina: confirmar.", price: "~$165", unit: "noche" },
+    { name: "Hotel Villa Santa Catarina", town: "Santa Catarina Palopó · orilla del lago", what: "Dos piscinas al aire libre frente al lago. A unos 15 min en carro de Panajachel.", price: "$71–337", unit: "noche (varía mucho)" },
+    { name: "Tzam Poc Resort", town: "Santa Catarina Palopó · a 1 min del lago", what: "Piscina al aire libre.", price: null, unit: "" },
+    { name: "Casa Palopó", town: "Santa Catarina Palopó · ladera", what: "Lujo, piscina temperada (según Mr & Mrs Smith). Piscina abierta 9 am–6 pm.", price: "desde $434", unit: "noche" }
+  ],
+  note: "Precios tomados de Expedia, Travelocity, Booking, Hotels.com y Mr & Mrs Smith. Son referencias por habitación y cambian por fecha: cotizar 3 habitaciones para el 15–18 ene."
+};
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.
    places = paradas en orden (se dibuja la ruta de lancha). road = tramo en carro hacia/desde el norte.
@@ -249,5 +276,8 @@ const SOURCES = [
   ["Lonely Planet: vida nocturna en el lago Atitlán", "https://www.lonelyplanet.com/guatemala/the-highlands-lago-de-atitlan/nightlife"],
   ["Fodor's: bares en Panajachel", "https://www.fodors.com/world/mexico-and-central-america/guatemala/the-highlands/places/panajachel/things-to-do/nightlife"],
   ["SalsaVida: Las Palmas Antigua", "https://salsavida.com/event/guatemala/antigua-guatemala/thursday-sunday-salsa-bachata-party-at-las-palmas-antigua/"],
-  ["ASISTUR 1500", "https://livinginguatemala.com/guides/asistur-1500-tourist-assistance-guatemala/"]
+  ["ASISTUR 1500", "https://livinginguatemala.com/guides/asistur-1500-tourist-assistance-guatemala/"],
+  ["Hoteles en Panajachel con piscina (Booking)", "https://www.booking.com/pool/city/gt/panajachel-gt.html"],
+  ["Hotel Villa Santa Catarina (Hotels.com)", "https://hu.hotels.com/ho360570"],
+  ["Casa Palopó (Mr & Mrs Smith)", "https://www.mrandmrssmith.com/luxury-hotels/casa-palopo"]
 ];

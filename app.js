@@ -129,6 +129,11 @@
   function renderLake() {
     $("#places").innerHTML = Object.entries(PLACES).map(([id, p]) => `<li data-id="${id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></li>`).join("");
     $("#route").innerHTML = ROUTE.map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r.note)}</span></li>`).join("");
+    $("#lodge-status").textContent = LODGING.status;
+    $("#lodge-wants").innerHTML = LODGING.wants.map((w) => `<li>${esc(w)}</li>`).join("");
+    $("#lodge").innerHTML = LODGING.options.map((o) => `<li><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small><p>${esc(o.what)}</p></div>
+      <span class="lvl">${o.price ? esc(o.price) : ""}<small>${o.price ? esc(o.unit) : "Precio: " + NA}</small></span></li>`).join("");
+    $("#lodge-note").textContent = LODGING.note;
     $("#border-docs").innerHTML = BORDER.docs.map((d) => `<li>${esc(d)}</li>`).join("");
     $("#border-tips").innerHTML = BORDER.tips.map((d) => `<li>${esc(d)}</li>`).join("");
     $("#border-note").textContent = BORDER.note;
@@ -195,18 +200,35 @@
   }
 
   /* ---------- Gastos compartidos ---------- */
+  /* Cada gasto: {desc, cat, amt, cur, rate, payer, split[]}.
+     Cada transferencia (reembolso): {type:"transfer", from, to, usd}.
+     Las cuentas se pueden ver por persona o por pareja (PEOPLE[].couple). */
   let exp = store.get("exp", []);
+  let byCouple = store.get("byCouple", true);
   const saveExp = () => { store.set("exp", exp); renderExp(); };
-  function toUSD(e) { return e.cur === "usd" ? e.amt : e.amt / R(); }
+  // Usa la tasa guardada al anotar el gasto, para que el total no cambie con la tasa del día
+  function toUSD(e) { return e.type === "transfer" ? e.usd : e.cur === "usd" ? e.amt : e.amt / (e.rate || R()); }
+  const isTransfer = (e) => e.type === "transfer";
+  const couples = () => [...new Set(PEOPLE.map((p) => p.couple || p.id))];
+  const coupleOf = (id) => (person(id) || {}).couple || id;
+  const members = (cid) => PEOPLE.filter((p) => (p.couple || p.id) === cid);
+  const unitName = (u) => byCouple ? members(u).map((p) => p.name).join(" y ") : (person(u) || {}).name || "?";
+  const unitDots = (u) => (byCouple ? members(u) : [person(u)]).filter(Boolean).map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join(byCouple ? '<span class="amp">y</span>' : "");
   function balances() {
     const b = Object.fromEntries(PEOPLE.map((p) => [p.id, 0]));
     exp.forEach((e) => {
+      if (isTransfer(e)) { if (b[e.from] != null) b[e.from] += e.usd; if (b[e.to] != null) b[e.to] -= e.usd; return; }
       const usd = toUSD(e), share = usd / e.split.length;
       if (b[e.payer] != null) b[e.payer] += usd;
       e.split.forEach((id) => { if (b[id] != null) b[id] -= share; });
     });
-    return b;
+    if (!byCouple) return b;
+    const c = {};
+    Object.entries(b).forEach(([id, v]) => { const k = coupleOf(id); c[k] = (c[k] || 0) + v; });
+    return c;
   }
+  // Para registrar una transferencia entre parejas, se apunta a la primera persona de cada pareja
+  const unitPerson = (u) => (byCouple ? members(u)[0].id : u);
   function settle(b) {
     const cred = [], debt = [];
     Object.entries(b).forEach(([id, v]) => { if (v > 0.01) cred.push([id, v]); else if (v < -0.01) debt.push([id, -v]); });
@@ -220,27 +242,61 @@
     }
     return out;
   }
+  function splitLabel(split) {
+    if (split.length === PEOPLE.length) return "todos";
+    const cs = couples().filter((c) => members(c).every((p) => split.includes(p.id)));
+    if (cs.length && cs.reduce((n, c) => n + members(c).length, 0) === split.length) return cs.map((c) => members(c).map((p) => p.name).join(" y ")).join(" + ");
+    return split.map((id) => person(id)?.name).join(", ");
+  }
   function renderExp() {
-    const total = exp.reduce((s, e) => s + toUSD(e), 0);
+    const spent = exp.filter((e) => !isTransfer(e));
+    const total = spent.reduce((s, e) => s + toUSD(e), 0);
     $("#exp-total").textContent = fmt(total, "usd");
     $("#exp-total-q").textContent = "≈ " + fmt(total * R(), "gtq");
     $("#tile-exp").textContent = fmt(total, "usd");
+    // Total por categoría
+    const cats = {};
+    spent.forEach((e) => { const k = e.cat || "Otros"; cats[k] = (cats[k] || 0) + toUSD(e); });
+    $("#exp-cats").innerHTML = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span>${esc(k)}</span><b>${fmt(v, "usd")}</b></li>`).join("");
     $("#exp-list").innerHTML = exp.length ? exp.map((e, i) => {
+      if (isTransfer(e)) {
+        const f = person(e.from), t = person(e.to);
+        return `<li class="tr"><span class="dot" style="--c:${f.color}">${esc(f.name)}</span>
+          <div class="exp-d"><b>Transferencia a ${esc(t.name)}</b><small>Reembolso registrado</small></div>
+          <span class="exp-a">${fmt(e.usd, "usd")}</span>
+          <button class="icon-btn" data-del="${i}" aria-label="Borrar transferencia a ${esc(t.name)}">${icon("x")}</button></li>`;
+      }
       const p = person(e.payer);
       return `<li><span class="dot" style="--c:${p ? p.color : "#999"}">${esc(p ? p.name : "?")}</span>
-        <div class="exp-d"><b>${esc(e.desc)}</b><small>Entre ${e.split.length === PEOPLE.length ? "todos" : e.split.map((id) => esc(person(id)?.name)).join(", ")}</small></div>
+        <div class="exp-d"><b>${esc(e.desc)}</b><small>${e.cat ? esc(e.cat) + " · " : ""}entre ${esc(splitLabel(e.split))}</small></div>
         <span class="exp-a">${fmt(e.amt, e.cur)}</span>
         <button class="icon-btn" data-del="${i}" aria-label="Borrar gasto ${esc(e.desc)}">${icon("x")}</button></li>`;
     }).join("") : `<li class="empty">Todavía no hay gastos. Agreguen el primero abajo.</li>`;
     $$("#exp-list [data-del]").forEach((b) => b.addEventListener("click", () => { exp.splice(+b.dataset.del, 1); saveExp(); }));
+    $$("#exp-mode button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.m === "pareja") === byCouple)));
     const s = settle(balances());
-    $("#exp-settle").innerHTML = s.length ? s.map(([d, c, m]) =>
-      `<li><span class="dot" style="--c:${person(d).color}">${esc(person(d).name)}</span> le debe <b>${fmt(m, "usd")}</b> <small>(${fmt(m * R(), "gtq")})</small> a <span class="dot" style="--c:${person(c).color}">${esc(person(c).name)}</span></li>`
+    $("#exp-settle").innerHTML = s.length ? s.map(([d, c, m], i) =>
+      `<li><div class="st-t">${unitDots(d)} <span>le ${byCouple && members(d).length > 1 ? "deben" : "debe"}</span> <b>${fmt(m, "usd")}</b> <small>(${fmt(m * R(), "gtq")})</small> <span>a</span> ${unitDots(c)}</div>
+        <button type="button" class="btn btn-done" data-st="${i}">Ya transfirió</button></li>`
     ).join("") : `<li class="empty">Todos están a mano.</li>`;
+    $$("#exp-settle [data-st]").forEach((b) => b.addEventListener("click", () => {
+      const [d, c, m] = s[+b.dataset.st];
+      exp.push({ type: "transfer", from: unitPerson(d), to: unitPerson(c), usd: Math.round(m * 100) / 100, t: Date.now() });
+      saveExp();
+    }));
   }
+  function setSplit(ids) { $$("#exp-split input").forEach((i) => (i.checked = ids.includes(i.value))); }
   function initExp() {
     $("#exp-payer").innerHTML = PEOPLE.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+    $("#exp-cat").innerHTML = EXPENSE_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
     $("#exp-split").innerHTML = PEOPLE.map((p) => `<label class="chk"><input type="checkbox" value="${p.id}" checked><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></label>`).join("");
+    // Atajos para dividir: todos, una pareja o los de un carro
+    const quick = [["Todos", PEOPLE.map((p) => p.id)]]
+      .concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id)]))
+      .concat(CARS.map((c) => [c.name.split(" ")[0], PEOPLE.filter((p) => p.car === c.id).map((p) => p.id)]).filter(([, ids]) => ids.length));
+    $("#exp-quick").innerHTML = quick.map(([l], i) => `<button type="button" data-q="${i}">${esc(l)}</button>`).join("");
+    $$("#exp-quick button").forEach((b) => b.addEventListener("click", () => setSplit(quick[+b.dataset.q][1])));
+    $$("#exp-mode button").forEach((b) => b.addEventListener("click", () => { byCouple = b.dataset.m === "pareja"; store.set("byCouple", byCouple); renderExp(); }));
     $("#exp-form").addEventListener("submit", (ev) => {
       ev.preventDefault();
       const desc = $("#exp-desc").value.trim(), amt = parseFloat($("#exp-amt").value.replace(",", "."));
@@ -250,15 +306,16 @@
       if (!(amt > 0)) { err.textContent = "Pongan un monto mayor que cero."; return $("#exp-amt").focus(); }
       if (!split.length) { err.textContent = "Marquen al menos una persona para dividir."; return; }
       err.textContent = "";
-      exp.push({ desc, amt, cur: $("#exp-cur").value, payer: $("#exp-payer").value, split, t: Date.now() });
+      exp.push({ desc, cat: $("#exp-cat").value, amt, cur: $("#exp-cur").value, rate: Math.round(R() * 10000) / 10000, payer: $("#exp-payer").value, split, t: Date.now() });
       $("#exp-desc").value = ""; $("#exp-amt").value = "";
       saveExp();
     });
     $("#exp-share").addEventListener("click", () => {
       const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(exp))));
       const url = location.origin + location.pathname + "#g=" + b64;
-      const lines = settle(balances()).map(([d, c, m]) => `• ${person(d).name} → ${person(c).name}: ${fmt(m, "usd")} (${fmt(m * R(), "gtq")})`);
-      const text = `Gastos Atitlán (${exp.length}) · total ${fmt(exp.reduce((s, e) => s + toUSD(e), 0), "usd")}\n${lines.join("\n") || "Todos a mano"}\n\nAbrir la lista completa en tu celular:\n${url}`;
+      const lines = settle(balances()).map(([d, c, m]) => `• ${unitName(d)} → ${unitName(c)}: ${fmt(m, "usd")} (${fmt(m * R(), "gtq")})`);
+      const total = exp.filter((e) => !isTransfer(e)).reduce((s, e) => s + toUSD(e), 0);
+      const text = `Gastos Atitlán · total ${fmt(total, "usd")}\nTransferencias pendientes${byCouple ? " (por pareja)" : ""}:\n${lines.join("\n") || "Todos a mano ✅"}\n\nAbrir la lista completa en tu celular:\n${url}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
     renderExp();
@@ -342,7 +399,7 @@
   function tripContext() {
     const d = DAYS.map((x) => `${x.dow} ${x.date.slice(8)}: ${x.title} (${x.ev.map((e) => e[0] + " " + e[1]).join("; ")})`).join("\n");
     const open = PENDING.filter((p) => !p.done).map((p) => "- " + p.t).join("\n");
-    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 15 al 18 de enero de 2027. Vamos en ${CARS.map((c) => c.name).join(" y ")}. Ariel vuela a La Aurora y la recogemos. Ritmo tranquilo, sin correr. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
+    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 15 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos en ${CARS.map((c) => c.name).join(" y ")}. Ariel vuela a La Aurora y la recogemos. Buscamos hospedaje con acceso al lago y piscina. Ritmo tranquilo, sin correr. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
   }
   function initAsk() {
     const sheet = $("#ask-sheet");

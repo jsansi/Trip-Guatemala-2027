@@ -323,3 +323,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Gastos: categorías, atajos, transferencias ---------- */
+.cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -2px 0 10px; }
+.cats:empty { display: none; }
+.cats li { font-size: .85rem; color: var(--muted); }
+.cats b { color: var(--cobalt); margin-left: 4px; }
+.quick { margin: 0 0 8px; }
+.quick button { min-height: 36px; font-size: .85rem; }
+.seg-s { min-width: 200px; }
+.seg-s button { min-height: 36px; font-size: .85rem; }
+.amp { color: var(--muted); font-size: .85rem; margin: 0 2px; }
+.settle li { justify-content: space-between; }
+.st-t { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; flex: 1 1 220px; }
+.btn-done { min-height: 40px; padding: 0 14px; font-size: .85rem; background: var(--mist); color: var(--ok); }
+.btn-done:hover { background: #D6EAD6; }
+.exp-list li.tr .exp-d b { color: var(--ok); }
+.panel h4.sub { font-size: .9rem; font-weight: 800; color: var(--muted); margin: 16px 0 4px; }
+.row-h { flex-wrap: wrap; }
+.seg-s { min-width: 0; }
+.seg-s button { white-space: nowrap; padding: 0 12px; }
