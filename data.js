@@ -38,7 +38,7 @@ const PENDING = [
   { t: "¿En cuál carro van Jenny y Milton?", done: false },
   { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
-  { t: "Antigua (lo pidió Ariel): ¿dormir allá el domingo o pasar el lunes? Depende del vuelo de regreso", done: false, go: "#votar", cta: "Votar" },
+  { t: "Antigua (lo pidió Ariel): ¿parada el viernes o el lunes? Depende de los horarios de vuelo", done: false, go: "#votar", cta: "Votar" },
   { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
   { t: "Presupuesto por pareja", done: false },
   { t: "¿Se une más gente?", done: false }
@@ -53,6 +53,8 @@ const LODGING = {
   status: "Aún sin reservar. Presupuesto: unos $300 por pareja en total (≈ $900 la casa por 3 noches). Voten abajo.",
   checked: "Precios y disponibilidad vistos en Airbnb el 12 dic 2026 para 15–18 ene, 6 huéspedes. Cambian rápido: revisen antes de reservar.",
   wants: [
+    "Un solo lugar para las 3 noches (15–18 ene).",
+    "Seguro: casa con portón o vigilancia, parqueo cerrado y cerca del centro de Panajachel, para no andar de noche por calles solas.",
     "Una habitación con cama doble por pareja (nada de dormir separados).",
     "Piscina. En enero las noches bajan a ~12 °C: mejor si es temperada o hay jacuzzi. Preguntar al anfitrión.",
     "Cerca del lago y de Panajachel, que es de donde salen las lanchas.",
@@ -64,19 +66,19 @@ const LODGING = {
       total: 751, perCouple: 250, avail: "si", rating: "4.77 · 711 reseñas",
       url: "https://www.airbnb.com/rooms/5942520",
       pros: ["Cada pareja tiene su cuarto con cama doble (4 recámaras).", "Piscina privada al aire libre.", "Parqueo gratis.", "Caminan al centro, restaurantes y muelle de lanchas.", "Muchas reseñas; cancelación gratis antes del 1 ene."],
-      cons: ["Una reseña dice que hay poca privacidad porque entra y sale gente: preguntar quién tiene acceso.", "No está a la orilla del lago.", "No dice si la piscina es temperada."] },
+      cons: ["Una reseña dice que hay poca privacidad porque entra y sale gente: preguntar quién tiene acceso y si se puede cerrar con llave.", "No está a la orilla del lago.", "No dice si la piscina es temperada."] },
     { id: "villa-sap", name: "Villa en San Antonio Palopó", town: "San Antonio Palopó · a 10 min a pie del lago",
       total: 755, perCouple: 252, avail: "si", rating: "4.63 · 147 reseñas",
       url: "https://www.airbnb.com/rooms/699244275616224980",
-      pros: ["Piscina privada al aire libre.", "Vista al lago y sin vecinos alrededor.", "Parqueo gratis."],
-      cons: ["Solo un cuarto tiene cama king; los otros dos tienen 4 camas individuales: dos parejas dormirían separadas.", "Más lejos de Panajachel (unos 25 min en carro)."] },
+      pros: ["Piscina privada al aire libre.", "Vista al lago y tranquila.", "Parqueo gratis."],
+      cons: ["Solo un cuarto tiene cama king; los otros dos tienen 4 camas individuales: dos parejas dormirían separadas.", "Sin vecinos alrededor: más aislada si pasa algo.", "Más lejos de Panajachel (unos 25 min en carro): para salir de noche habría que manejar."] },
     { id: "villas-coco", name: "Villas d Coco", town: "Panajachel · a 10 min a pie del lago",
       total: 664, perCouple: 221, avail: "no", rating: "4.88 · 217 reseñas",
       url: "https://www.airbnb.com/rooms/25804246",
       pros: ["Piscina temperada y jacuzzi.", "La más barata.", "En Panajachel."],
       cons: ["Al revisarla decía «Fechas no disponibles».", "Piscina y jacuzzi compartidos con otras villas.", "4 camas en 3 cuartos: alguna pareja podría quedar en camas separadas."] }
   ],
-  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Si eligen dormir en Antigua el domingo (opción A), la casa del lago sería solo 2 noches (15–17 ene) y habría que buscar algo en Antigua para el 17. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
+  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
 };
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.
@@ -91,8 +93,9 @@ const DAYS = [
     ask: "¿Dónde cenamos rico y tranquilo cerca de Calle Santander?",
     ev: [
       ["4:00", "Salida de Santa Tecla y Chalatenango", "Punto de encuentro sugerido: Santa Ana, para cruzar juntos.", ["tbd"]],
-      ["7:00", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia y tarjeta de circulación originales. Ver Lago › Frontera.", []],
-      ["Por confirmar", "Recoger a Ariel en La Aurora", "Depende de su vuelo. La CX-30 puede seguir directo al lago.", ["tbd"]],
+      ["7:00", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia y tarjeta de circulación originales. Ver Guía › Carretera.", []],
+      ["Por confirmar", "Recoger a Ariel en La Aurora", "Depende de su vuelo. La CX-30 puede seguir directo al lago. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala.", ["tbd"]],
+      ["Si Ariel aterriza antes de las 10 am", "Almuerzo y paseo corto en Antigua", "Antigua queda de camino (~1 h del aeropuerto). Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
       ["Antes de las 5:30 pm", "Llegar a Panajachel", "Ruta: Panamericana (CA-1) → Los Encuentros → Sololá. No manejar de noche.", ["warn"]],
       ["Tarde", "Descanso: piscina, ducha, siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
       ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", []]
@@ -107,19 +110,19 @@ const DAYS = [
       ["10:00", "JetSki en el lago", "En la mañana el lago está más calmado; en la tarde sopla el xocomil. Selina Atitlán (Panajachel) alquila por hora; precio: Dato no disponible, preguntar y reservar antes.", ["res", "warn"]],
       ["12:30", "Almuerzo en Panajachel", "Ver Guía › Dónde comer.", []],
       ["Tarde", "Libre: piscina, siesta o compras en Calle Santander", "Para llegar con energía a la noche.", ["rest"]],
-      ["Noche", "Salir a bailar", "Panajachel: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar). Regresar juntos y en tuk-tuk o caminando en grupo.", ["warn"]]
+      ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar; confirmen que sigan abiertos). Ir y volver los seis juntos, caminando por la Calle Santander. Nada de lancha de noche.", ["warn"]]
     ]
   },
   {
-    date: "2027-01-17", dow: "Dom", title: "San Juan La Laguna (y quizá Antigua)",
+    date: "2027-01-17", dow: "Dom", title: "San Juan La Laguna",
     places: ["panajachel", "san-juan", "panajachel"],
     ask: "¿Qué hacemos y dónde almorzamos en San Juan La Laguna?",
     ev: [
       ["9:00", "Desayuno y lancha a San Juan La Laguna", "Lo pidió Ariel. Q25 por persona en lancha pública; pregunten el precio antes de subir. Solo efectivo.", []],
       ["9:45", "Pasear San Juan", "Murales, cooperativas de tejido y chocolate.", []],
       ["12:30", "Regreso a Panajachel y almuerzo", "En la tarde el lago se pone picado: mejor volver antes del mediodía.", ["warn"]],
-      ["Opción A · 2:00 pm", "Manejar a Antigua y dormir allá", "Unos 2.5–3 h por Sololá y Chimaltenango; llegar antes de que oscurezca (~6 pm). En la noche: salsa en Las Palmas (jueves y domingo, 9 pm). El lunes quedan a ~1 h del aeropuerto.", ["tbd", "warn"]],
-      ["Opción B · tarde", "Quedarse en el lago: piscina y última cena", "Antigua se visita de paso el lunes (ver Lunes).", ["rest", "tbd"]]
+      ["Tarde", "Piscina y descanso en la casa", "", ["rest"]],
+      ["Noche", "Última cena juntos en Panajachel", "", []]
     ]
   },
   {
@@ -128,8 +131,8 @@ const DAYS = [
     road: { label: "Hacia Sololá · CA-1", dir: "out" },
     ask: "¿A qué hora salimos del lago para llegar a tiempo al aeropuerto?",
     ev: [
-      ["Opción A", "Mañana en Antigua", "Ya durmieron allá: caminar el centro, desayunar y salir al aeropuerto (~1 h).", ["tbd"]],
-      ["Opción B", "Salir del lago temprano y parar en Antigua", "Lago → Antigua 2.5–3 h, 2–3 h de paseo, Antigua → aeropuerto ~1 h. Solo sirve si el vuelo de Ariel es en la tarde o noche.", ["tbd", "warn"]],
+      ["Temprano", "Desayuno y salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
+      ["Si el vuelo de Ariel sale después de las 4 pm", "Parada en Antigua", "Lago → Antigua 2.5–3 h, 2 h de paseo por el centro, Antigua → aeropuerto ~1 h.", ["tbd"]],
       ["Por confirmar", "Dejar a Ariel en La Aurora", "Llegar 3 h antes de un vuelo internacional.", ["tbd"]],
       ["Tarde", "Frontera y casa", "Cruzar con luz de día. Desde Antigua o el aeropuerto a San Cristóbal: pasar por Ciudad de Guatemala, evitar la hora pico (4–6 pm).", ["warn"]]
     ]
@@ -141,8 +144,7 @@ const EXTRAS = [
   { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h por carretera cada lado. Cambiaría el domingo tranquilo." },
   { t: "Amanecer en la Nariz del Indio", n: "Salida 4 am con guía local, Q100–150 por persona." },
   { t: "Santiago Atitlán", n: "Se puede sumar a la lancha del domingo, pero alarga el día." },
-  { t: "Kayak", n: "Mejor en la mañana, con el lago calmado." },
-  { t: "Fiesta en San Pedro", n: "Más ambiente, pero el regreso de noche solo es en lancha privada (cara)." }
+  { t: "Kayak", n: "Mejor en la mañana, con el lago calmado." }
 ];
 
 /* Lugares del mapa (x,y en el dibujo del lago: 400 de ancho × 340 de alto).
@@ -152,7 +154,7 @@ const PLACES = {
   "santa-cruz":   { name: "Santa Cruz La Laguna", x: 200, y: 50, side: "l", kind: "visit", desc: "Pequeño, en la ladera; vistas y comida en los hoteles del muelle." },
   "san-marcos":   { name: "San Marcos La Laguna", x: 88, y: 102, side: "r", kind: "visit", desc: "Ambiente yoga y relajado; muelle para tirarse al lago." },
   "san-juan":     { name: "San Juan La Laguna", x: 74, y: 178,  side: "r", kind: "visit", desc: "Tejidos, tintes naturales, murales. Tranquilo y bonito para fotos." },
-  "san-pedro":    { name: "San Pedro La Laguna", x: 96, y: 214, side: "r", kind: "visit", desc: "El pueblo con más fiesta del lago. Lleven pasaporte o DUI original." },
+  "san-pedro":    { name: "San Pedro La Laguna", x: 96, y: 214, side: "r", kind: "visit", desc: "El pueblo con más fiesta del lago; de día está bien, de noche el regreso es en lancha privada. Lleven DUI original." },
   "santiago":     { name: "Santiago Atitlán",   x: 236, y: 262, side: "r", kind: "visit", desc: "El pueblo más grande; tradición tz'utujil y Maximón." },
   "chichi":       { name: "Chichicastenango",   x: 0,   y: 0,   kind: "trip",  desc: "Mercado jueves y domingo. Fuera del mapa, al norte." }
 };
@@ -204,11 +206,11 @@ const DISHES = ["Pepián", "Kak'ik", "Jocón", "Rellenitos", "Chuchitos", "Tamal
 
 /* Fiesta. Fuentes: Lonely Planet, Fodor's, SalsaVida (2026). Horarios cambian: confirmar. */
 const PARTY = [
-  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "El centro de la fiesta en San Pedro. Bares hasta ~2 am los fines de semana." },
-  { name: "Calle Principal de bares", town: "San Pedro La Laguna", what: "Varios bares seguidos para ir de uno en uno", cover: null, note: "Regresar a Panajachel de noche solo en lancha privada (cara) o dormir allá." },
-  { name: "Sócrates Disco / El Aleph / Chapiteau", town: "Panajachel", what: "Discotecas para bailar hasta tarde", cover: null, note: "Info de Fodor's, puede estar desactualizada." },
-  { name: "Las Palmas", town: "Antigua Guatemala", what: "Salsa y bachata (jue y dom 9 pm) y música en vivo", cover: "Q30", note: "Si duermen la última noche en Antigua. Cover según SalsaVida, 2026." },
-  { name: "La Sin Ventura", town: "Antigua Guatemala", what: "Club de salsa con banda los fines de semana", cover: null, note: "Cierra lunes a miércoles." }
+  { name: "Sócrates Disco / El Aleph / Chapiteau", town: "Panajachel", what: "Discotecas para bailar hasta tarde", cover: null, note: "La opción del plan: cerca de la casa y se vuelve caminando en grupo. Info de Fodor's, puede estar desactualizada: confirmen que sigan abiertas." },
+  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "No recomendado para este viaje: volver a Panajachel de noche es solo en lancha privada." },
+  { name: "Calle Principal de bares", town: "San Pedro La Laguna", what: "Varios bares seguidos", cover: null, note: "No recomendado por la misma razón: lancha de noche." },
+  { name: "Las Palmas", town: "Antigua Guatemala", what: "Salsa y bachata (jue y dom 9 pm) y música en vivo", cover: "Q30", note: "No entra en el plan: implicaría manejar o dormir fuera del lago. Cover según SalsaVida, 2026." },
+  { name: "La Sin Ventura", town: "Antigua Guatemala", what: "Club de salsa con banda los fines de semana", cover: null, note: "No entra en el plan por la misma razón. Cierra lunes a miércoles." }
 ];
 
 /* Precios útiles (por persona). Fuentes y fechas en note. */
@@ -242,12 +244,16 @@ const LOOKS = [
 
 /* Seguridad. Fuente: livinginguatemala.com (dic 2026) con avisos de EE. UU., Reino Unido y Canadá. */
 const SAFETY = [
+  "Dormir las 3 noches en el mismo lugar, en Panajachel o cerca: menos maletas en el carro y menos carretera.",
+  "Ciudad de Guatemala: solo el aeropuerto (zona 13). No paseen ni se detengan en otras zonas.",
+  "Salir a bailar solo en Panajachel, cerca de la casa, y volver los seis juntos. Nada de lancha ni carretera de noche.",
+  "Carros: nada a la vista dentro, carga del palangana tapada y con candado, y parquear en lugar cerrado o vigilado.",
   "Moverse en lancha entre pueblos y llegar a todo antes de que oscurezca.",
   "No manejar de noche. Ruta Panamericana hacia Sololá.",
   "En lancha: chaleco puesto todo el trayecto, cruzar temprano antes del viento xocomil y no subir a lanchas sobrecargadas.",
-  "Senderos y volcanes solo con guía local con gafete. Ha habido asaltos en algunos senderos.",
+  "Senderos y volcanes solo con guía local con gafete. Ha habido asaltos en algunos senderos: por eso la Nariz del Indio queda como opcional y con tour.",
   "No dejar bebidas solas ni aceptar invitaciones a fiestas privadas de desconocidos.",
-  "Evitar tuk-tuks cuando se pueda (no están regulados).",
+  "Evitar tuk-tuks cuando se pueda (no están regulados); de noche, mejor caminar en grupo distancias cortas.",
   "Sacar dinero en cajeros dentro de bancos o negocios. Los cajeros del lago a veces se quedan sin efectivo.",
   "Llevar DUI o pasaporte original (en San Pedro pueden no aceptar fotocopia).",
   "Algunos lancheros dicen que «es la última lancha» para cobrar más: pregunten en el muelle."
@@ -280,10 +286,9 @@ const VOTES = [
   { id: "sanjuan", t: "Lancha a San Juan el domingo" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en la Nariz del Indio (4 am, con guía)" },
-  { id: "antigua-a", t: "Antigua opción A: dormir allá el domingo (lago solo 2 noches)" },
-  { id: "antigua-b", t: "Antigua opción B: de paso el lunes, antes del aeropuerto" },
+  { id: "antigua", t: "Paseo corto por Antigua (viernes o lunes, según el vuelo de Ariel)" },
   { id: "kayak", t: "Kayak en el lago" },
-  { id: "sanpedro-noche", t: "Noche de fiesta en San Pedro" }
+  { id: "piscina", t: "Una tarde completa de piscina sin planes" }
 ];
 
 /* Fuentes de la investigación */

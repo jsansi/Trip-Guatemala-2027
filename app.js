@@ -446,7 +446,7 @@
   function tripContext() {
     const d = DAYS.map((x) => `${x.dow} ${x.date.slice(8)}: ${x.title} (${x.ev.map((e) => e[0] + " " + e[1]).join("; ")})`).join("\n");
     const open = PENDING.filter((p) => !p.done).map((p) => "- " + p.t).join("\n");
-    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 15 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos en ${CARS.map((c) => c.name).join(" y ")}. Ariel vuela a La Aurora y la recogemos. Buscamos hospedaje con acceso al lago y piscina. Ritmo tranquilo, sin correr. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
+    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 15 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos en ${CARS.map((c) => c.name).join(" y ")}. Ariel vuela a La Aurora y la recogemos. Dormimos las 3 noches en un solo lugar en Panajachel. Ritmo tranquilo, sin correr. La seguridad es prioridad: nada de lancha ni carretera de noche, ni zonas peligrosas. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
   }
   function initAsk() {
     const sheet = $("#ask-sheet");
