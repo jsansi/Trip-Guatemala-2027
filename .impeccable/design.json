@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Trip Guatemala 2027",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalto profundo del lago",
+        "canonical": "#0E3A5C",
+        "tonalRamp": [
+          "#04111C",
+          "#071D2E",
+          "#0A2940",
+          "#0C3351",
+          "#4A6B85",
+          "#869CAE",
+          "#BCC8D1",
+          "#E7EBEF"
+        ]
+      },
+      "cobalt-2": {
+        "role": "primary",
+        "displayName": "Cobalto de concha claro",
+        "canonical": "#15496F",
+        "tonalRamp": [
+          "#061621",
+          "#0A2438",
+          "#0F334E",
+          "#124062",
+          "#507693",
+          "#8AA4B7",
+          "#BDCCD7",
+          "#E8EDF1"
+        ]
+      },
+      "lake": {
+        "role": "secondary",
+        "displayName": "Azul de lago",
+        "canonical": "#2E7FA8",
+        "tonalRamp": [
+          "#0E2632",
+          "#174054",
+          "#205976",
+          "#287094",
+          "#629FBE",
+          "#96BFD4",
+          "#C4DBE7",
+          "#EAF2F6"
+        ]
+      },
+      "lake-l": {
+        "role": "secondary",
+        "displayName": "Agua clara",
+        "canonical": "#CFE2EC",
+        "tonalRamp": [
+          "#3E4447",
+          "#687176",
+          "#919EA5",
+          "#B6C7D0",
+          "#DBE9F1",
+          "#E7F0F6",
+          "#F2F7FA",
+          "#FAFCFD"
+        ]
+      },
+      "lake-d": {
+        "role": "secondary",
+        "displayName": "Azul de lago hondo",
+        "canonical": "#1D6A91",
+        "tonalRamp": [
+          "#09202C",
+          "#0E3548",
+          "#144A66",
+          "#1A5D80",
+          "#568FAC",
+          "#8EB4C8",
+          "#C0D5E0",
+          "#E8F0F4"
+        ]
+      },
+      "sun": {
+        "role": "tertiary",
+        "displayName": "Amarillo de lancha",
+        "canonical": "#F2B233",
+        "tonalRamp": [
+          "#49350F",
+          "#79591A",
+          "#A97D24",
+          "#D59D2D",
+          "#F5C566",
+          "#F8D899",
+          "#FBE9C6",
+          "#FEF7EB"
+        ]
+      },
+      "sun-d": {
+        "role": "tertiary",
+        "displayName": "Amarillo tostado",
+        "canonical": "#8A5A00",
+        "tonalRamp": [
+          "#291B00",
+          "#452D00",
+          "#613F00",
+          "#794F00",
+          "#A78340",
+          "#C4AC80",
+          "#DED1B8",
+          "#F3EEE6"
+        ]
+      },
+      "basalt": {
+        "role": "neutral",
+        "displayName": "Basalto",
+        "canonical": "#2F4A2B",
+        "tonalRamp": [
+          "#0E160D",
+          "#182516",
+          "#21341E",
+          "#294126",
+          "#637760",
+          "#97A495",
+          "#C5CCC4",
+          "#EAEDEA"
+        ]
+      },
+      "basalt-d": {
+        "role": "neutral",
+        "displayName": "Basalto hondo",
+        "canonical": "#1E3320",
+        "tonalRamp": [
+          "#090F0A",
+          "#0F1A10",
+          "#152416",
+          "#1A2D1C",
+          "#566658",
+          "#8E9990",
+          "#C0C6C1",
+          "#E8EBE9"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Neblina",
+        "canonical": "#E9EEF0",
+        "tonalRamp": [
+          "#464748",
+          "#747778",
+          "#A3A7A8",
+          "#CDD1D3",
+          "#EEF2F4",
+          "#F4F6F8",
+          "#F9FAFB",
+          "#FDFDFE"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#4C4C4C",
+          "#808080",
+          "#B2B2B2",
+          "#E0E0E0",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#12283A",
+        "tonalRamp": [
+          "#050C11",
+          "#09141D",
+          "#0D1C29",
+          "#102333",
+          "#4D5E6B",
+          "#88949C",
+          "#BDC3C8",
+          "#E7EAEB"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Gris de lago",
+        "canonical": "#4E6272",
+        "tonalRamp": [
+          "#171D22",
+          "#273139",
+          "#374550",
+          "#455664",
+          "#7A8995",
+          "#A6B0B8",
+          "#CDD3D8",
+          "#EDEFF1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Linea",
+        "canonical": "#D3DDE3",
+        "tonalRamp": [
+          "#3F4244",
+          "#6A6E72",
+          "#949B9F",
+          "#BAC2C8",
+          "#DEE6EA",
+          "#E9EEF1",
+          "#F3F5F7",
+          "#FBFCFC"
+        ]
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Advertencia",
+        "canonical": "#B4471F",
+        "tonalRamp": [
+          "#361509",
+          "#5A2410",
+          "#7E3216",
+          "#9E3E1B",
+          "#C77557",
+          "#DAA38F",
+          "#EACBC0",
+          "#F8EDE9"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Confirmado",
+        "canonical": "#2E6B3A",
+        "tonalRamp": [
+          "#0E2011",
+          "#17361D",
+          "#204B29",
+          "#285E33",
+          "#62906B",
+          "#96B59C",
+          "#C4D6C8",
+          "#EAF0EB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo cifras protagonistas (resultado del conversor)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de cada vista y de la barra superior."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de panel, de hoja y del día, en cobalto."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido con números tabulares."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo, chips y pestañas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ai-float",
+        "value": "0 3px 10px rgba(14, 58, 92, .25)",
+        "purpose": "Solo el botón circular de IA que sobresale de la barra de pestañas."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px var(--lake-l)",
+        "purpose": "Halo de foco de inputs, selects y textareas."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgba(14, 58, 92, .45)",
+        "purpose": "Velo cobalto detrás de las hojas (::backdrop), en lugar de sombra."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Entrada de hojas (.28s), crecimiento de paradas (.25s) y barras de voto (.4s)."
+      },
+      {
+        "name": "state",
+        "value": ".2s",
+        "purpose": "Cambios de fondo y borde en hover."
+      },
+      {
+        "name": "press",
+        "value": "transform .15s, scale(.97)",
+        "purpose": "Respuesta al presionar botones y mosaicos."
+      },
+      {
+        "name": "sail",
+        "value": "stroke-dashoffset -13, 1.2s linear infinite",
+        "purpose": "Ruta de lancha que avanza en el mapa. Se apaga con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "360px"
+      },
+      {
+        "name": "wide",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: guardar gasto, confirmar.",
+      "html": "<button class=\"ds-btn-primary\">Guardar gasto</button>",
+      "css": ".ds-btn-primary{font-family:Archivo,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--cobalt,#0E3A5C);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:background .2s,transform .15s}.ds-btn-primary:hover{background:var(--lake-d,#1D6A91)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid var(--sun,#F2B233);outline-offset:2px}"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria a todo el ancho dentro de un panel.",
+      "html": "<button class=\"ds-btn-ghost\">Compartir por WhatsApp</button>",
+      "css": ".ds-btn-ghost{font-family:Archivo,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--mist,#E9EEF0);color:var(--cobalt,#0E3A5C);font-weight:800;font-size:16px;cursor:pointer;transition:background .2s,transform .15s}.ds-btn-ghost:hover{background:var(--lake-l,#CFE2EC)}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:3px solid var(--sun,#F2B233);outline-offset:2px}"
+    },
+    {
+      "name": "Chip de persona",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Selección de viajero con su punto de color fijo.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-dot\" style=\"--c:#E0A100\">Jaime</span></button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"--c:#D2557A\">Ariel</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid var(--line,#D3DDE3);background:var(--paper,#fff);color:var(--ink,#12283A);cursor:pointer;transition:border-color .2s,background .2s}.ds-chip:hover{border-color:var(--lake,#2E7FA8)}.ds-chip[aria-pressed=\"true\"]{border-color:var(--cobalt,#0E3A5C);background:var(--mist,#E9EEF0)}.ds-chip:focus-visible{outline:3px solid var(--sun,#F2B233);outline-offset:2px}.ds-dot{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem}.ds-dot::before{content:\"\";width:10px;height:10px;border-radius:50%;background:var(--c)}"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo con etiqueta encima; foco en azul de lago con halo.",
+      "html": "<label class=\"ds-field\"><span>Monto (USD)</span><input class=\"ds-input\" inputmode=\"decimal\" placeholder=\"0.00\"></label>",
+      "css": ".ds-field{font-family:Archivo,system-ui,sans-serif;display:grid;gap:4px}.ds-field span{font-size:.85rem;font-weight:700;color:var(--muted,#4E6272)}.ds-input{font-family:Archivo,system-ui,sans-serif;min-height:46px;border:1.5px solid var(--line,#D3DDE3);border-radius:10px;background:var(--paper,#fff);padding:10px 12px;font-size:16px;color:var(--ink,#12283A);transition:border-color .2s}.ds-input:focus{outline:none;border-color:var(--lake,#2E7FA8);box-shadow:0 0 0 3px var(--lake-l,#CFE2EC)}"
+    },
+    {
+      "name": "Mosaicos de inicio",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Cifra rápida sobre papel y mosaico de IA en amarillo a todo el ancho.",
+      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-k\">100 USD</span><span class=\"ds-tile-v\">Q 770</span></a><a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-k\">Gastos</span><span class=\"ds-tile-v\">$ 0</span></a><a class=\"ds-tile ds-tile-ai\" href=\"#\"><b>Preguntarle a la IA</b></a></div>",
+      "css": ".ds-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--mist,#E9EEF0);padding:14px}.ds-tile{font-family:Archivo,system-ui,sans-serif;display:grid;gap:2px;background:var(--paper,#fff);border-radius:14px;padding:14px 16px;color:var(--ink,#12283A);text-decoration:none;min-height:76px;font-variant-numeric:tabular-nums;transition:background .2s,transform .15s}.ds-tile:hover{background:var(--lake-l,#CFE2EC)}.ds-tile:active{transform:scale(.98)}.ds-tile:focus-visible{outline:3px solid var(--sun,#F2B233);outline-offset:2px}.ds-tile-k{font-size:.85rem;color:var(--muted,#4E6272);font-weight:600}.ds-tile-v{font-size:1.6rem;font-weight:800;color:var(--cobalt,#0E3A5C);letter-spacing:-.02em}.ds-tile-ai{grid-column:1/-1;background:var(--sun,#F2B233);color:var(--cobalt,#0E3A5C);display:flex;align-items:center;font-size:1.1rem;font-weight:800}.ds-tile-ai:hover{background:#F6C35A}"
+    },
+    {
+      "name": "Pestañas de día",
+      "kind": "nav",
+      "refersTo": "day-tabs",
+      "description": "Cuatro días; el seleccionado con borde amarillo de 3 px.",
+      "html": "<div class=\"ds-days\" role=\"tablist\"><button aria-selected=\"true\"><span>Vie</span><b>15</b></button><button aria-selected=\"false\"><span>Sáb</span><b>16</b></button><button aria-selected=\"false\"><span>Dom</span><b>17</b></button><button aria-selected=\"false\"><span>Lun</span><b>18</b></button></div>",
+      "css": ".ds-days{font-family:Archivo,system-ui,sans-serif;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper,#fff);border-bottom:1px solid var(--line,#D3DDE3)}.ds-days button{font-family:Archivo,system-ui,sans-serif;border:0;background:none;padding:10px 4px 9px;display:grid;justify-items:center;border-bottom:3px solid transparent;min-height:56px;cursor:pointer}.ds-days span{font-size:.78rem;color:var(--muted,#4E6272);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.ds-days b{font-size:1.25rem;font-weight:800;color:var(--cobalt,#0E3A5C);line-height:1.1}.ds-days button[aria-selected=\"true\"]{border-bottom-color:var(--sun,#F2B233);background:#FFF8E8}.ds-days button:hover{background:var(--mist,#E9EEF0)}.ds-days button:focus-visible{outline:3px solid var(--sun,#F2B233);outline-offset:-3px}"
+    },
+    {
+      "name": "Mapa del lago",
+      "kind": "custom",
+      "refersTo": "lake-map",
+      "description": "Firma del sistema: lago plano con la ruta de lancha amarilla y paradas por importancia.",
+      "html": "<div class=\"ds-lake\"><svg viewBox=\"0 0 400 340\"><rect x=\"0\" y=\"0\" width=\"400\" height=\"340\" class=\"land\"/><path class=\"shore\" d=\"M62 120 C56 86 74 58 112 50 C150 42 176 40 214 42 C252 44 290 44 318 54 C350 66 362 96 356 128 C350 158 324 176 300 188 C286 196 276 210 272 228 C268 250 258 276 238 284 C220 290 210 270 200 254 C190 238 172 236 156 244 C138 252 116 244 100 230 C82 214 64 198 60 176 C56 156 64 140 62 120Z\"/><path class=\"water\" d=\"M62 120 C56 86 74 58 112 50 C150 42 176 40 214 42 C252 44 290 44 318 54 C350 66 362 96 356 128 C350 158 324 176 300 188 C286 196 276 210 272 228 C268 250 258 276 238 284 C220 290 210 270 200 254 C190 238 172 236 156 244 C138 252 116 244 100 230 C82 214 64 198 60 176 C56 156 64 140 62 120Z\"/><path class=\"volcano\" d=\"M96 380 C130 330 150 284 162 262 C166 256 170 256 174 262 C186 284 206 330 240 380Z\"/><path class=\"route\" d=\"M292 58 Q217 117 96 214\"/><g class=\"pt on\"><circle cx=\"292\" cy=\"58\" r=\"9\"/><text class=\"num\" x=\"292\" y=\"61.6\" text-anchor=\"middle\">1</text></g><g class=\"pt on\"><circle cx=\"96\" cy=\"214\" r=\"9\"/><text class=\"num\" x=\"96\" y=\"217.6\" text-anchor=\"middle\">2</text></g><g class=\"pt\"><circle cx=\"236\" cy=\"262\" r=\"5\"/></g></svg></div>",
+      "css": ".ds-lake{font-family:Archivo,system-ui,sans-serif;background:var(--basalt,#2F4A2B);line-height:0}.ds-lake svg{width:100%;height:auto;display:block}.ds-lake .land{fill:var(--basalt,#2F4A2B)}.ds-lake .shore{fill:none;stroke:#5FA2C4;stroke-width:10;stroke-linejoin:round}.ds-lake .water{fill:var(--lake,#2E7FA8)}.ds-lake .volcano{fill:var(--basalt-d,#1E3320)}.ds-lake .route{fill:none;stroke:var(--sun,#F2B233);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;animation:ds-sail 1.2s linear infinite}@keyframes ds-sail{to{stroke-dashoffset:-13}}.ds-lake .pt circle{fill:var(--mist,#E9EEF0);stroke:var(--cobalt,#0E3A5C);stroke-width:2}.ds-lake .pt.on circle{fill:var(--sun,#F2B233);stroke:#fff;stroke-width:3}.ds-lake .num{fill:var(--cobalt,#0E3A5C);font-size:10.5px;font-weight:800}@media (prefers-reduced-motion:reduce){.ds-lake .route{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La carta del lago",
+    "overview": "El lago es el menú. Cada día se dibuja como una ruta de lancha entre pueblos sobre un mapa plano de Atitlán, y el resto de la app (dinero, guía, grupo) se apila debajo en hojas de papel blanco sobre un fondo de neblina. Es una carta náutica de bolsillo, no una revista de viajes: tintas planas sin degradados, un solo tipo de letra, números tabulares y una sola tinta de acento que siempre significa lo mismo.\n\nLa densidad es de herramienta: se usa con una mano, al aire libre y con poca señal. Cada respuesta debe estar a dos toques. El color no decora; nombra cosas. El cobalto es la concha de la app, el azul es agua, el verde basalto es tierra y volcán, y el amarillo de lancha marca la ruta, lo que está pasando ahora y la acción de preguntarle a la IA. Cada viajero tiene un color fijo que lo sigue por autos, gastos y votos.\n\nRechazo confirmado: la foto del lago a pantalla completa sobre tarjetas blancas, que es el patrón por defecto de las apps de viaje.",
+    "keyCharacteristics": [
+      "Mapa SVG plano del lago como primera vista, a todo el ancho, debajo de las pestañas de día.",
+      "Tintas planas sin modular; profundidad por capas de tono, casi sin sombras.",
+      "Archivo en todos los roles, con peso 800 para títulos y cifras, y números tabulares en todo el cuerpo.",
+      "Amarillo de lancha reservado para ruta, elemento actual e IA.",
+      "Un punto de color por persona, siempre el mismo.",
+      "Formas redondeadas y de píldora; objetivos táctiles de 44 px o más."
+    ],
+    "rules": [
+      {
+        "name": "La Regla de la Lancha Amarilla",
+        "body": "El amarillo (sun) solo significa tres cosas: la ruta, lo actual y la IA. Nada más se pinta de amarillo, y ningún otro color hace esos tres trabajos.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Geografía",
+        "body": "En el mapa, azul es agua, verde es tierra y verde hondo es volcán. Ningún otro elemento de la app toma basalt o basalt-d.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de un Color por Persona",
+        "body": "El color de un viajero es suyo en toda la app; nunca se reutiliza para otro significado ni se reemplaza por un color de rol.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de las Cifras Pesadas",
+        "body": "Todo número que responde una pregunta (cuánto, cuándo, cuántos días) va en 800 y en cobalto o azul de lago. El texto que lo explica va debajo, más pequeño y en gris.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de una Sola Voz",
+        "body": "Archivo y nada más. Sin segunda familia de display, sin monoespaciada.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Papel Plano",
+        "body": "Paneles, mosaicos y chips no llevan sombra. Si algo necesita separarse, cambia de tono.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar los tokens de `:root` en `styles.css` para todo color nuevo; si falta un tono, agrégalo ahí con nombre.",
+      "**Do** mantener el amarillo de lancha (sun) solo para la ruta, lo actual y la IA (La Regla de la Lancha Amarilla).",
+      "**Do** usar sun-d cuando el amarillo tenga que ser texto sobre fondo claro.",
+      "**Do** separar superficies por tono (papel sobre neblina) y filas con una línea de 1 px.",
+      "**Do** dar a todo lo tocable al menos 44 px de alto.",
+      "**Do** mostrar cifras en Archivo 800 con números tabulares.",
+      "**Do** pintar a cada viajero siempre con su color de `PEOPLE`.",
+      "**Do** desactivar animaciones y transiciones con `prefers-reduced-motion`, como ya hace la hoja de estilos."
+    ],
+    "donts": [
+      "**Don't** poner una foto del lago a pantalla completa como cabecera sobre tarjetas blancas.",
+      "**Don't** usar degradados ni tintas moduladas; el mapa y la interfaz son de tinta plana.",
+      "**Don't** agregar sombras a paneles, mosaicos o chips; la única sombra decorativa es la del botón flotante de IA.",
+      "**Don't** introducir una segunda familia tipográfica.",
+      "**Don't** usar basalto ni basalto hondo fuera del mapa.",
+      "**Don't** usar texto amarillo (sun) sobre papel o neblina: no tiene contraste."
+    ]
+  }
+}

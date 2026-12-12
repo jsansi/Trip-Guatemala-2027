@@ -1,0 +1,16 @@
+{
+  "name": "Atitlán con la gente",
+  "short_name": "Atitlán 2027",
+  "description": "Plan del viaje al Lago Atitlán, 15–18 ene 2027",
+  "start_url": "./#plan",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E9EEF0",
+  "theme_color": "#0E3A5C",
+  "lang": "es",
+  "icons": [
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
