@@ -52,8 +52,19 @@
   <section class="view" id="v-plan" aria-labelledby="h-plan">
     <h2 class="sr" id="h-plan">Plan del viaje</h2>
     <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Días del viaje"></div>
+    <p class="hint hint-days">Toca un día para ver su plan y su ruta en el mapa.</p>
     <div class="lake" aria-live="polite"></div>
     <div class="wrap">
+      <details class="panel help" id="help">
+        <summary>¿Cómo se usa esta página?</summary>
+        <ul class="help-l">
+          <li><b>Abajo, las pestañas:</b> Plan (día a día) · Lago (mapa, pueblos, autos, frontera) · <span class="ai-dot">IA</span> · Dinero (conversor y gastos) · Guía (comida, fiesta, clima) · Grupo (votar hospedaje y planes, maleta, emergencias).</li>
+          <li><b>Arriba a la derecha, Q⇄$:</b> convierte quetzales y dólares.</li>
+          <li><b>Botón IA (centro):</b> abre ChatGPT, Claude o Gemini con la pregunta ya escrita y los datos del viaje. Gratis.</li>
+          <li><b>Etiquetas:</b> <span class="tag tag-rest">Descanso</span> tiempo libre · <span class="tag tag-res">Reservar</span> hay que apartar · <span class="tag tag-warn">Ojo</span> cuidado · <span class="tag tag-tbd">Por confirmar</span> falta un dato.</li>
+          <li><b>Votos, gastos y maleta</b> se guardan solo en tu celular. Para que los demás los vean, usen los botones «Enviar… por WhatsApp».</li>
+        </ul>
+      </details>
       <div class="tiles">
         <button class="tile" type="button" data-conv>
           <span class="tile-k">Q100 son</span>
@@ -69,6 +80,11 @@
         </button>
       </div>
       <article class="panel" id="day-body"></article>
+      <article class="panel">
+        <h3>Si sobra energía</h3>
+        <p class="hint">Planes opcionales, fuera del itinerario. Vótenlos en Grupo.</p>
+        <ul class="defs" id="extras"></ul>
+      </article>
       <article class="panel panel-pend" id="pending"></article>
     </div>
   </section>
@@ -78,6 +94,7 @@
     <div class="wrap"><h2 class="view-h" id="h-lago">El lago y la ruta</h2></div>
     <div class="lake"></div>
     <div class="wrap">
+      <p class="hint">Toca un punto del mapa para ver ese pueblo en la lista.</p>
       <article class="panel">
         <h3>Pueblos</h3>
         <ul class="defs" id="places"></ul>
@@ -85,15 +102,6 @@
       <article class="panel">
         <h3>Ruta en carro</h3>
         <ul class="defs" id="route"></ul>
-      </article>
-      <article class="panel" id="hospedaje">
-        <h3>Hospedaje</h3>
-        <p class="muted" id="lodge-status"></p>
-        <h4 class="sub">Lo que buscamos</h4>
-        <ul class="bul" id="lodge-wants"></ul>
-        <h4 class="sub">Opciones para revisar</h4>
-        <ul class="list-lvl" id="lodge"></ul>
-        <p class="note" id="lodge-note"></p>
       </article>
       <article class="panel">
         <h3>Autos</h3>
@@ -133,6 +141,12 @@
           <h3>Gastos compartidos</h3>
           <div class="total"><b id="exp-total">$0.00</b><small id="exp-total-q"></small></div>
         </div>
+        <ol class="steps">
+          <li>Quien paga con su tarjeta lo anota abajo.</li>
+          <li>La app calcula cuánto le transfiere cada pareja.</li>
+          <li>Al transferir, toquen «Ya transfirió».</li>
+          <li>Una sola persona lleva la lista y la manda al grupo por WhatsApp.</li>
+        </ol>
         <ul class="cats" id="exp-cats"></ul>
         <ul class="exp-list" id="exp-list"></ul>
         <form id="exp-form" class="form" novalidate>
@@ -157,7 +171,7 @@
         </div>
         <ul class="settle" id="exp-settle"></ul>
         <button class="btn btn-ghost" type="button" id="exp-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar al grupo por WhatsApp</button>
-        <p class="note">Cómo funciona: alguien paga con su tarjeta y lo anota aquí. La app calcula cuánto le transfiere cada pareja. Cuando alguien transfiera, toquen «Ya transfirió». Los montos en Q se pasan a $ con la tasa del día en que se anotaron. Todo se guarda en este celular; al enviarlo por WhatsApp, el link deja cargar la misma lista en otro celular.</p>
+        <p class="note">Los montos en Q se pasan a $ con la tasa del día en que se anotaron. El link de WhatsApp deja cargar la misma lista en otro celular.</p>
       </article>
     </div>
   </section>
@@ -210,13 +224,32 @@
         <h3>Viajeros</h3>
         <ul class="people" id="people"></ul>
       </article>
-      <article class="panel">
-        <h3>Votaciones</h3>
-        <p class="muted">¿Quién eres? Toca tu nombre y marca lo que te gustaría hacer.</p>
+      <article class="panel panel-me">
+        <h3>1. ¿Quién eres?</h3>
+        <p class="hint">Toca tu nombre. Así tus votos llevan tu color y tu nombre al enviarlos.</p>
         <div class="me" id="me" role="group" aria-label="Quién eres"></div>
+      </article>
+      <article class="panel" id="hospedaje">
+        <h3>2. Hospedaje: voten</h3>
+        <p class="muted" id="lodge-status"></p>
+        <p class="hint">Lean ventajas (✓) y contras (✗) de cada casa y marquen <b>Sí</b>, <b>Tal vez</b> o <b>No</b>. «Ver en Airbnb» abre la casa con fotos.</p>
+        <ul class="lodge" id="lodge"></ul>
+        <p class="note" id="lodge-checked"></p>
+        <details class="more"><summary>Qué buscamos y qué se descartó</summary>
+          <ul class="bul" id="lodge-wants"></ul>
+          <p class="note" id="lodge-note"></p>
+        </details>
+      </article>
+      <article class="panel">
+        <h3>3. ¿Qué quieren hacer?</h3>
+        <p class="hint">Marquen cada plan. Nada es obligatorio: el viaje es tranquilo.</p>
         <ul class="votes" id="votes"></ul>
+      </article>
+      <article class="panel panel-send">
+        <h3>4. Enviar sus votos</h3>
+        <p class="hint">Abre WhatsApp con sus votos (hospedaje y planes) listos para mandar al grupo.</p>
         <p class="err" id="votes-err" role="alert"></p>
-        <button class="btn btn-ghost" type="button" id="votes-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar mis votos al grupo</button>
+        <button class="btn btn-primary" type="button" id="votes-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar mis votos por WhatsApp</button>
       </article>
       <article class="panel">
         <div class="row-h"><h3>Maleta</h3><small id="check-n"></small></div>

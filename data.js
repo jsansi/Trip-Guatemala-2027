@@ -37,7 +37,7 @@ const PENDING = [
   { t: "Boleto de Ariel (Richmond → La Aurora): número de vuelo y horarios de llegada y salida", done: false },
   { t: "¿En cuál auto van Jenny y Milton?", done: false },
   { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
-  { t: "Hospedaje: acceso al lago, piscina y 3 habitaciones (una por pareja)", done: false },
+  { t: "Hospedaje: votar en Grupo y reservar (máx. ~$300 por pareja)", done: false },
   { t: "¿Última noche en Antigua? Depende de la hora del vuelo de regreso de Ariel", done: false },
   { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
   { t: "Presupuesto por pareja", done: false },
@@ -50,24 +50,33 @@ const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y ent
 /* Hospedaje: lo que buscamos y opciones para revisar.
    Precios = "desde" en sitios de reserva, fecha desconocida o enero 2026: confirmar para nuestras fechas. */
 const LODGING = {
-  status: "Aún buscando. 3 habitaciones, una por pareja, 15–18 ene (3 noches).",
+  status: "Aún sin reservar. Presupuesto: unos $300 por pareja en total (≈ $900 la casa por 3 noches). Voten abajo.",
+  checked: "Precios y disponibilidad vistos en Airbnb el 12 dic 2026 para 15–18 ene, 6 huéspedes. Cambian rápido: revisen antes de reservar.",
   wants: [
-    "Acceso directo al lago.",
-    "Piscina. En enero el agua de una piscina normal está fría (noches de ~12 °C): mejor si es temperada o tiene jacuzzi. Preguntar al reservar.",
-    "Tres habitaciones privadas, una por pareja.",
+    "Una habitación con cama doble por pareja (nada de dormir separados).",
+    "Piscina. En enero las noches bajan a ~12 °C: mejor si es temperada o hay jacuzzi. Preguntar al anfitrión.",
+    "Cerca del lago y de Panajachel, que es de donde salen las lanchas.",
     "Parqueo para la BT-50 y la CX-30.",
-    "Ideal en Panajachel o cerca: ahí salen las lanchas y hay restaurantes, y se llega en carro."
+    "Cancelación gratuita, por si cambia algo."
   ],
   options: [
-    { name: "Hotel Atitlán", town: "Panajachel · orilla del lago", what: "Piscina al aire libre y jacuzzi, jardines junto al lago. Un listado dice piscina climatizada: confirmar. La piscina cierra a las 6 pm.", price: "~$255", unit: "noche (ene 2026)" },
-    { name: "Hotel Jardines del Lago", town: "Panajachel · orilla del lago", what: "Playa privada, piscina al aire libre y restaurante. Calefacción de piscina: Dato no disponible.", price: null, unit: "" },
-    { name: "Porta Hotel del Lago", town: "Panajachel · a 3–5 min del lago", what: "Piscina al aire libre, jacuzzi, sauna y gimnasio. No está a la orilla.", price: "desde $187", unit: "noche" },
-    { name: "Posada de Don Rodrigo", town: "Panajachel · Calle Santander, junto al lago", what: "Hotel con vista al lago. Piscina: confirmar.", price: "~$165", unit: "noche" },
-    { name: "Hotel Villa Santa Catarina", town: "Santa Catarina Palopó · orilla del lago", what: "Dos piscinas al aire libre frente al lago. A unos 15 min en carro de Panajachel.", price: "$71–337", unit: "noche (varía mucho)" },
-    { name: "Tzam Poc Resort", town: "Santa Catarina Palopó · a 1 min del lago", what: "Piscina al aire libre.", price: null, unit: "" },
-    { name: "Casa Palopó", town: "Santa Catarina Palopó · ladera", what: "Lujo, piscina temperada (según Mr & Mrs Smith). Piscina abierta 9 am–6 pm.", price: "desde $434", unit: "noche" }
+    { id: "casa-pana", name: "Casa en Panajachel", town: "Panajachel · a 8 min a pie del lago",
+      total: 751, perCouple: 250, avail: "si", rating: "4.77 · 711 reseñas",
+      url: "https://www.airbnb.com/rooms/5942520",
+      pros: ["Cada pareja tiene su cuarto con cama doble (4 recámaras).", "Piscina privada al aire libre.", "Parqueo gratis.", "Caminan al centro, restaurantes y muelle de lanchas.", "Muchas reseñas; cancelación gratis antes del 1 ene."],
+      cons: ["Una reseña dice que hay poca privacidad porque entra y sale gente: preguntar quién tiene acceso.", "No está a la orilla del lago.", "No dice si la piscina es temperada."] },
+    { id: "villa-sap", name: "Villa en San Antonio Palopó", town: "San Antonio Palopó · a 10 min a pie del lago",
+      total: 755, perCouple: 252, avail: "si", rating: "4.63 · 147 reseñas",
+      url: "https://www.airbnb.com/rooms/699244275616224980",
+      pros: ["Piscina privada al aire libre.", "Vista al lago y sin vecinos alrededor.", "Parqueo gratis."],
+      cons: ["Solo un cuarto tiene cama king; los otros dos tienen 4 camas individuales: dos parejas dormirían separadas.", "Más lejos de Panajachel (unos 25 min en carro)."] },
+    { id: "villas-coco", name: "Villas d Coco", town: "Panajachel · a 10 min a pie del lago",
+      total: 664, perCouple: 221, avail: "no", rating: "4.88 · 217 reseñas",
+      url: "https://www.airbnb.com/rooms/25804246",
+      pros: ["Piscina temperada y jacuzzi.", "La más barata.", "En Panajachel."],
+      cons: ["Al revisarla decía «Fechas no disponibles».", "Piscina y jacuzzi compartidos con otras villas.", "4 camas en 3 cuartos: alguna pareja podría quedar en camas separadas."] }
   ],
-  note: "Precios tomados de Expedia, Travelocity, Booking, Hotels.com y Mr & Mrs Smith. Son referencias por habitación y cambian por fecha: cotizar 3 habitaciones para el 15–18 ene."
+  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
 };
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.
@@ -76,41 +85,41 @@ const LODGING = {
    tag "res" = hay que reservar · "warn" = ojo · "tbd" = por confirmar */
 const DAYS = [
   {
-    date: "2027-01-15", dow: "Vie", title: "Frontera, aeropuerto y lago",
+    date: "2027-01-15", dow: "Vie", title: "Llegar y descansar",
     places: ["san-cristobal", "aurora", "panajachel"],
     road: { label: "Desde Sololá · CA-1", dir: "in" },
-    ask: "¿Dónde cenamos rico cerca de Calle Santander?",
+    ask: "¿Dónde cenamos rico y tranquilo cerca de Calle Santander?",
     ev: [
       ["4:00", "Salida de Santa Tecla y Chalatenango", "Punto de encuentro sugerido: Santa Ana, para cruzar juntos.", ["tbd"]],
-      ["7:00", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia y tarjeta de circulación originales. Ver sección Frontera.", []],
-      ["Por confirmar", "Recoger a Ariel en La Aurora", "Depende de su vuelo. El otro auto puede seguir directo al lago.", ["tbd"]],
-      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Ruta recomendada: Panamericana (CA-1) → Los Encuentros → Sololá. No manejar de noche.", ["warn"]],
-      ["Noche", "Cena tranquila en Calle Santander", "Primer día largo: algo cerca del hospedaje.", []]
+      ["7:00", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia y tarjeta de circulación originales. Ver Lago › Frontera.", []],
+      ["Por confirmar", "Recoger a Ariel en La Aurora", "Depende de su vuelo. La CX-30 puede seguir directo al lago.", ["tbd"]],
+      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Ruta: Panamericana (CA-1) → Los Encuentros → Sololá. No manejar de noche.", ["warn"]],
+      ["Tarde", "Descanso: piscina, ducha, siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
+      ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", []]
     ]
   },
   {
-    date: "2027-01-16", dow: "Sáb", title: "Pueblos en lancha",
-    places: ["panajachel", "san-juan", "santiago", "panajachel"],
-    ask: "¿Dónde almorzamos en Santiago Atitlán?",
+    date: "2027-01-16", dow: "Sáb", title: "JetSki y noche de baile",
+    places: ["panajachel"],
+    ask: "¿Dónde salimos a bailar en Panajachel un sábado?",
     ev: [
-      ["7:30", "Desayuno y lancha temprano", "El lago se pone picado en la tarde (viento xocomil). Mejor cruzar en la mañana.", ["warn"]],
-      ["8:30", "San Juan La Laguna", "Cooperativas de tejido y tintes naturales, calles con murales.", []],
-      ["11:30", "Santiago Atitlán", "Pueblo grande y tradicional; visita a Maximón con guía local.", []],
-      ["1:30 pm", "Almuerzo en el pueblo", "Comedor local: pepián o caldo.", []],
-      ["3:30 pm", "Regreso a Panajachel en lancha", "No esperen a la última lancha.", ["warn"]],
-      ["Noche", "Salir a bailar", "Panajachel (sábado animado) o San Pedro si se hospedan allá. Ver sección Fiesta.", []]
+      ["Sin alarma", "Desayuno sin prisa", "", ["rest"]],
+      ["10:00", "JetSki en el lago", "En la mañana el lago está más calmado; en la tarde sopla el xocomil. Selina Atitlán (Panajachel) alquila por hora; precio: Dato no disponible, preguntar y reservar antes.", ["res", "warn"]],
+      ["12:30", "Almuerzo en Panajachel", "Ver Guía › Dónde comer.", []],
+      ["Tarde", "Libre: piscina, siesta o compras en Calle Santander", "Para llegar con energía a la noche.", ["rest"]],
+      ["Noche", "Salir a bailar", "Panajachel: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar). Regresar juntos y en tuk-tuk o caminando en grupo.", ["warn"]]
     ]
   },
   {
-    date: "2027-01-17", dow: "Dom", title: "Mercado de Chichicastenango",
-    places: ["panajachel", "chichi"],
-    road: { label: "Chichicastenango", dir: "both" },
-    ask: "¿Qué vale la pena comprar en Chichi y a qué precio?",
+    date: "2027-01-17", dow: "Dom", title: "Un pueblo en lancha, sin correr",
+    places: ["panajachel", "san-juan", "panajachel"],
+    ask: "¿Qué hacemos y dónde almorzamos en San Juan La Laguna?",
     ev: [
-      ["Opcional 4:00", "Amanecer en la Nariz del Indio", "Solo con guía local (tour con transporte). Fuente: Q100–150 por persona.", ["res", "warn"]],
-      ["8:00", "Salida a Chichicastenango", "El mercado abre solo jueves y domingo. Aprox. 1–1.5 h por carretera.", []],
-      ["9:30", "Mercado e iglesia de Santo Tomás", "Lleven efectivo en billetes pequeños y cuiden celulares.", ["warn"]],
-      ["2:00 pm", "Regreso al lago", "Tarde libre: kayak, descanso o compras en Calle Santander.", []],
+      ["Sin alarma", "Desayuno tarde", "Después de la noche de baile.", ["rest"]],
+      ["10:00", "Lancha a San Juan La Laguna", "Q25 por persona en lancha pública; pregunten el precio antes de subir. Solo efectivo.", []],
+      ["10:45", "Pasear San Juan", "Murales, cooperativas de tejido y chocolate. Almorzar allá.", []],
+      ["Antes de las 2:30 pm", "Regreso a Panajachel", "En la tarde el lago se pone picado: no esperen la última lancha.", ["warn"]],
+      ["Tarde", "Piscina y atardecer en la casa", "", ["rest"]],
       ["Noche", "Última cena juntos", "Si el vuelo de Ariel es temprano el lunes: dormir en Antigua (a ~1 h del aeropuerto).", ["tbd"]]
     ]
   },
@@ -120,11 +129,20 @@ const DAYS = [
     road: { label: "Hacia Sololá · CA-1", dir: "out" },
     ask: "¿A qué hora salimos del lago para llegar a tiempo al aeropuerto?",
     ev: [
-      ["Temprano", "Salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
+      ["Según el vuelo", "Desayuno y salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
       ["Por confirmar", "Dejar a Ariel en La Aurora", "Llegar 3 h antes de un vuelo internacional.", ["tbd"]],
       ["Tarde", "Frontera y casa", "Cruzar con luz de día.", ["warn"]]
     ]
   }
+];
+
+/* Planes opcionales si sobra energía (no están en el itinerario) */
+const EXTRAS = [
+  { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h por carretera cada lado. Cambiaría el domingo tranquilo." },
+  { t: "Amanecer en la Nariz del Indio", n: "Salida 4 am con guía local, Q100–150 por persona." },
+  { t: "Santiago Atitlán", n: "Se puede sumar a la lancha del domingo, pero alarga el día." },
+  { t: "Kayak", n: "Mejor en la mañana, con el lago calmado." },
+  { t: "Fiesta en San Pedro", n: "Más ambiente, pero el regreso de noche solo es en lancha privada (cara)." }
 ];
 
 /* Lugares del mapa (x,y en el dibujo del lago: 400 de ancho × 340 de alto).
@@ -257,14 +275,14 @@ const CHECK = {
 
 /* Votaciones: ideas para que cada quien marque. id único. */
 const VOTES = [
-  { id: "nariz", t: "Amanecer en la Nariz del Indio (con guía)" },
-  { id: "chichi", t: "Mercado de Chichicastenango el domingo" },
-  { id: "sanpedro-noche", t: "Noche de fiesta en San Pedro" },
+  { id: "jetski", t: "JetSki el sábado en la mañana" },
+  { id: "bailar-pana", t: "Salir a bailar el sábado en Panajachel" },
+  { id: "sanjuan", t: "Lancha a San Juan el domingo" },
+  { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
+  { id: "nariz", t: "Amanecer en la Nariz del Indio (4 am, con guía)" },
   { id: "antigua", t: "Última noche en Antigua" },
   { id: "kayak", t: "Kayak en el lago" },
-  { id: "sanmarcos", t: "Tirarse al lago en San Marcos" },
-  { id: "hotel-atitlan", t: "Cena especial en Hotel Atitlán" },
-  { id: "tour-guia", t: "Tour con guía San Juan + Santiago" }
+  { id: "sanpedro-noche", t: "Noche de fiesta en San Pedro" }
 ];
 
 /* Fuentes de la investigación */
@@ -276,8 +294,8 @@ const SOURCES = [
   ["Lonely Planet: vida nocturna en el lago Atitlán", "https://www.lonelyplanet.com/guatemala/the-highlands-lago-de-atitlan/nightlife"],
   ["Fodor's: bares en Panajachel", "https://www.fodors.com/world/mexico-and-central-america/guatemala/the-highlands/places/panajachel/things-to-do/nightlife"],
   ["SalsaVida: Las Palmas Antigua", "https://salsavida.com/event/guatemala/antigua-guatemala/thursday-sunday-salsa-bachata-party-at-las-palmas-antigua/"],
+  ["Selina Atitlán: alquiler de JetSki por hora", "https://selinaatitlan.rezdy.com/545274/jet-skis"],
   ["ASISTUR 1500", "https://livinginguatemala.com/guides/asistur-1500-tourist-assistance-guatemala/"],
-  ["Hoteles en Panajachel con piscina (Booking)", "https://www.booking.com/pool/city/gt/panajachel-gt.html"],
-  ["Hotel Villa Santa Catarina (Hotels.com)", "https://hu.hotels.com/ho360570"],
-  ["Casa Palopó (Mr & Mrs Smith)", "https://www.mrandmrssmith.com/luxury-hotels/casa-palopo"]
+  ["Airbnb: casas de 3+ habitaciones con piscina en el lago (15–18 ene)", "https://www.airbnb.com/s/Lago-de-Atitlan--Guatemala/homes?min_bedrooms=3"],
+  ["Hoteles en Panajachel con piscina (Booking)", "https://www.booking.com/pool/city/gt/panajachel-gt.html"]
 ];
