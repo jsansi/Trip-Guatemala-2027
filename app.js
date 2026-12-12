@@ -13,12 +13,20 @@
   const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
   /* ---------- Navegación por pestañas ---------- */
-  const VIEWS = ["plan", "lago", "dinero", "guia", "grupo"];
-  function show(view) {
-    if (!VIEWS.includes(view)) view = "plan";
+  const VIEWS = ["inicio", "plan", "votar", "dinero", "guia"];
+  const OLD = { lago: "g-pueblos", grupo: "votar" }; // links viejos que ya circulan
+  // Acepta una vista (#plan) o una sección dentro de una vista (#g-maleta)
+  function show(h) {
+    h = OLD[h] || h;
+    let view = h, target = null;
+    if (!VIEWS.includes(h)) {
+      const el = h && document.getElementById(h), sec = el && el.closest(".view");
+      if (sec) { view = sec.id.slice(2); target = el; } else view = "inicio";
+    }
     $$(".view").forEach((v) => (v.hidden = v.id !== "v-" + view));
+    document.body.dataset.view = view;
     $$(".tabbar a[data-view]").forEach((a) => a.setAttribute("aria-current", a.dataset.view === view ? "page" : "false"));
-    window.scrollTo({ top: 0 });
+    if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 80); else window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", () => {
     const h = location.hash.slice(1);
@@ -33,10 +41,12 @@
     if (now < s) {
       const d = Math.floor((s - now) / 864e5), h = Math.floor(((s - now) % 864e5) / 36e5);
       el.innerHTML = `<b>${d}</b> días <b>${h}</b> h para salir`;
+      $("#home-cd").innerHTML = `Faltan <b>${d}</b> ${d === 1 ? "día" : "días"}`;
     } else if (now <= e) {
       const day = Math.floor((now - s) / 864e5) + 1;
       el.innerHTML = `Día <b>${day}</b> de ${DAYS.length}`;
-    } else el.textContent = "Viaje terminado. ¡Gracias por venir!";
+      $("#home-cd").innerHTML = `Hoy es el día <b>${day}</b> de ${DAYS.length}`;
+    } else { el.textContent = "Viaje terminado. ¡Gracias por venir!"; $("#home-cd").textContent = el.textContent; }
   }
 
   /* ---------- Plan ---------- */
@@ -63,10 +73,15 @@
     $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); drawLake(); }));
     const aq = $("#ai-q"); if (aq) aq.textContent = d.ask ? "«" + d.ask + "»" : "Rutas, comida, qué hacer ahora";
     $("#extras").innerHTML = EXTRAS.map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.n)}</span></li>`).join("");
+  }
+
+  /* ---------- Inicio ---------- */
+  function renderHome() {
+    $("#home-n").textContent = `${PEOPLE.length} viajeros · ${CARS.length} carros`;
     const open = PENDING.filter((p) => !p.done);
-    $("#pending").innerHTML = open.length
-      ? `<h2>Falta decidir <span class="count">${open.length}</span></h2><ul class="pend">${open.map((p) => `<li>${esc(p.t)}</li>`).join("")}</ul>`
-      : "";
+    $("#home-todo").innerHTML = open.length ? `<h3>Falta decidir <span class="count">${open.length}</span></h3>
+      <ul class="todo">${open.map((p) => `<li><span>${esc(p.t)}</span>${p.go ? `<a class="btn btn-s ${p.cta ? "btn-primary" : "btn-ghost"}" href="${p.go}">${esc(p.cta || "Ver")}</a>` : ""}</li>`).join("")}</ul>`
+      : `<h3>Todo decidido</h3><p class="hint">No queda nada pendiente. Solo falta ir.</p>`;
   }
 
   /* ---------- Mapa del lago ---------- */
@@ -115,7 +130,7 @@
     $$(".lake").forEach((el) => {
       el.innerHTML = lakeSVG(d.places, d.road);
       $$(".pt", el).forEach((g) => {
-        const go = () => { if (location.hash !== "#lago") location.hash = "#lago"; placeInfo(g.dataset.id); };
+        const go = () => { if (location.hash !== "#g-pueblos") location.hash = "#g-pueblos"; else show("g-pueblos"); placeInfo(g.dataset.id); };
         g.addEventListener("click", go);
         g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
       });
@@ -139,7 +154,12 @@
         <p>Maneja ${esc(c.driver)} · ${c.seats} asientos</p>
         <p class="riders">${riders.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}${riders.length < c.seats ? `<span class="free">${c.seats - riders.length} libres</span>` : ""}</p>
         <p class="muted">${esc(c.note)}</p></li>`;
-    }).join("");
+    }).join("") + (() => {
+      const loose = PEOPLE.filter((p) => !p.car);
+      return loose.length ? `<li class="car car-tbd"><div class="car-h"><b>Sin carro todavía</b><span class="tag tag-tbd">Por decidir</span></div>
+        <p class="riders">${loose.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}</p>
+        <p class="muted">Hay lugar en los dos carros.</p></li>` : "";
+    })();
   }
 
   /* ---------- Conversor ---------- */
@@ -287,10 +307,12 @@
     $("#exp-cat").innerHTML = EXPENSE_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
     $("#exp-split").innerHTML = PEOPLE.map((p) => `<label class="chk"><input type="checkbox" value="${p.id}" checked><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></label>`).join("");
     // Atajos para dividir: todos, una pareja o los de un carro
-    const quick = [["Todos", PEOPLE.map((p) => p.id)]]
-      .concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id)]))
-      .concat(CARS.map((c) => [c.name.split(" ")[0], PEOPLE.filter((p) => p.car === c.id).map((p) => p.id)]).filter(([, ids]) => ids.length));
-    $("#exp-quick").innerHTML = quick.map(([l], i) => `<button type="button" data-q="${i}">${esc(l)}</button>`).join("");
+    const quick = [["Todos", PEOPLE.map((p) => p.id), "all"]]
+      .concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id), "couple"]))
+      .concat(CARS.map((c) => { const ids = PEOPLE.filter((p) => p.car === c.id); return [`Los del ${c.name.split(" ")[0]} (${ids.map((p) => p.name).join(", ")})`, ids.map((p) => p.id), "car"]; }).filter(([, ids]) => ids.length));
+    const btn = (q, i) => `<button type="button" data-q="${i}">${q[2] === "car" ? icon("car") : ""}${esc(q[0])}</button>`;
+    const grp = (k, label) => { const items = quick.map((q, i) => [q, i]).filter(([q]) => q[2] === k); return items.length ? `<div class="quick-g${label ? "" : " quick-solo"}">${label ? `<span class="quick-l">${label}</span>` : ""}<div class="pills pills-btn">${items.map(([q, i]) => btn(q, i)).join("")}</div></div>` : ""; };
+    $("#exp-quick").innerHTML = `<p class="quick-t">Atajos para marcar personas</p>` + grp("all", "") + grp("couple", "Una pareja") + grp("car", "Gasolina de un carro");
     $$("#exp-quick button").forEach((b) => b.addEventListener("click", () => setSplit(quick[+b.dataset.q][1])));
     $$("#exp-mode button").forEach((b) => b.addEventListener("click", () => { byCouple = b.dataset.m === "pareja"; store.set("byCouple", byCouple); renderExp(); }));
     $("#exp-form").addEventListener("submit", (ev) => {
@@ -367,7 +389,8 @@
       return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
         <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> total 3 noches</span><span><b>${o.perCouple ? "~" + fmt(o.perCouple, "usd") : NA}</b> por pareja</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
-        <ul class="pc"><li class="pro" aria-label="Ventajas">${o.pros.map((x) => `<span>${esc(x)}</span>`).join("")}</li><li class="con" aria-label="Contras">${o.cons.map((x) => `<span>${esc(x)}</span>`).join("")}</li></ul>
+        <ul class="pc" aria-label="Ventajas">${o.pros.map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
+        <ul class="pc" aria-label="Contras">${o.cons.map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
         <div class="lodge-f">${voteSeg("h-" + o.id, "Voto para " + o.name)}<a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en Airbnb</a></div>
       </li>`;
     }).join("");
@@ -376,7 +399,6 @@
     $("#lodge-note").textContent = LODGING.note;
   }
   function renderGroup() {
-    $("#people").innerHTML = PEOPLE.map((p) => `<li><span class="avatar" style="--c:${p.color}">${esc(p.name[0])}</span><div><b>${esc(p.name)}</b><small>Sale de ${esc(p.from)}</small></div></li>`).join("");
     $("#sos").innerHTML = EMERGENCY.map((e) => {
       const link = e.tel ? `<a class="btn btn-call" href="tel:${e.tel}">${icon("phone")} ${esc(e.num)}</a>` : e.wa ? `<a class="btn btn-call" href="https://wa.me/${e.wa}" target="_blank" rel="noopener">${icon("chat")} ${esc(e.num)}</a>` : `<span class="na">${NA}</span>`;
       return `<li><div><b>${esc(e.name)}</b>${e.note ? `<small>${esc(e.note)}</small>` : ""}</div>${link}</li>`;
@@ -412,6 +434,7 @@
     const done = Object.values(st).filter(Boolean).length;
     $("#check-bar").style.setProperty("--p", (done / all) * 100 + "%");
     $("#check-n").textContent = `${done} de ${all} listos`;
+    $("#home-check").textContent = done ? `${done} de ${all} cosas listas` : `Lista de ${all} cosas para no olvidar nada`;
     $("#check").innerHTML = Object.entries(CHECK).map(([g, items]) => `<fieldset><legend>${esc(g)}</legend>${items.map((it) => {
       const k = g + "|" + it;
       return `<label class="chk"><input type="checkbox" data-k="${esc(k)}" ${st[k] ? "checked" : ""}><span>${esc(it)}</span></label>`;
@@ -458,12 +481,12 @@
   /* ---------- Inicio ---------- */
   function init() {
     countdown(); setInterval(countdown, 60000);
-    renderPlan(); renderLake(); drawLake();
+    renderHome(); renderPlan(); renderLake(); drawLake();
     const help = $("#help");
     if (!store.get("helpSeen", false)) { help.open = true; store.set("helpSeen", true); }
     initConv(); initExp(); renderGuide(); renderGroup(); initVoteShare(); initAsk(); initQuick();
     const h = location.hash.slice(1);
-    if (h.startsWith("g=")) importExpenses(h.slice(2)); else show(h || "plan");
+    if (h.startsWith("g=")) importExpenses(h.slice(2)); else show(h || (qDay ? "plan" : "inicio"));
     $("#updated").textContent = document.lastModified ? new Date(document.lastModified).toLocaleDateString("es-SV", { day: "numeric", month: "long", year: "numeric" }) : "";
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }

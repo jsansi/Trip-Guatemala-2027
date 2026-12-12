@@ -30,6 +30,12 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 014.5 5.7a2 2 0 012-2.2z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.6A8 8 0 1112 20a8 8 0 01-4.3-1.2z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-vote" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8.5 7.5l2.5 2.5 4.5-5.5M4 14h16"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12.5" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5.5v2M9 11v5M15 11v5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5V12l2-5h10l2 5v4.5M4 16.5h16M7.5 19.5v-3M16.5 19.5v-3M5 12h14"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12.5v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></symbol>
   </defs>
 </svg>
@@ -38,7 +44,7 @@
   <div class="top-in">
     <div>
       <h1>Atitlán con la gente</h1>
-      <p class="top-sub">15–18 ene 2027 · <span id="cd">…</span></p>
+      <p class="top-sub">15–18 ene 2027<span class="cd-w"> · <span id="cd">…</span></span></p>
     </div>
     <button class="rate-chip" type="button" data-conv aria-label="Abrir conversor de quetzales y dólares">
       <svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg> Q⇄$
@@ -48,71 +54,97 @@
 
 <main id="main">
 
-  <!-- ================= PLAN ================= -->
-  <section class="view" id="v-plan" aria-labelledby="h-plan">
-    <h2 class="sr" id="h-plan">Plan del viaje</h2>
-    <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Días del viaje"></div>
-    <p class="hint hint-days">Toca un día para ver su plan y su ruta en el mapa.</p>
-    <div class="lake" aria-live="polite"></div>
+  <!-- ================= INICIO ================= -->
+  <section class="view" id="v-inicio" aria-labelledby="h-inicio">
+    <div class="home-hero">
+      <div class="wrap">
+        <h2 id="h-inicio">Lago Atitlán, sin prisa</h2>
+        <p class="home-meta">Vie 15 – Lun 18 ene 2027 · base en Panajachel · <span id="home-n"></span></p>
+        <p class="home-cd" id="home-cd"></p>
+      </div>
+    </div>
     <div class="wrap">
+      <article class="panel" id="home-todo"></article>
+
+      <article class="panel">
+        <h3>Abrir</h3>
+        <ul class="go">
+          <li><a href="#plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span><b>Plan día a día</b><small>Qué hacemos cada día, con la ruta en el mapa</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#votar"><svg class="ic" aria-hidden="true"><use href="#i-vote"/></svg><span><b>Votar</b><small>Hospedaje y planes: Sí, Tal vez o No</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#dinero"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg><span><b>Dinero</b><small>Gastos del grupo: <b class="num" id="tile-exp">$0</b> · Q100 son <b class="num" id="tile-q100">…</b></small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#guia"><svg class="ic" aria-hidden="true"><use href="#i-guide"/></svg><span><b>Guía</b><small>Pueblos, carretera y frontera, comida, fiesta, clima</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#g-maleta" data-to="guia"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span><b>Maleta</b><small id="home-check">Lista para no olvidar nada</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+          <li><a href="#g-sos" data-to="guia" class="go-sos"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Emergencias</b><small>ASISTUR 1500, policía, bomberos</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3>Quiénes van y en qué carro</h3>
+        <ul class="cars" id="cars"></ul>
+      </article>
+
       <details class="panel help" id="help">
-        <summary>¿Cómo se usa esta página?</summary>
+        <summary>Cómo funciona esta página</summary>
         <ul class="help-l">
-          <li><b>Abajo, las pestañas:</b> Plan (día a día) · Lago (mapa, pueblos, autos, frontera) · <span class="ai-dot">IA</span> · Dinero (conversor y gastos) · Guía (comida, fiesta, clima) · Grupo (votar hospedaje y planes, maleta, emergencias).</li>
-          <li><b>Arriba a la derecha, Q⇄$:</b> convierte quetzales y dólares.</li>
-          <li><b>Botón IA (centro):</b> abre ChatGPT, Claude o Gemini con la pregunta ya escrita y los datos del viaje. Gratis.</li>
-          <li><b>Etiquetas:</b> <span class="tag tag-rest">Descanso</span> tiempo libre · <span class="tag tag-res">Reservar</span> hay que apartar · <span class="tag tag-warn">Ojo</span> cuidado · <span class="tag tag-tbd">Por confirmar</span> falta un dato.</li>
-          <li><b>Votos, gastos y maleta</b> se guardan solo en tu celular. Para que los demás los vean, usen los botones «Enviar… por WhatsApp».</li>
+          <li><b>Pestañas de abajo:</b> Inicio, Plan, IA, Votar, Dinero y Guía.</li>
+          <li><b>Q⇄$ (arriba a la derecha):</b> convierte quetzales y dólares desde cualquier pantalla.</li>
+          <li><b>IA (botón amarillo):</b> abre ChatGPT, Claude o Gemini con la pregunta escrita y los datos del viaje. Gratis.</li>
+          <li><b>Etiquetas del plan:</b> <span class="tag tag-rest">Descanso</span> tiempo libre · <span class="tag tag-res">Reservar</span> hay que apartar · <span class="tag tag-warn">Ojo</span> cuidado · <span class="tag tag-tbd">Por confirmar</span> falta un dato.</li>
+          <li><b>Votos, gastos y maleta</b> se guardan solo en tu celular. Para que el grupo los vea, usen «Enviar por WhatsApp».</li>
         </ul>
       </details>
-      <div class="tiles">
-        <button class="tile" type="button" data-conv>
-          <span class="tile-k">Q100 son</span>
-          <b class="tile-v" id="tile-q100">…</b>
-        </button>
-        <a class="tile" href="#dinero">
-          <span class="tile-k">Gastos del grupo</span>
-          <b class="tile-v" id="tile-exp">$0</b>
-        </a>
-        <button class="tile tile-ai" type="button" data-ask>
-          <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
-          <span><b>Preguntar a la IA</b><span id="ai-q">Rutas, comida, qué hacer ahora</span></span>
-        </button>
-      </div>
-      <article class="panel" id="day-body"></article>
-      <article class="panel">
-        <h3>Si sobra energía</h3>
-        <p class="hint">Planes opcionales, fuera del itinerario. Vótenlos en Grupo.</p>
-        <ul class="defs" id="extras"></ul>
-      </article>
-      <article class="panel panel-pend" id="pending"></article>
     </div>
   </section>
 
-  <!-- ================= LAGO ================= -->
-  <section class="view" id="v-lago" aria-labelledby="h-lago" hidden>
-    <div class="wrap"><h2 class="view-h" id="h-lago">El lago y la ruta</h2></div>
-    <div class="lake"></div>
+  <!-- ================= PLAN ================= -->
+  <section class="view" id="v-plan" aria-labelledby="h-plan" hidden>
+    <h2 class="sr" id="h-plan">Plan día a día</h2>
+    <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Días del viaje"></div>
+    <div class="lake" aria-live="polite"></div>
     <div class="wrap">
-      <p class="hint">Toca un punto del mapa para ver ese pueblo en la lista.</p>
+      <p class="hint">Toca un pueblo del mapa para leer sobre él en la Guía.</p>
+      <article class="panel" id="day-body"></article>
+      <button class="tile tile-ai" type="button" data-ask>
+        <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+        <span><b>Preguntar a la IA sobre este día</b><span id="ai-q">Rutas, comida, qué hacer ahora</span></span>
+      </button>
       <article class="panel">
-        <h3>Pueblos</h3>
-        <ul class="defs" id="places"></ul>
+        <h3>Si sobra energía</h3>
+        <p class="hint">Fuera del itinerario. Si les interesan, vótenlos en <a href="#votar">Votar</a>.</p>
+        <ul class="defs" id="extras"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= VOTAR ================= -->
+  <section class="view" id="v-votar" aria-labelledby="h-votar" hidden>
+    <div class="wrap">
+      <h2 class="view-h" id="h-votar">Votar</h2>
+      <p class="lede">Tres pasos: elige tu nombre, marca tus votos y mándalos al grupo.</p>
+      <article class="panel panel-me">
+        <h3><span class="step">1</span> ¿Quién eres?</h3>
+        <div class="me" id="me" role="group" aria-label="Quién eres"></div>
+      </article>
+      <article class="panel" id="hospedaje">
+        <h3><span class="step">2</span> Hospedaje</h3>
+        <p class="hint" id="lodge-status"></p>
+        <ul class="lodge" id="lodge"></ul>
+        <p class="note" id="lodge-checked"></p>
+        <details class="more"><summary>Qué buscamos y qué se descartó</summary>
+          <ul class="bul" id="lodge-wants"></ul>
+          <p class="note" id="lodge-note"></p>
+        </details>
       </article>
       <article class="panel">
-        <h3>Ruta en carro</h3>
-        <ul class="defs" id="route"></ul>
+        <h3><span class="step">2</span> Planes</h3>
+        <p class="hint">Nada es obligatorio: el viaje es tranquilo.</p>
+        <ul class="votes" id="votes"></ul>
       </article>
-      <article class="panel">
-        <h3>Autos</h3>
-        <ul class="cars" id="cars"></ul>
-      </article>
-      <article class="panel">
-        <h3>Frontera: qué llevar</h3>
-        <ul class="bul" id="border-docs"></ul>
-        <h3 class="h-gap">Consejos de manejo</h3>
-        <ul class="bul" id="border-tips"></ul>
-        <p class="note" id="border-note"></p>
+      <article class="panel panel-send">
+        <h3><span class="step">3</span> Mandar al grupo</h3>
+        <p class="hint">Abre WhatsApp con todos tus votos listos para enviar.</p>
+        <p class="err" id="votes-err" role="alert"></p>
+        <button class="btn btn-primary" type="button" id="votes-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar mis votos por WhatsApp</button>
       </article>
     </div>
   </section>
@@ -129,7 +161,7 @@
             <span class="conv-cur">Q</span>
             <input class="conv-in" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Monto a convertir">
           </label>
-          <button class="conv-swap icon-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
+          <button class="conv-swap icon-btn" type="button" aria-label="Cambiar de quetzales a dólares"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
           <output class="conv-out" aria-live="polite">$0.00</output>
           <div class="conv-quick"></div>
           <p class="rate-label note"></p>
@@ -142,36 +174,42 @@
           <div class="total"><b id="exp-total">$0.00</b><small id="exp-total-q"></small></div>
         </div>
         <ol class="steps">
-          <li>Quien paga con su tarjeta lo anota abajo.</li>
+          <li>Quien paga con su tarjeta lo anota aquí.</li>
           <li>La app calcula cuánto le transfiere cada pareja.</li>
-          <li>Al transferir, toquen «Ya transfirió».</li>
-          <li>Una sola persona lleva la lista y la manda al grupo por WhatsApp.</li>
+          <li>Cuando transfieran, toquen «Ya transfirió».</li>
         </ol>
         <ul class="cats" id="exp-cats"></ul>
         <ul class="exp-list" id="exp-list"></ul>
+      </article>
+
+      <article class="panel">
+        <h3>Anotar un gasto</h3>
         <form id="exp-form" class="form" novalidate>
-          <label class="field"><span>Qué se pagó</span><input id="exp-desc" type="text" placeholder="Ej. hotel 2 noches" autocomplete="off"></label>
+          <label class="field"><span>Qué se pagó</span><input id="exp-desc" type="text" placeholder="Ej. casa 3 noches" autocomplete="off"></label>
           <div class="field-row">
             <label class="field"><span>Monto</span><input id="exp-amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
             <label class="field field-s"><span>Moneda</span><select id="exp-cur"><option value="gtq">Q</option><option value="usd">$</option></select></label>
-            <label class="field"><span>Pagó con su tarjeta</span><select id="exp-payer"></select></label>
           </div>
+          <label class="field"><span>¿Quién pagó?</span><select id="exp-payer"></select></label>
           <label class="field"><span>Tipo de gasto</span><select id="exp-cat"></select></label>
-          <fieldset class="field"><legend>Dividir entre</legend>
-            <div class="pills pills-btn quick" id="exp-quick" aria-label="Atajos para dividir"></div>
+          <fieldset class="field"><legend>¿Entre quiénes se divide?</legend>
             <div class="chips" id="exp-split"></div>
+            <div class="quick" id="exp-quick"></div>
           </fieldset>
           <p class="err" id="exp-err" role="alert"></p>
           <button class="btn btn-primary" type="submit">Agregar gasto</button>
         </form>
-        <div class="row-h h-gap"><h3>Para quedar a mano</h3>
+      </article>
+
+      <article class="panel">
+        <div class="row-h"><h3>Para quedar a mano</h3>
           <div class="seg seg-s" id="exp-mode" role="group" aria-label="Cuadrar cuentas">
             <button type="button" data-m="pareja">Por pareja</button><button type="button" data-m="persona">Por persona</button>
           </div>
         </div>
         <ul class="settle" id="exp-settle"></ul>
-        <button class="btn btn-ghost" type="button" id="exp-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar al grupo por WhatsApp</button>
-        <p class="note">Los montos en Q se pasan a $ con la tasa del día en que se anotaron. El link de WhatsApp deja cargar la misma lista en otro celular.</p>
+        <button class="btn btn-ghost" type="button" id="exp-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar cuentas al grupo por WhatsApp</button>
+        <p class="note">Conviene que una sola persona lleve la lista. Los montos en Q se pasan a $ con la tasa del día en que se anotaron; el link de WhatsApp carga la misma lista en otro celular.</p>
       </article>
     </div>
   </section>
@@ -181,13 +219,26 @@
     <div class="wrap">
       <h2 class="view-h" id="h-guia">Guía</h2>
       <nav class="jump" aria-label="Secciones de la guía">
-        <a href="#g-comida">Comida</a><a href="#g-fiesta">Fiesta</a><a href="#g-precios">Precios</a><a href="#g-clima">Clima y ropa</a><a href="#g-seguridad">Seguridad</a>
+        <a href="#g-pueblos">Pueblos</a><a href="#g-carretera">Carretera</a><a href="#g-comida">Comida</a><a href="#g-fiesta">Fiesta</a><a href="#g-precios">Precios</a><a href="#g-clima">Clima y ropa</a><a href="#g-seguridad">Seguridad</a><a href="#g-maleta">Maleta</a><a href="#g-sos">Emergencias</a>
       </nav>
+      <article class="panel" id="g-pueblos">
+        <h3>Pueblos del lago</h3>
+        <ul class="defs" id="places"></ul>
+      </article>
+      <article class="panel" id="g-carretera">
+        <h3>Carretera y frontera</h3>
+        <ul class="defs" id="route"></ul>
+        <h4 class="sub">Qué llevar a la frontera</h4>
+        <ul class="bul" id="border-docs"></ul>
+        <h4 class="sub">Consejos de manejo</h4>
+        <ul class="bul" id="border-tips"></ul>
+        <p class="note" id="border-note"></p>
+      </article>
       <article class="panel" id="g-comida">
         <h3>Dónde comer</h3>
         <p class="note">Niveles de precio según livinginguatemala.com (dic 2026). No publican precios de menú.</p>
         <ul class="list-lvl" id="food"></ul>
-        <h3 class="h-gap">Platos que hay que probar</h3>
+        <h4 class="sub">Platos que hay que probar</h4>
         <ul class="pills" id="dishes"></ul>
       </article>
       <article class="panel" id="g-fiesta">
@@ -201,12 +252,22 @@
       <article class="panel" id="g-clima">
         <h3>Clima en enero</h3>
         <ul class="clima" id="clima"></ul>
-        <h3 class="h-gap">Qué ponerse</h3>
+        <h4 class="sub">Qué ponerse</h4>
         <ul class="defs" id="looks"></ul>
       </article>
       <article class="panel" id="g-seguridad">
         <h3>Seguridad</h3>
         <ul class="bul" id="safety"></ul>
+      </article>
+      <article class="panel" id="g-maleta">
+        <div class="row-h"><h3>Maleta</h3><small id="check-n"></small></div>
+        <p class="hint">Marca lo que ya empacaste. Se guarda en tu celular.</p>
+        <div class="bar" id="check-bar" role="presentation"><i></i></div>
+        <div class="check" id="check"></div>
+      </article>
+      <article class="panel panel-sos" id="g-sos">
+        <h3>Emergencias</h3>
+        <ul class="sos" id="sos"></ul>
       </article>
       <article class="panel">
         <h3>Fuentes</h3>
@@ -215,62 +276,15 @@
       </article>
     </div>
   </section>
-
-  <!-- ================= GRUPO ================= -->
-  <section class="view" id="v-grupo" aria-labelledby="h-grupo" hidden>
-    <div class="wrap">
-      <h2 class="view-h" id="h-grupo">Grupo</h2>
-      <article class="panel">
-        <h3>Viajeros</h3>
-        <ul class="people" id="people"></ul>
-      </article>
-      <article class="panel panel-me">
-        <h3>1. ¿Quién eres?</h3>
-        <p class="hint">Toca tu nombre. Así tus votos llevan tu color y tu nombre al enviarlos.</p>
-        <div class="me" id="me" role="group" aria-label="Quién eres"></div>
-      </article>
-      <article class="panel" id="hospedaje">
-        <h3>2. Hospedaje: voten</h3>
-        <p class="muted" id="lodge-status"></p>
-        <p class="hint">Lean ventajas (✓) y contras (✗) de cada casa y marquen <b>Sí</b>, <b>Tal vez</b> o <b>No</b>. «Ver en Airbnb» abre la casa con fotos.</p>
-        <ul class="lodge" id="lodge"></ul>
-        <p class="note" id="lodge-checked"></p>
-        <details class="more"><summary>Qué buscamos y qué se descartó</summary>
-          <ul class="bul" id="lodge-wants"></ul>
-          <p class="note" id="lodge-note"></p>
-        </details>
-      </article>
-      <article class="panel">
-        <h3>3. ¿Qué quieren hacer?</h3>
-        <p class="hint">Marquen cada plan. Nada es obligatorio: el viaje es tranquilo.</p>
-        <ul class="votes" id="votes"></ul>
-      </article>
-      <article class="panel panel-send">
-        <h3>4. Enviar sus votos</h3>
-        <p class="hint">Abre WhatsApp con sus votos (hospedaje y planes) listos para mandar al grupo.</p>
-        <p class="err" id="votes-err" role="alert"></p>
-        <button class="btn btn-primary" type="button" id="votes-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar mis votos por WhatsApp</button>
-      </article>
-      <article class="panel">
-        <div class="row-h"><h3>Maleta</h3><small id="check-n"></small></div>
-        <div class="bar" id="check-bar" role="presentation"><i></i></div>
-        <div class="check" id="check"></div>
-      </article>
-      <article class="panel panel-sos">
-        <h3>Emergencias</h3>
-        <ul class="sos" id="sos"></ul>
-      </article>
-    </div>
-  </section>
 </main>
 
 <nav class="tabbar" aria-label="Secciones">
+  <a href="#inicio" data-view="inicio"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span></a>
   <a href="#plan" data-view="plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan</span></a>
-  <a href="#lago" data-view="lago"><svg class="ic" aria-hidden="true"><use href="#i-lake"/></svg><span>Lago</span></a>
   <button type="button" class="tab-ai" data-ask aria-label="Preguntar a la IA"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>IA</span></button>
+  <a href="#votar" data-view="votar"><svg class="ic" aria-hidden="true"><use href="#i-vote"/></svg><span>Votar</span></a>
   <a href="#dinero" data-view="dinero"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg><span>Dinero</span></a>
   <a href="#guia" data-view="guia"><svg class="ic" aria-hidden="true"><use href="#i-guide"/></svg><span>Guía</span></a>
-  <a href="#grupo" data-view="grupo"><svg class="ic" aria-hidden="true"><use href="#i-group"/></svg><span>Grupo</span></a>
 </nav>
 
 <!-- Hoja: preguntar a la IA -->

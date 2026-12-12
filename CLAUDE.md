@@ -22,7 +22,7 @@ Viajeros confirmados: Jaime, Ariel, Angel, Nicole, Jenny, Milton (pueden sumarse
 - `data.js`: **todo el contenido** (TRIP, PEOPLE, CARS, PENDING, DAYS, PLACES, ROUTE, BORDER, FOOD, PARTY, PRICES, CLIMA, LOOKS, SAFETY, EMERGENCY, CHECK, VOTES, SOURCES). Casi todo cambio se hace aquí.
 - `app.js`: lógica (pestañas, mapa SVG del lago, conversor con tasa de open.er-api.com y respaldo, gastos, votos, checklist, botón IA).
 - `styles.css`: diseño «Carta del lago». Tokens en `:root`.
-- `index.html`: estructura de las 5 vistas (Plan, Lago, Dinero, Guía, Grupo) y las hojas (IA, conversor, importar gastos).
+- `index.html`: estructura de las 5 vistas (Inicio, Plan, Votar, Dinero, Guía; la IA es un botón) y las hojas (IA, conversor, importar gastos).
 - `sw.js`: funciona sin internet. **Subir `VERSION`** cada vez que se publiquen cambios.
 - `PRODUCT.md`, `.impeccable/`: contexto de diseño (skill Impeccable). Para cambios visuales usar Impeccable, no Taste.
 

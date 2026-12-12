@@ -35,10 +35,10 @@ const CARS = [
 /* Pendientes del grupo: done:true cuando se resuelva */
 const PENDING = [
   { t: "Boleto de Ariel (Richmond → La Aurora): número de vuelo y horarios de llegada y salida", done: false },
-  { t: "¿En cuál auto van Jenny y Milton?", done: false },
+  { t: "¿En cuál carro van Jenny y Milton?", done: false },
   { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
-  { t: "Hospedaje: votar en Grupo y reservar (máx. ~$300 por pareja)", done: false },
-  { t: "¿Última noche en Antigua? Depende de la hora del vuelo de regreso de Ariel", done: false },
+  { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
+  { t: "¿Última noche en Antigua? Depende de la hora del vuelo de regreso de Ariel", done: false, go: "#votar", cta: "Votar" },
   { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
   { t: "Presupuesto por pareja", done: false },
   { t: "¿Se une más gente?", done: false }
