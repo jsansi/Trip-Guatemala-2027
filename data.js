@@ -139,13 +139,58 @@ const DAYS = [
   }
 ];
 
-/* Planes opcionales si sobra energía (no están en el itinerario) */
-const EXTRAS = [
-  { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h por carretera cada lado. Cambiaría el domingo tranquilo." },
-  { t: "Amanecer en la Nariz del Indio", n: "Salida 4 am con guía local, Q100–150 por persona." },
-  { t: "Santiago Atitlán", n: "Se puede sumar a la lancha del domingo, pero alarga el día." },
-  { t: "Kayak", n: "Mejor en la mañana, con el lago calmado." }
+/* Planes según el mood del día. safe = nota de seguridad para ese plan */
+const MOODS = [
+  { id: "tranqui", name: "Tranquilos", plans: [
+    { t: "Tarde de piscina en la casa", n: "Con snacks del súper. Cero carro, cero lancha." },
+    { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander." },
+    { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie.", safe: "Volver a la casa apenas oscurezca, en grupo." },
+    { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Guía › Precios." }
+  ] },
+  { id: "aventura", name: "Aventura", plans: [
+    { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil." },
+    { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla." },
+    { t: "Amanecer en la Nariz del Indio", n: "Tour de 4 am con transporte, Q100–150 por persona.", safe: "Solo con guía local: ha habido asaltos en senderos." }
+  ] },
+  { id: "fiesta", name: "Fiesta", plans: [
+    { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca." },
+    { t: "Bailar en Panajachel", n: "Sócrates, El Aleph o Chapiteau (confirmen que sigan abiertas).", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche." }
+  ] },
+  { id: "pueblos", name: "Pueblos y cultura", plans: [
+    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía." },
+    { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía." },
+    { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz." },
+    { t: "Paseo corto por Antigua", n: "Solo de camino al aeropuerto (viernes o lunes, según el vuelo de Ariel).", safe: "No manejar de noche." }
+  ] },
+  { id: "comida", name: "Con hambre", plans: [
+    { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer." },
+    { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos." },
+    { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados." }
+  ] },
+  { id: "frio", name: "Día frío o lluvioso", plans: [
+    { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana." },
+    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel." },
+    { t: "Juegos y película en la casa", n: "Lleven cartas o un juego de mesa." }
+  ] }
 ];
+
+/* Supermercados y compras en Panajachel. Directorios en línea, sin fecha: confirmar horarios en el lugar. */
+const SHOPS = {
+  stores: [
+    { name: "La Bodegona", where: "Calle Principal, frente al mercado municipal", what: "Supermercado grande: comida, bebidas, limpieza." },
+    { name: "La Torre", where: "Calle Principal, casi enfrente de los Bomberos Voluntarios", what: "Supermercado de cadena." },
+    { name: "Despensa Familiar", where: "Los directorios no coinciden en la dirección (Calle El Amate o Calle del Estadio)", what: "Cadena de precios bajos. Confirmen dónde queda al llegar." },
+    { name: "Sandra's Market", where: "Calle Principal y otra en Calle Santander", what: "Tienda con productos para turistas." },
+    { name: "Mercado municipal", where: "Parte alta de la Calle Principal", what: "Frutas y verduras más frescas y baratas. Mercado diario." }
+  ],
+  distance: "Distancia a la casa: Dato no disponible hasta elegir hospedaje. La Casa en Panajachel está a ~8 min a pie del lago; revisen el mapa de Airbnb.",
+  safety: [
+    "Hagan las compras de día. La Calle Principal y la Calle Santander son las calles céntricas y con más gente.",
+    "De noche eviten calles laterales oscuras y las afueras del pueblo; si hay que salir, en grupo.",
+    "En el mercado cuiden celulares y billeteras (hay carteristas en lugares llenos).",
+    "Si van en carro, parqueen frente a la tienda y no dejen nada a la vista."
+  ]
+};
 
 /* Lugares del mapa (x,y en el dibujo del lago: 400 de ancho × 340 de alto).
    side = de qué lado va el nombre (r derecha, l izquierda) */
@@ -301,6 +346,9 @@ const SOURCES = [
   ["Fodor's: bares en Panajachel", "https://www.fodors.com/world/mexico-and-central-america/guatemala/the-highlands/places/panajachel/things-to-do/nightlife"],
   ["SalsaVida: Las Palmas Antigua", "https://salsavida.com/event/guatemala/antigua-guatemala/thursday-sunday-salsa-bachata-party-at-las-palmas-antigua/"],
   ["Selina Atitlán: alquiler de JetSki por hora", "https://selinaatitlan.rezdy.com/545274/jet-skis"],
+  ["Atitlán Vida: mercados y supermercados del lago", "https://atitlanvida.com/eat/markets-groceries/"],
+  ["Pana tu Destino: supermercados y abarroterías", "https://panatudestino.com/index.php/super-mercados-y-abarroterias/"],
+  ["SheRoamsSolo: seguridad en Panajachel", "https://www.sheroamssolo.com/safety/guatemala/panajachel"],
   ["ASISTUR 1500", "https://livinginguatemala.com/guides/asistur-1500-tourist-assistance-guatemala/"],
   ["Airbnb: casas de 3+ habitaciones con piscina en el lago (15–18 ene)", "https://www.airbnb.com/s/Lago-de-Atitlan--Guatemala/homes?min_bedrooms=3"],
   ["Hoteles en Panajachel con piscina (Booking)", "https://www.booking.com/pool/city/gt/panajachel-gt.html"]

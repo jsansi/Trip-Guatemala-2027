@@ -417,3 +417,15 @@ body[data-view="inicio"] .cd-w { display: none; }
 .quick-solo { grid-template-columns: 1fr; }
 
 .view .panel[id] { scroll-margin-top: 84px; }
+
+/* ---------- Mood del día ---------- */
+.mood-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.mood-tabs button { border: 0; background: var(--mist); color: var(--cobalt); font-weight: 700; font-size: .88rem; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; transition: background .2s; }
+.mood-tabs button:hover { background: var(--lake-l); }
+.mood-tabs button[aria-selected="true"] { background: var(--cobalt); color: #fff; }
+.mood-list li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+.mood-list li:first-child { border-top: 0; }
+.mood-list b { color: var(--cobalt); }
+.mood-list span { color: var(--muted); font-size: .92rem; }
+.mood-list .safe { display: grid; grid-template-columns: 18px 1fr; gap: 6px; color: var(--ok); font-weight: 600; font-size: .86rem; margin-top: 2px; }
+.mood-list .safe .ic { width: 16px; height: 16px; margin-top: 2px; }

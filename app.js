@@ -72,7 +72,16 @@
       </ol>`;
     $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); drawLake(); }));
     const aq = $("#ai-q"); if (aq) aq.textContent = d.ask ? "«" + d.ask + "»" : "Rutas, comida, qué hacer ahora";
-    $("#extras").innerHTML = EXTRAS.map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.n)}</span></li>`).join("");
+  }
+
+  /* ---------- Planes según el mood ---------- */
+  let mood = store.get("mood", MOODS[0].id);
+  function renderMoods() {
+    if (!MOODS.some((m) => m.id === mood)) mood = MOODS[0].id;
+    $("#mood-tabs").innerHTML = MOODS.map((m) => `<button type="button" role="tab" aria-selected="${m.id === mood}" data-m="${m.id}">${esc(m.name)}</button>`).join("");
+    const m = MOODS.find((x) => x.id === mood);
+    $("#mood-list").innerHTML = m.plans.map((p) => `<li><b>${esc(p.t)}</b><span>${esc(p.n)}</span>${p.safe ? `<span class="safe">${icon("shield")}${esc(p.safe)}</span>` : ""}</li>`).join("");
+    $$("#mood-tabs button").forEach((b) => b.addEventListener("click", () => { mood = b.dataset.m; store.set("mood", mood); renderMoods(); }));
   }
 
   /* ---------- Inicio ---------- */
@@ -352,7 +361,13 @@
   }
 
   /* ---------- Guía ---------- */
+  function renderShops() {
+    $("#shop-distance").textContent = SHOPS.distance;
+    $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
+    $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
+  }
   function renderGuide() {
+    renderShops();
     const nd = (v) => (v == null ? `<span class="na">${NA}</span>` : esc(v));
     $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
     $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
@@ -481,7 +496,7 @@
   /* ---------- Inicio ---------- */
   function init() {
     countdown(); setInterval(countdown, 60000);
-    renderHome(); renderPlan(); renderLake(); drawLake();
+    renderHome(); renderPlan(); renderMoods(); renderLake(); drawLake();
     const help = $("#help");
     if (!store.get("helpSeen", false)) { help.open = true; store.set("helpSeen", true); }
     initConv(); initExp(); renderGuide(); renderGroup(); initVoteShare(); initAsk(); initQuick();
