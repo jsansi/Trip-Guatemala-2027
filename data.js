@@ -41,14 +41,15 @@ const CARS = [
 const PENDING = [
   { t: "Ariel aterriza en La Aurora el viernes 15 a las 5:50 am", done: true, sec: "grupo" },
   { t: "Vuelo de Ariel: Avianca AV655 llega el vie 15 a las 5:50 am; regreso Avianca AV654 sale el lun 18 a las 8:00 pm", done: true, sec: "grupo" },
-  { t: "Lunes 18: si dejan a Ariel en el aeropuerto a las 5:00 pm (3 h antes de su vuelo), el regreso a El Salvador sería de noche. Decidir: ¿regresar de noche, dormir otra noche en Guatemala o salir antes?", done: false, sec: "grupo" },
+  { t: "Lunes 18: el grupo sale del lago a las 6 am para dormir en El Salvador", done: true, sec: "grupo" },
+  { t: "Ariel el lunes: ¿espera ~10 h en el aeropuerto, se queda en el lago y toma un shuttle compartido al aeropuerto ($32–40 por persona, livinginguatemala sep 2026; se quedaría sola) o cambia su vuelo a uno más temprano?", done: false, sec: "grupo" },
   { t: "Todos en la camioneta de Walter: ¿modelo, cuántos asientos y caben las maletas de 6?", done: false, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false, sec: "frontera" },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
-  { t: "Antigua (lo pidió Ariel) es opcional: ¿el viernes después de recogerla, el lunes o no ir?", done: false, go: "#s-planes", cta: "Votar" },
+  { t: "Antigua (lo pidió Ariel) es opcional: ¿el viernes después de recogerla o no ir? El lunes ya no da tiempo", done: false, go: "#s-planes", cta: "Votar" },
   { t: "Presupuesto por pareja", done: false },
   { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true, sec: "grupo" }
 ];
@@ -121,15 +122,16 @@ const LODGING = {
    ask = pregunta sugerida para la IA ese día.
    tag "res" = hay que reservar · "warn" = ojo · "tbd" = por confirmar */
 const DAYS = [
+  /* ev: [hora, actividad, nota, etiquetas, consejo de seguridad] */
   {
     date: "2027-01-14", dow: "Jue", title: "Salida a Guatemala",
     places: [],
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
-      ["Antes de las 2:00 pm", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango.", []],
-      ["2:00–3:00 pm", "Salida de Santa Tecla en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", []],
-      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"]],
-      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: el tramo de la frontera a la ciudad será de noche. Vayan por la carretera principal, sin paradas en lugares solos, y lleguen directo al hospedaje.", ["tbd", "warn"]]
+      ["Antes de las 2:00 pm", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango.", [], "Salgan con tiempo para no manejar con prisa. Avisen en el grupo al llegar."],
+      ["2:00–3:00 pm", "Salida de Santa Tecla en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", [], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
+      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
+      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: el tramo de la frontera a la ciudad será de noche.", ["tbd", "warn"], "Vayan por la carretera principal, sin paradas en lugares solos, y directo al hospedaje. Parqueen adentro o en parqueo vigilado."]
     ]
   },
   {
@@ -138,12 +140,12 @@ const DAYS = [
     road: { label: "Desde Sololá · CA-1", dir: "in" },
     ask: "¿Dónde desayunamos de camino del aeropuerto La Aurora a Panajachel?",
     ev: [
-      ["5:50", "Ariel aterriza en La Aurora (Avianca AV655)", "Sale de Washington D.C. a las 2:30 am, vuelo directo de 4 h 20 min. Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala.", []],
-      ["Mañana", "Desayuno en el camino y directo al lago", "Lugar del desayuno: por definir. Ruta: Panamericana (CA-1) → Los Encuentros → Sololá → Panajachel.", ["tbd"]],
-      ["Opcional", "Paseo corto en Antigua", "Solo si el grupo quiere: queda a ~1 h del aeropuerto. Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
-      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Si llegan temprano, pregunten al anfitrión si pueden entrar antes de la hora de check-in. No manejar de noche.", ["warn"]],
+      ["5:50", "Ariel aterriza en La Aurora (Avianca AV655)", "Sale de Washington D.C. a las 2:30 am, vuelo directo de 4 h 20 min. Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas.", [], "Espérenla en el área de llegadas o en el parqueo oficial. No acepten ayuda de desconocidos con las maletas. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala."],
+      ["Mañana", "Desayuno en el camino y directo al lago", "Lugar del desayuno: por definir. Ruta: Panamericana (CA-1) → Los Encuentros → Sololá → Panajachel.", ["tbd"], "Paren en restaurantes con parqueo vigilado sobre la CA-1, no a la orilla de la carretera."],
+      ["Opcional", "Paseo corto en Antigua", "Solo si el grupo quiere: queda a ~1 h del aeropuerto. Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"], "Parqueo pagado y nada a la vista en la camioneta. Celulares en bolsa de adelante."],
+      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Si llegan temprano, pregunten al anfitrión si pueden entrar antes de la hora de check-in.", ["warn"], "La bajada de Sololá a Panajachel es empinada: marcha baja y sin pegarse al de adelante. No manejar de noche."],
       ["Tarde", "Descanso: ducha y siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
-      ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", []]
+      ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", [], "Ir y volver en grupo por calles iluminadas."]
     ]
   },
   {
@@ -151,13 +153,13 @@ const DAYS = [
     places: ["panajachel", "rostro-maya", "san-juan", "panajachel"],
     ask: "¿Qué tour al Rostro Maya recoge en Panajachel y cuánto cobra?",
     ev: [
-      ["4:00 am", "Tour al Rostro Maya (Nariz del Indio)", "Con tour que los recoja en la casa en carro: a esa hora no hay lanchas públicas (la primera sale a las 7 am). Subida corta pero empinada, 30–45 min desde Santa Clara La Laguna. Tours locales con transporte Q100–200 por persona (livinginguatemala, inicio de 2026); en páginas como Expedia, $35–88. Lleven linterna, chumpa y efectivo para la entrada (precio: Dato no disponible).", ["res", "warn"]],
-      ["Amanecer", "Ver salir el sol sobre el lago y los volcanes", "Si el pronóstico de la noche anterior dice nublado, mejor cambiar el día: con nubes no se ve nada.", ["tbd"]],
-      ["8:30", "Bajar a San Juan La Laguna y desayunar", "El cerro queda arriba de San Juan. Pidan al tour que los deje ahí en vez de volver a Panajachel.", []],
-      ["9:30", "Pasear San Juan", "Lo pidió Ariel. Murales, cooperativas de tejido con tintes naturales y chocolate.", []],
-      ["11:30", "Lancha pública de regreso a Panajachel", "Q25 por persona; pregunten el precio antes de subir. Volver antes del mediodía, cuando el lago se pone picado.", ["warn"]],
+      ["4:00 am", "Tour al Rostro Maya (Nariz del Indio)", "Con tour que los recoja en la casa en carro: a esa hora no hay lanchas públicas (la primera sale a las 7 am). Subida corta pero empinada, 30–45 min desde Santa Clara La Laguna. Tours locales con transporte Q100–200 por persona (livinginguatemala, 2026); en páginas como Expedia, $35–88. Lleven linterna, chumpa y efectivo para la entrada (precio: Dato no disponible).", ["res", "warn"], "Reserven con un operador con buenas reseñas y guía local con gafete, y confirmen quién los recoge. Nunca suban por su cuenta de noche: ha habido asaltos en senderos. Un operador no lo recomienda a personas con asma."],
+      ["Amanecer", "Ver salir el sol sobre el lago y los volcanes", "Si el pronóstico de la noche anterior dice nublado, mejor cambiar el día: con nubes no se ve nada.", ["tbd"], "Quédense con el guía y lejos de la orilla del barranco para las fotos."],
+      ["8:30", "Bajar a San Juan La Laguna y desayunar", "El cerro queda arriba de San Juan. Pidan al tour que los deje ahí en vez de volver a Panajachel.", [], "Bajen por el camino que indique el guía, todos juntos."],
+      ["9:30", "Pasear San Juan", "Lo pidió Ariel. Murales, cooperativas de tejido con tintes naturales y chocolate.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
+      ["11:30", "Lancha pública de regreso a Panajachel", "Q25 por persona; pregunten el precio antes de subir.", ["warn"], "Chaleco puesto todo el viaje y no suban a lanchas sobrecargadas. Vuelvan antes del mediodía, cuando el lago se pone picado."],
       ["Tarde", "Siesta", "Madrugaron. Descansen para la noche.", ["rest"]],
-      ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar; confirmen que sigan abiertos). Ir y volver los seis juntos, caminando por la Calle Santander. Nada de lancha de noche.", ["warn"]]
+      ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar; confirmen que sigan abiertos).", ["warn"], "Ir y volver los seis juntos caminando por la Calle Santander. No dejen bebidas solas, lleven poco efectivo y una sola tarjeta. Nada de lancha de noche."]
     ]
   },
   {
@@ -166,24 +168,25 @@ const DAYS = [
     ask: "¿La Casa del Mundo recibe visitas de día y cuánto cuesta?",
     ev: [
       ["Sin alarma", "Desayuno sin prisa", "", ["rest"]],
-      ["9:00", "JetSki en el lago (opcional)", "En la mañana el lago está más calmado; en la tarde sopla el xocomil. Selina Atitlán (Panajachel) alquila por hora; precio: Dato no disponible, preguntar y reservar antes.", ["res", "warn"]],
-      ["10:30", "Lancha a Jaibalito: La Casa del Mundo", "Hotel en un risco al que solo se llega en lancha (~20 min desde Panajachel). Una guía sin fecha dice que dan pase de día por Q50 con acceso al restaurante y a la zona para nadar: confirmen con el hotel antes de ir. Lancha pública o privada; acuerden la hora de regreso con el lanchero.", ["tbd", "res"]],
-      ["11:00", "Nadar, tirarse al lago y almorzar", "El agua es fría y honda. Salten solo los que nadan bien, de a uno, con alguien mirando. Nada de alcohol antes de tirarse.", ["warn"]],
-      ["1:30 pm", "Regreso a Panajachel", "Antes de que el viento ponga el lago picado. Chaleco puesto todo el viaje.", ["warn"]],
-      ["Tarde", "Descanso en la casa", "", ["rest"]],
-      ["Noche", "Última cena juntos en Panajachel", "", []]
+      ["9:00", "JetSki en el lago (opcional)", "En la mañana el lago está más calmado; en la tarde sopla el xocomil. Selina Atitlán (Panajachel) alquila por hora; precio: Dato no disponible, preguntar y reservar antes.", ["res", "warn"], "Chaleco siempre y nada de alcohol. Lejos de lanchas, muelles y nadadores. Antes de firmar, revisen el equipo y pregunten qué cubre el depósito."],
+      ["10:30", "Lancha a Jaibalito: La Casa del Mundo", "Hotel en un risco al que solo se llega en lancha (~20 min desde Panajachel). Una guía sin fecha dice que dan pase de día por Q50 con acceso al restaurante y a la zona para nadar: confirmen con el hotel antes de ir.", ["tbd", "res"], "Chaleco puesto. Si el lago amanece picado, no vayan. Acuerden con el lanchero el precio y la hora de regreso antes de subir."],
+      ["11:00", "Nadar, tirarse al lago y almorzar", "", [], "El agua es fría y honda. Salten solo los que nadan bien, de a uno y con alguien mirando. Nada de alcohol antes de tirarse."],
+      ["1:30 pm", "Regreso a Panajachel", "Antes de que el viento ponga el lago picado.", ["warn"], "Chaleco puesto todo el viaje."],
+      ["Tarde", "Descanso y maletas", "Dejen las maletas hechas: el lunes salen a las 6 am.", ["rest"]],
+      ["Noche", "Última cena juntos en Panajachel", "Cena temprano para dormir bien antes de la carretera.", [], "Ir y volver caminando en grupo. Los que manejan el lunes, sin alcohol."]
     ]
   },
   {
-    date: "2027-01-18", dow: "Lun", title: "Regreso",
+    date: "2027-01-18", dow: "Lun", title: "Regreso a El Salvador",
     places: ["panajachel", "aurora", "san-cristobal"],
     road: { label: "Hacia Sololá · CA-1", dir: "out" },
-    ask: "¿A qué hora salimos del lago para llegar a tiempo al aeropuerto?",
+    ask: "¿Cuánto se tarda hoy de La Aurora a la frontera San Cristóbal?",
     ev: [
-      ["Mañana", "Desayuno y salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
-      ["Opcional", "Parada en Antigua", "El vuelo de Ariel sale a las 8:00 pm, así que da tiempo: lago → Antigua 2.5–3 h, 2 h de paseo por el centro, Antigua → aeropuerto ~1 h. Salir de Antigua a más tardar a las 3:30 pm.", ["tbd"]],
-      ["5:00 pm", "Dejar a Ariel en La Aurora", "Su vuelo Avianca AV654 sale a las 8:00 pm: llegar 3 h antes por ser internacional. Ojo con la hora pico de 4 a 6 pm.", ["warn"]],
-      ["Noche", "Regreso a El Salvador", "Por definir: saliendo del aeropuerto a las 5 pm, la frontera y la carretera serían de noche. Opciones: dormir otra noche en Guatemala y salir el martes temprano, o adelantar todo para cruzar con luz.", ["tbd", "warn"]]
+      ["6:00 am", "Salida del lago con la primera luz", "La meta: que todos duerman en El Salvador. Desayuno para llevar o en el camino. Lago → aeropuerto: 3 a 4 h (horas pico en Chimaltenango 7–9 am).", ["warn"], "Carguen la camioneta en la mañana, no la noche anterior. Turnos de manejo cortos entre Angel y Jaime."],
+      ["~10:00 am", "Dejar a Ariel en La Aurora", "Su vuelo Avianca AV654 sale a las 8:00 pm: con este plan esperaría unas 10 h en el aeropuerto. Hay otras opciones en Antes › Falta decidir.", ["tbd"], "Déjenla en el área de salidas. Del aeropuerto, directo a la carretera: sin paradas en otras zonas de la ciudad."],
+      ["Mediodía", "Del aeropuerto a la frontera San Cristóbal", "~170 km. Un reportaje de La Hora (2026) midió unas 4 h y media con obras en la carretera. Almuercen en el camino.", ["warn"], "Paren solo en gasolineras o restaurantes grandes con parqueo. No recojan a nadie y no se detengan si alguien les hace señas en la carretera."],
+      ["Tarde", "Cruzar la frontera", "Prechequeo migratorio de la DGME hecho antes. Tiempo en la fila: Dato no disponible.", [], "Documentos a mano y dinero guardado. Nada de cambistas ni tramitadores en la calle."],
+      ["Antes de las 6 pm", "Santa Tecla y Chalatenango", "En Santa Tecla se quedan Jaime, Angel y Nicole; Jenny y Milton siguen hasta Chalatenango. Tiempos en El Salvador: Dato no disponible, revisen Waze al cruzar la frontera.", ["warn"], "Si Jenny y Milton salen de Santa Tecla después de las 5 pm, mejor que duerman en Santa Tecla y sigan el martes temprano. Cada quien avisa en el grupo al llegar a su casa."]
     ]
   }
 ];
@@ -212,7 +215,7 @@ const MOODS = [
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía." },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto de mañana.", safe: "Ir y volver de día; tuk-tuk o lancha acordando el precio antes." },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz." },
-    { t: "Paseo corto por Antigua", n: "Solo de camino al aeropuerto (viernes o lunes, según el vuelo de Ariel).", safe: "No manejar de noche." }
+    { t: "Paseo corto por Antigua", n: "Solo el viernes, de camino al lago. El lunes no da tiempo.", safe: "Parqueo pagado y salir de Antigua antes de las 2:30 pm para no manejar de noche." }
   ] },
   { id: "comida", name: "Con hambre", plans: [
     { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer." },
@@ -262,8 +265,8 @@ const PLACES = {
 /* Lugares fuera del lago (para la ruta) */
 const ROUTE = [
   { id: "san-cristobal", name: "Frontera San Cristóbal", note: "Recomendada para juntar Santa Tecla y Chalatenango en Santa Ana. Alternativa: Las Chinamas–Valle Nuevo." },
-  { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 a las 5:00 pm para su vuelo de las 8:00 pm (AV654)." },
-  { id: "antigua", name: "Antigua Guatemala", note: "Opción para la última noche: a ~1 h del aeropuerto y con la mejor salsa." }
+  { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 en la mañana, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
+  { id: "antigua", name: "Antigua Guatemala", note: "Opcional el viernes, de camino del aeropuerto al lago (~1 h del aeropuerto)." }
 ];
 
 /* Frontera y auto. Fuentes: elsalvador.com y livinginguatemala.com (2026). Confirmar antes de salir. */
@@ -389,7 +392,7 @@ const VOTES = [
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en el Rostro Maya el sábado (4 am, con tour que recoge en la casa)" },
   { id: "casa-mundo", t: "Casa del Mundo (Jaibalito) el domingo: nadar, tirarse al lago y almorzar" },
-  { id: "antigua", t: "Paseo corto por Antigua (opcional: viernes después de recoger a Ariel, o lunes antes de dejarla en el aeropuerto)" },
+  { id: "antigua", t: "Paseo corto por Antigua el viernes, después de recoger a Ariel" },
   { id: "kayak", t: "Kayak en el lago" },
   { id: "piscina", t: "Una tarde completa en la casa sin planes" }
 ];
@@ -409,6 +412,8 @@ const SOURCES = [
   ["Thatch: La Casa del Mundo, pase de día (sin fecha)", "https://thatch.co/places/36002/la-casa-del-mundo"],
   ["Audley Travel: La Casa del Mundo, a 20 min en lancha de Panajachel", "https://www.audleytravel.com/us/guatemala/accommodation/casa-del-mundo"],
   ["Indie Traveller: qué hacer en cada pueblo del lago", "https://www.indietraveller.co/lake-atitlan-travel-guide/"],
+  ["La Hora: de Ciudad de Guatemala a la frontera San Cristóbal (~170 km, ~4.5 h)", "https://lahora.gt/?p=754090"],
+  ["livinginguatemala.com: shuttles entre el aeropuerto y el lago (sep 2026)", "https://livinginguatemala.com/transport/guatemala-airport-to-lake-atitlan/"],
   ["Atitlán Vida: mercados y supermercados del lago", "https://atitlanvida.com/eat/markets-groceries/"],
   ["Pana tu Destino: supermercados y abarroterías", "https://panatudestino.com/index.php/super-mercados-y-abarroterias/"],
   ["SheRoamsSolo: seguridad en Panajachel", "https://www.sheroamssolo.com/safety/guatemala/panajachel"],

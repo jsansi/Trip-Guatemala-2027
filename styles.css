@@ -248,6 +248,8 @@ button { cursor: pointer; }
 .timeline time { font-weight: 700; font-size: .85rem; color: var(--red); font-variant-numeric: tabular-nums; line-height: 1.35; }
 .ev-t { font-weight: 600; }
 .ev-n { color: var(--ink-2); font-size: .9rem; margin-top: 2px; }
+.ev-safe { font-size: .9rem; margin-top: 6px; padding: 6px 10px; background: var(--blue-l); border-radius: var(--r-s); }
+.ev-safe b { font: 700 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-right: 4px; }
 .map-w { margin-top: var(--s2); }
 
 /* Mapa del lago (tinta plana) */

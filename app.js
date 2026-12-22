@@ -236,8 +236,8 @@
     const d = DAYS[curDay];
     $("#day-body").innerHTML = `
       <h3 class="day-title">${esc(d.title)}</h3>
-      <ol class="timeline">${d.ev.map(([t, x, n, tags]) => `
-        <li><time>${esc(t)}</time><div><p class="ev-t">${esc(x)}${(tags || []).map((g) => ` <span class="tag tag-${g}">${TAGS[g]}</span>`).join("")}</p>${n ? `<p class="ev-n">${esc(n)}</p>` : ""}</div></li>`).join("")}
+      <ol class="timeline">${d.ev.map(([t, x, n, tags, safe]) => `
+        <li><time>${esc(t)}</time><div><p class="ev-t">${esc(x)}${(tags || []).map((g) => ` <span class="tag tag-${g}">${TAGS[g]}</span>`).join("")}</p>${n ? `<p class="ev-n">${esc(n)}</p>` : ""}${safe ? `<p class="ev-safe"><b>Seguridad</b> ${esc(safe)}</p>` : ""}</div></li>`).join("")}
       </ol>`;
     $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); drawLake(); }));
     $("#map-w").hidden = !d.places.length;
