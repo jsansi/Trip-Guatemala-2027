@@ -1,269 +1,280 @@
 ---
 name: Trip Guatemala 2027
-description: Carta del lago. La app del viaje dibujada como un mapa plano de Atitlán.
+description: Camioneta pintada. La app del viaje vestida con el rótulo de destino y las franjas de las camionetas de Guatemala.
 colors:
-  cobalt: "#0E3A5C"
-  cobalt-2: "#15496F"
-  lake: "#2E7FA8"
-  lake-l: "#CFE2EC"
-  lake-d: "#1D6A91"
-  basalt: "#2F4A2B"
-  basalt-d: "#1E3320"
-  mist: "#E9EEF0"
+  ink: "#141414"
+  ink-2: "#4A4A48"
   paper: "#FFFFFF"
-  sun: "#F2B233"
-  sun-d: "#8A5A00"
-  ink: "#12283A"
-  muted: "#4E6272"
-  line: "#D3DDE3"
-  warn: "#B4471F"
-  ok: "#2E6B3A"
+  ground: "#F2F1EE"
+  line: "#DEDCD6"
+  red: "#C8202F"
+  red-l: "#FBE3E5"
+  yellow: "#F4C21B"
+  yellow-l: "#FDF1C7"
+  yellow-d: "#7A5A00"
+  green: "#1F8A4C"
+  green-l: "#DDF1E4"
+  blue: "#1B4FA0"
+  blue-l: "#DCE6F6"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "2.4rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.03em"
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "2.6rem"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "0.02em"
+  countdown:
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "3.4rem"
+    fontWeight: 400
+    lineHeight: 0.9
     fontFeature: "\"tnum\" 1"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "1.9rem"
+    fontWeight: 400
+    lineHeight: 1.05
+    letterSpacing: "0.01em"
   title:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "1.1rem"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.015em"
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "0.01em"
+  row-title:
+    fontFamily: "Work Sans, system-ui, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 700
+    lineHeight: 1.25
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
+    fontFamily: "Work Sans, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
-    fontFeature: "\"tnum\" 1"
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "0.85rem"
+    fontFamily: "Work Sans, system-ui, sans-serif"
+    fontSize: "0.8rem"
     fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: 1.4
+    letterSpacing: "0.06em"
 rounded:
-  tag: "6px"
-  r-s: "10px"
-  r: "14px"
-  sheet: "20px"
+  r-s: "8px"
+  r: "12px"
   pill: "999px"
 spacing:
-  xs: "8px"
-  sm: "10px"
-  md: "14px"
-  lg: "16px"
-  xl: "22px"
+  s1: "4px"
+  s2: "8px"
+  s3: "12px"
+  s4: "16px"
+  s5: "24px"
+  s6: "32px"
 components:
+  board:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
+    typography: "{typography.display}"
+    padding: "16px 16px 12px"
   button-primary:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
     rounded: "{rounded.pill}"
     padding: "0 18px"
     height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.lake-d}"
   button-ghost:
-    backgroundColor: "{colors.mist}"
-    textColor: "{colors.cobalt}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
+    padding: "0 18px"
     height: "48px"
   button-ghost-hover:
-    backgroundColor: "{colors.lake-l}"
-  chip:
+    backgroundColor: "{colors.ground}"
+  button-call:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.cobalt}"
+    textColor: "{colors.red}"
     rounded: "{rounded.pill}"
-    padding: "0 14px"
     height: "44px"
-  chip-selected:
-    backgroundColor: "{colors.mist}"
-    textColor: "{colors.cobalt}"
-  tile:
+  pill-falta:
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px"
+  pill-proceso:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px"
+  pill-listo:
+    backgroundColor: "{colors.green}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px"
+  segment-selected:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.paper}"
+    height: "44px"
+  day-tab:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.r}"
-    padding: "14px 16px"
-  tile-ai:
-    backgroundColor: "{colors.sun}"
-    textColor: "{colors.cobalt}"
-    rounded: "{rounded.r}"
-    padding: "14px 16px"
-  panel:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.r}"
-    padding: "18px 16px"
+    height: "60px"
+  day-tab-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
   input:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.r-s}"
-    padding: "10px 12px"
-    height: "46px"
-  tag-res:
-    backgroundColor: "{colors.sun}"
-    textColor: "{colors.cobalt}"
-    rounded: "{rounded.tag}"
-    padding: "1px 7px"
+    padding: "0 12px"
+    height: "48px"
+  tabbar:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
+    height: "64px"
 ---
 
 # Design System: Trip Guatemala 2027
 
 ## Overview
+**Creative North Star: "Camioneta pintada"**
 
-**Creative North Star: "La carta del lago"**
+La página es la carrocería de una camioneta guatemalteca. Arriba va el rótulo de destino: una tabla negra con la palabra ATITLÁN en mayúsculas Anton amarillas. Debajo corren las franjas de la pintura (rojo, amarillo, verde, azul) en bandas duras, sin degradado. Esas mismas franjas separan cada etapa del viaje y coronan la barra de abajo. El resto es blanco y tinta: filas regladas con una raya de 2px, sin tarjetas y sin sombras, como las letras pintadas a mano sobre la lámina.
 
-El lago es el menú. Cada día se dibuja como una ruta de lancha entre pueblos sobre un mapa plano de Atitlán, y el resto de la app (dinero, guía, grupo) se apila debajo en hojas de papel blanco sobre un fondo de neblina. Es una carta náutica de bolsillo, no una revista de viajes: tintas planas sin degradados, un solo tipo de letra, números tabulares y una sola tinta de acento que siempre significa lo mismo.
-
-La densidad es de herramienta: se usa con una mano, al aire libre y con poca señal. Cada respuesta debe estar a dos toques. El color no decora; nombra cosas. El cobalto es la concha de la app, el azul es agua, el verde basalto es tierra y volcán, y el amarillo de lancha marca la ruta, lo que está pasando ahora y la acción de preguntarle a la IA. Cada viajero tiene un color fijo que lo sigue por autos, gastos y votos.
-
-Rechazo confirmado: la foto del lago a pantalla completa sobre tarjetas blancas, que es el patrón por defecto de las apps de viaje.
+El sistema rechaza el molde de app de viajes (tarjetas blancas con sombra y un solo azul). El color no decora: dice el estado. Rojo es lo que falta, amarillo lo que está en proceso, verde lo que está listo, azul el agua y la selección. Anton se reserva para lo que se lee de lejos (rótulos, cifras, cuenta regresiva); Work Sans carga todo lo que se lee de cerca.
 
 **Key Characteristics:**
-- Mapa SVG plano del lago como primera vista, a todo el ancho, debajo de las pestañas de día.
-- Tintas planas sin modular; profundidad por capas de tono, casi sin sombras.
-- Archivo en todos los roles, con peso 800 para títulos y cifras, y números tabulares en todo el cuerpo.
-- Amarillo de lancha reservado para ruta, elemento actual e IA.
-- Un punto de color por persona, siempre el mismo.
-- Formas redondeadas y de píldora; objetivos táctiles de 44 px o más.
+- Rótulo negro con Anton amarillo en mayúsculas como cabecera fija de identidad.
+- Franjas de librea en cuatro bandas duras al 25%: tira bajo el rótulo, raya de cada etapa, borde superior de la barra de pestañas.
+- Filas regladas con raya de tinta de 2px entre secciones y línea de 1px dentro; cero tarjetas.
+- Estado en pastillas pintadas Anton: rojo falta, amarillo en proceso, verde listo.
+- Cifras en Anton con números tabulares; texto de lectura en Work Sans.
+- Plano: ni sombras ni degradados, salvo las franjas.
 
 ## Colors
-
-Paleta de carta náutica: tres tintas de geografía (agua, tierra, concha), un fondo de neblina, papel blanco y un único acento amarillo.
+Paleta de carrocería pintada: tinta casi negra sobre blanco, con cuatro colores puros de librea que también son los colores de estado.
 
 ### Primary
-- **Cobalto profundo del lago** (cobalt): la concha. Barra superior, botón primario, títulos de panel, cifras grandes y el número dentro de cada parada del mapa. Es también el color del texto sobre amarillo.
-- **Cobalto de concha claro** (cobalt-2): fondo del chip de tasa de cambio dentro de la barra cobalto; solo vive sobre cobalto.
+- **Tinta de rótulo** (#141414): fondo del rótulo de destino, de la barra de pestañas y del botón principal; color de texto base y de las rayas de 2px.
+- **Amarillo de rótulo** (#F4C21B): letras del rótulo, pestaña activa, texto del botón principal, pastilla «en proceso», selección de texto. Solo sobre tinta o como fondo.
 
 ### Secondary
-- **Azul de lago** (lake): el agua del mapa, enlaces, horas de la línea de tiempo, resultado del conversor, viñetas y el borde de foco de los campos.
-- **Azul de lago hondo** (lake-d): hover de todo lo que es cobalto o azul; mantiene contraste AA con texto blanco.
-- **Agua clara** (lake-l): hover de superficies blancas o de neblina (mosaicos, chips, botón fantasma) y el halo de foco de los campos.
+- **Rojo de franja** (#C8202F): lo que falta, la cuenta regresiva, horas del itinerario, deudas pendientes, emergencias y el botón de llamar. 5.9:1 sobre blanco.
+- **Verde de franja** (#1F8A4C): listo, resultado del conversor, barra de la maleta, pros de cada hospedaje. 4.6:1 sobre blanco.
+- **Azul de franja** (#1B4FA0): agua del mapa, segmento seleccionado, enlaces, foco y temperatura actual.
 
 ### Tertiary
-- **Amarillo de lancha** (sun): la ruta de lancha punteada, la parada actual, la pestaña de día seleccionada (borde inferior), el mosaico y el botón de IA, etiquetas de «reservado», contadores, selección de texto y el anillo de foco global.
-- **Amarillo tostado** (sun-d): la versión legible del amarillo cuando es texto sobre fondo claro (nivel de precio en la guía).
+- **Tintes claros** (rojo #FBE3E5, amarillo #FDF1C7, verde #DDF1E4, azul #DCE6F6): fondo de etiquetas del plan y filas seleccionadas, siempre con el color pleno de su familia como texto.
+- **Ocre de texto** (#7A5A00): texto sobre amarillo claro, nunca otro uso.
 
 ### Neutral
-- **Basalto** (basalt): la tierra del mapa y el fondo del contenedor del mapa.
-- **Basalto hondo** (basalt-d): siluetas de los volcanes.
-- **Neblina** (mist): fondo de la página, botón fantasma, fondo de campos del conversor, chips seleccionados, segmentos y barras de votación.
-- **Papel** (paper): paneles, mosaicos, pestañas de día, barra de pestañas y hojas.
-- **Tinta** (ink): texto de cuerpo.
-- **Gris de lago** (muted): texto secundario, etiquetas de campo, pestañas inactivas.
-- **Línea** (line): divisores de 1 px entre filas y bordes de chips y campos.
-- **Advertencia** (warn) y **Confirmado** (ok): estados. warn para errores, «Dato no disponible» con alerta y voto «no»; ok para confirmaciones y voto «sí». Sus fondos de etiqueta son tintes claros del mismo tono.
-
-### Colores de viajero
-Cada persona tiene un color fijo definido en `data.js` (`PEOPLE[].color`), que entra al CSS por la variable local `--c`. Se usa en el punto antes del nombre, el avatar y la marca de voto. No son tokens del sistema: son datos.
+- **Papel** (#FFFFFF): fondo de toda la página.
+- **Gris secundario** (#4A4A48): texto secundario, notas, flechas. 7.9:1 sobre blanco.
+- **Tinte de suelo** (#F2F1EE): chips, casillas, barra de progreso vacía, hover de botones fantasma. Nunca el fondo de la página.
+- **Línea** (#DEDCD6): rayas de 1px entre filas dentro de una sección y borde de campos en reposo.
 
 ### Named Rules
-**La Regla de la Lancha Amarilla.** El amarillo (sun) solo significa tres cosas: la ruta, lo actual y la IA. Nada más se pinta de amarillo, y ningún otro color hace esos tres trabajos.
+**The Livery Band Rule.** Las únicas «degradaciones» permitidas son las franjas de librea: cuatro bandas duras en orden rojo, amarillo, verde, azul, cada una al 25%. Nunca un degradado suave.
 
-**La Regla de la Geografía.** En el mapa, azul es agua, verde es tierra y verde hondo es volcán. Ningún otro elemento de la app toma basalt o basalt-d.
+**The Painted Status Rule.** Rojo, amarillo y verde significan falta, en proceso y listo. No se usan como adorno; si algo es rojo, algo falta o urge.
 
-**La Regla de un Color por Persona.** El color de un viajero es suyo en toda la app; nunca se reutiliza para otro significado ni se reemplaza por un color de rol.
+**The Yellow-Never-On-White Rule.** El amarillo pleno nunca es texto sobre blanco: va sobre tinta o como fondo con texto tinta.
+
+**The Traveler Dot Rule.** Cada viajero conserva su color fijo de `PEOPLE` en `data.js` como punto de 10px junto a su nombre; esos colores no entran en la paleta de la interfaz.
 
 ## Typography
-
-**Display Font:** Archivo (con system-ui, sans-serif)
-**Body Font:** Archivo (con system-ui, sans-serif)
-
-**Character:** Un solo grotesco, autoalojado (pesos 400 a 800), que hace todo el trabajo con peso y tamaño. Los números tabulares (`font-variant-numeric: tabular-nums` en el body) alinean precios, horas y totales como en una tabla de tarifas.
+**Display Font:** Anton (con Impact, sans-serif), autoalojada en `assets/fonts/`. Mayúsculas condensadas de rótulo pintado, siempre peso 400, para nombres de etapa, títulos de bloque, cifras y pastillas.
+**Body Font:** Work Sans (con system-ui, sans-serif), variable 400–700, autoalojada. Humanista y legible en sol directo; carga todo lo que se lee.
 
 ### Hierarchy
-- **Display** (800, 2.4rem, interletrado -0.03em): solo cifras protagonistas, como el resultado del conversor. Las cifras de mosaico usan 1.6rem con el mismo peso.
-- **Headline** (800, 1.5rem, 1.15): título de cada vista. El título de la barra superior va a 1.35rem.
-- **Title** (800, 1.1 a 1.3rem, 1.15): títulos de panel y de hoja, siempre en cobalto. El título del día sube a 1.3rem.
-- **Body** (400, 16px, 1.5): texto corrido. Los nombres de evento van en 600; las notas en 0.85 a 0.95rem en gris de lago.
-- **Label** (700, 0.85rem): etiquetas de campo, chips y pestañas. La barra de pestañas usa 0.74rem; el nombre del día en las pestañas de día va en mayúsculas a 0.78rem con interletrado 0.04em, encima del número del día.
+- **Display** (Anton 400, 2.6rem, 3.2rem desde 720px, interlineado 0.95, +0.02em, mayúsculas): solo el rótulo de destino.
+- **Countdown** (Anton 400, 3.4rem, 0.9, tabular, rojo): los días que faltan junto al nombre de la etapa.
+- **Headline** (Anton 400, 1.9rem, 1.05, +0.01em, mayúsculas): nombre de la etapa (Antes del viaje, Durante, Dinero).
+- **Title** (Anton 400, 1.1–1.45rem, mayúsculas): títulos de bloque de Dinero, del día, de hospedaje, del carro y de las hojas.
+- **Row Title** (Work Sans 700, 1.05rem, 1.25): título de cada sección plegable, con resumen de una línea en 0.86rem gris.
+- **Body** (Work Sans 400, 16px, 1.5): texto corrido; notas en 0.82–0.92rem gris secundario.
+- **Label** (Work Sans 700, 0.8rem, +0.06em, mayúsculas, gris): subtítulos que nombran un grupo dentro de una sección abierta y encabezados de tabla.
+- **Cifras grandes** (Anton 1.2–3rem, tabular): totales, precios de hospedaje, temperatura, conversor (entrada 1.9rem, resultado 2.6rem verde).
 
 ### Named Rules
-**La Regla de las Cifras Pesadas.** Todo número que responde una pregunta (cuánto, cuándo, cuántos días) va en 800 y en cobalto o azul de lago. El texto que lo explica va debajo, más pequeño y en gris.
+**The Board-Voice Rule.** Anton solo en mayúsculas o cifras, nunca en párrafos ni en texto de más de una línea corrida.
 
-**La Regla de una Sola Voz.** Archivo y nada más. Sin segunda familia de display, sin monoespaciada.
+**The Tabular Figures Rule.** Toda cifra que se compara (precios, totales, horas, días, temperaturas) lleva `font-variant-numeric: tabular-nums`.
 
 ## Layout
+Columna única centrada de 640px máximo con 16px de margen lateral (`.wrap`). El rótulo y la barra de pestañas ocupan todo el ancho, con su contenido alineado a la misma columna. La barra inferior fija mide 64px más el área segura; el cuerpo reserva ese espacio abajo.
 
-Columna única centrada de 720 px como máximo con 16 px de margen lateral. La barra superior es sticky; la barra de pestañas inferior es fija (64 px más el área segura) y el body deja ese espacio abajo. En la primera vista el orden es fijo: barra cobalto, pestañas de día en cuatro columnas iguales, mapa del lago a todo el ancho (máximo 52vh), y debajo los mosaicos en una cuadrícula de dos columnas con el mosaico de IA a todo el ancho.
-
-El ritmo vertical es corto y regular: 14 px entre paneles y mosaicos, 10 px de separación en cuadrículas, filas de lista con 8 a 12 px de relleno separadas por una línea de 1 px. Las listas largas son filas divididas dentro de un panel, nunca tarjetas sueltas. A partir de 760 px la barra de pestañas se centra con columnas de 96 px y las hojas pasan de cajón inferior a diálogo centrado. Por debajo de 360 px las cuadrículas de dos columnas se apilan.
+Escala de espacios en múltiplos de 4: 4, 8, 12, 16, 24, 32px (`--s1` a `--s6`). Filas a 12px de padding vertical; secciones plegables con mínimo 68px de alto; cuerpo de sección 16px arriba y 24px abajo. Objetivos táctiles de 44px mínimo, 48px en botones y campos. Un solo punto de quiebre a 720px: el rótulo crece y las hojas pasan de cajón inferior a diálogo centrado.
 
 ## Elevation & Depth
+Sistema plano. No hay sombras de elevación: la jerarquía viene de la tinta (rótulo y barra negros), las rayas de 2px y el color de estado. La única capa es el fondo de las hojas (`rgba(20, 20, 20, .5)`).
 
-Sistema plano. La profundidad sale de capas de tono: papel blanco sobre neblina, y neblina o agua clara como estado dentro del papel. Las hojas se separan del fondo con un velo cobalto translúcido, no con sombra.
-
-### Shadow Vocabulary
-- **Botón flotante de IA** (`box-shadow: 0 3px 10px rgba(14, 58, 92, .25)`): solo el círculo amarillo de IA que sobresale de la barra de pestañas.
-- **Halo de foco de campo** (`box-shadow: 0 0 0 3px var(--lake-l)`): anillo de foco de inputs, selects y textareas.
+**Shadow Vocabulary:** ninguna sombra de elevación. El punto de voto lleva un anillo de separación (`0 0 0 2px #fff`) que funciona como borde, no como profundidad.
 
 ### Named Rules
-**La Regla del Papel Plano.** Paneles, mosaicos y chips no llevan sombra. Si algo necesita separarse, cambia de tono.
+**The Flat Lámina Rule.** Nada flota. Si un elemento necesita separarse, recibe una raya de tinta o un fondo de tinte, nunca una sombra.
 
 ## Shapes
-
-Esquinas suaves y amables. Paneles y mosaicos con 14 px; campos y filas seleccionadas con 10 px; etiquetas con 6 px; hojas con 20 px arriba (y en las cuatro esquinas en escritorio). Todo lo que se toca y no es un bloque (botones, chips, segmentos, saltos de guía, contadores) es una píldora completa. Los marcadores de viajero y las paradas del mapa son círculos. Los bordes son finos (1 a 1.5 px) y solo aparecen en chips, campos y divisores; la selección se marca con un borde de 3 px (pestaña de día en amarillo) o cambiando el borde a cobalto.
+Rayas rectas y pastillas redondas. Las secciones no tienen esquinas porque no son cajas: son franjas entre rayas de tinta de 2px. Las pastillas, botones, segmentos y chips son completamente redondos (999px). Los controles con contenido grande usan 12px (pestañas de día, conversor, mapa, marco de emergencias) y los campos de formulario y celdas del clima usan 8px. Las hojas abren con 18px arriba. Las etiquetas del plan usan 6px y la etiqueta «por definir» lleva borde discontinuo de 1px.
 
 ## Components
 
-### Buttons
-Píldoras firmes con peso 800 que se encogen un poco al tocarlas.
-- **Shape:** píldora completa (999px), alto mínimo 48 px.
-- **Primary:** fondo cobalto, texto blanco, 0 18px de relleno.
-- **Hover / Focus:** el fondo pasa a lake-d en 0.2 s; al presionar, `scale(.97)`. El foco es el anillo amarillo global de 3 px con 2 px de separación.
-- **Ghost:** fondo neblina y texto cobalto, a todo el ancho; hover en agua clara.
-- **Llamar:** variante primaria de 44 px con icono de teléfono o chat.
-- **Icono:** círculo de 44 px en neblina. El botón de intercambio del conversor es el único con fondo cobalto e icono amarillo (52 px).
+### Rótulo de destino
+La cabecera de identidad. Fondo tinta, «ATITLÁN» en Anton amarillo, subtítulo «con la gente · fechas» en Work Sans 0.9rem gris claro, y a la derecha el chip «Convertir» con borde amarillo de 2px que se rellena de amarillo al pasar. Debajo, la tira de librea de 28px.
 
-### Chips
-- **Style:** píldoras de 44 px con borde de 1.5 px en línea y fondo papel (selección de persona, chips de división de gasto, montos rápidos del conversor). Las píldoras informativas van en neblina sin borde.
-- **State:** hover pasa el borde a azul de lago; seleccionado pasa el borde a cobalto y el fondo a neblina.
+### Encabezado de etapa
+Raya de librea de 10px a todo lo ancho, luego el nombre de la etapa en Headline y a la derecha la cuenta regresiva en Anton rojo. Una línea de entrada gris debajo.
 
-### Cards / Containers
-- **Corner Style:** 14 px.
-- **Background:** papel sobre neblina.
-- **Shadow Strategy:** ninguna (ver La Regla del Papel Plano).
-- **Border:** ninguno; las filas internas se dividen con línea de 1 px.
-- **Internal Padding:** 18px 16px en paneles; 14px 16px en mosaicos.
+### Secciones plegables (Signature)
+`details` regladas: raya de tinta de 2px arriba de cada una y al final del grupo. El resumen muestra título en negrita, una línea de estado gris, la pastilla de estado y una flecha que gira 180° al abrir (0.2s). Al abrir, una línea de 1px separa el resumen del cuerpo. Al pasar, el título se vuelve azul.
 
-### Inputs / Fields
-- **Style:** fondo papel, borde de 1.5 px en línea, radio 10 px, alto mínimo 46 px. Etiqueta encima en 700, 0.85rem, gris de lago.
-- **Focus:** borde azul de lago más halo de 3 px en agua clara.
-- **Error / Disabled:** mensajes de error en warn, 600, 0.9rem; confirmación en ok.
+### Pastillas pintadas
+Anton 0.95rem en pastilla redonda, mínimo 32px. Rojo con blanco (falta), amarillo con tinta (en proceso), verde con blanco (listo), azul claro con azul (neutral). Vacías no se muestran.
 
-### Navigation
-- **Barra superior:** cobalto, título en 800 color neblina, subtítulo con la cuenta regresiva resaltada en amarillo, chip de tasa a la derecha.
-- **Pestañas de día:** cuatro columnas sobre papel; nombre del día pequeño en mayúsculas y número grande en cobalto. La seleccionada lleva borde inferior amarillo de 3 px y fondo crema.
-- **Barra de pestañas inferior:** papel con línea superior, iconos de trazo de 22 px y etiqueta de 0.74rem en gris; la activa pasa a cobalto con trazo más grueso (2.3). La IA es un círculo amarillo de 42 px que sobresale 18 px por encima de la barra.
+### Botones
+- **Principal:** pastilla tinta con texto amarillo, 48px, borde tinta de 2px; al pasar, #2A2A28.
+- **Fantasma:** papel con borde tinta de 2px; al pasar, tinte de suelo.
+- **Pequeño:** 44px, 0.9rem.
+- **Hecho:** borde y texto verde. **Llamar:** borde y texto rojo, cifras tabulares.
+- **Ícono:** círculo transparente de 44px, gris; al pasar, tinte y tinta.
+Foco en todos: contorno azul de 3px con 2px de separación.
 
-### Mapa del lago (componente firma)
-SVG plano de 400 × 340: tierra basalto, agua en azul de lago con una orilla más clara de 10 px, volcanes en basalto hondo con su nombre en verde grisáceo. El tramo en carro entra por el norte como línea punteada de neblina con flecha. La ruta de lancha del día es una curva amarilla punteada (7 6) que avanza en un bucle de 1.2 s. El tamaño de cada parada dice su importancia: donde se duerme (base) es la más grande (radio 10), una parada del día 8, un pueblo sin visita 5; las paradas del día llevan su número de orden en cobalto dentro de un círculo amarillo con borde blanco. Las paradas son botones con foco de teclado.
+### Segmentos
+Grupo redondo con borde tinta de 2px y divisiones de 2px; el seleccionado se pinta azul con texto blanco. Se usan en votos, modos y hospedaje, a todo el ancho cuando van en filas.
 
-### Mosaico de IA
-Mosaico amarillo a todo el ancho con icono de 30 px, título en 800 y subtítulo en marrón tostado. Es la única superficie grande en amarillo y siempre lleva a «Preguntarle a la IA».
+### Pestañas de día
+Rejilla de botones de 60px con borde tinta de 2px y 12px de radio: día corto en mayúsculas pequeñas y número en Anton. Seleccionado: tinta con amarillo. Hoy: borde rojo de 3px.
+
+### Etiquetas del plan
+Pequeñas (0.74rem, 700) sobre tinte claro con el color pleno como texto: descanso azul, reserva amarillo/ocre, aviso rojo, listo verde, por definir gris con borde discontinuo.
+
+### Campos y conversor
+Campos de 48px con borde de línea de 2px y 8px de radio; al enfocar, borde tinta y contorno azul claro de 3px. El conversor usa un campo grande de 60px con borde tinta, moneda en Anton gris, entrada en Anton 1.9rem y resultado en Anton 2.6rem verde; atajos en pastillas con borde de línea que se oscurece al pasar.
+
+### Barra de etapas
+Barra inferior fija en tinta con la tira de librea de 8px encima. Tres destinos (ANTES, DURANTE, DINERO) con ícono de trazo y etiqueta Anton 1rem; activo en amarillo con trazo más grueso, inactivo en #CFCDC6.
+
+### Marco de emergencias
+La única caja del sistema: borde rojo de 2px, 12px de radio, título Anton rojo. Siempre visible al final de Durante.
+
+### Hojas
+`dialog` como cajón inferior con 18px de radio arriba (centrado desde 720px), título Anton y botón de cerrar de ícono.
+
+### Mapa del lago
+SVG de tinta plana: agua azul de franja, tierra y volcanes en verdes apagados, carretera punteada tinta, ruta punteada amarilla, puntos blancos con borde tinta que se vuelven amarillos al seleccionarse.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar los tokens de `:root` en `styles.css` para todo color nuevo; si falta un tono, agrégalo ahí con nombre.
-- **Do** mantener el amarillo de lancha (sun) solo para la ruta, lo actual y la IA (La Regla de la Lancha Amarilla).
-- **Do** usar sun-d cuando el amarillo tenga que ser texto sobre fondo claro.
-- **Do** separar superficies por tono (papel sobre neblina) y filas con una línea de 1 px.
-- **Do** dar a todo lo tocable al menos 44 px de alto.
-- **Do** mostrar cifras en Archivo 800 con números tabulares.
-- **Do** pintar a cada viajero siempre con su color de `PEOPLE`.
-- **Do** desactivar animaciones y transiciones con `prefers-reduced-motion`, como ya hace la hoja de estilos.
+- **Do** abrir cada vista con el rótulo tinta y Anton amarillo (#141414 / #F4C21B) y la tira de librea debajo.
+- **Do** separar etapas con la raya de librea de 10px y secciones con raya de tinta de 2px.
+- **Do** expresar estado con las pastillas pintadas: rojo #C8202F falta, amarillo #F4C21B en proceso, verde #1F8A4C listo.
+- **Do** escribir todo lo que se lee en Work Sans y reservar Anton para mayúsculas y cifras tabulares.
+- **Do** mantener objetivos táctiles de 44px mínimo y botones de 48px.
+- **Do** mostrar el punto de color fijo de cada viajero junto a su nombre.
 
 ### Don't:
-- **Don't** poner una foto del lago a pantalla completa como cabecera sobre tarjetas blancas.
-- **Don't** usar degradados ni tintas moduladas; el mapa y la interfaz son de tinta plana.
-- **Don't** agregar sombras a paneles, mosaicos o chips; la única sombra decorativa es la del botón flotante de IA.
-- **Don't** introducir una segunda familia tipográfica.
-- **Don't** usar basalto ni basalto hondo fuera del mapa.
-- **Don't** usar texto amarillo (sun) sobre papel o neblina: no tiene contraste.
+- **Don't** usar tarjetas con fondo, borde perimetral y sombra para agrupar contenido; el único marco es el de emergencias.
+- **Don't** usar sombras de elevación ni degradados suaves; solo las franjas duras al 25%.
+- **Don't** poner amarillo pleno como texto sobre blanco.
+- **Don't** usar rojo, amarillo o verde como decoración sin significado de estado.
+- **Don't** escribir párrafos en Anton ni usar Anton en minúsculas.
+- **Don't** pintar el fondo de la página con el tinte de suelo (#F2F1EE).

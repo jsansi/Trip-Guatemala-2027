@@ -20,15 +20,16 @@ Viajeros (grupo final): Jaime, Ariel, Angel, Nicole, Jenny, Milton. Salen el jue
 
 ## Dónde está cada cosa
 - `data.js`: **todo el contenido** (TRIP, PEOPLE, CARS, PENDING, DAYS, PLACES, ROUTE, BORDER, FOOD, PARTY, PRICES, CLIMA, LOOKS, SAFETY, EMERGENCY, CHECK, VOTES, SOURCES). Casi todo cambio se hace aquí.
-- `app.js`: lógica (pestañas, mapa SVG del lago, conversor con tasa de open.er-api.com y respaldo, gastos, votos, checklist, botón IA).
-- `styles.css`: diseño «Carta del lago». Tokens en `:root`.
-- `index.html`: estructura de las 5 vistas (Inicio, Plan, Votar, Dinero, Guía; la IA es un botón) y las hojas (IA, conversor, importar gastos).
+- `app.js`: lógica (etapas, secciones plegables con pastillas de estado, mapa SVG del lago, clima en tiempo real con Open-Meteo, conversor con tasa de open.er-api.com y respaldo, pagos y cómo dividirlos, votos, checklist).
+- `styles.css`: diseño «Camioneta pintada» (rótulo negro, franjas de colores, Anton + Work Sans). Tokens en `:root`.
+- `index.html`: tres pestañas: **Antes del viaje** (pendientes, hospedaje, votos, camioneta, frontera, maleta, clima y ropa), **Durante el viaje** (clima en vivo, día a día, guía, emergencias) y **Dinero** (conversor y pagos). Hojas: conversor e importar pagos. Sin botón de IA (Jaime lo quitó).
 - `sw.js`: funciona sin internet. **Subir `VERSION`** cada vez que se publiquen cambios.
 - `PRODUCT.md`, `.impeccable/`: contexto de diseño (skill Impeccable). Para cambios visuales usar Impeccable, no Taste.
 
 ## Sin servidor
 - Gastos, votos y checklist se guardan en cada celular (localStorage). Se comparten por WhatsApp; el link de gastos (`#g=...`) permite cargar la misma lista en otro celular.
-- El botón IA abre ChatGPT (`chatgpt.com/?q=`), Claude (`claude.ai/new?q=`) o copia la pregunta para Gemini. Sin claves de API ni costos.
+- Clima (Open-Meteo) y tasa de cambio (open.er-api.com) son gratis y sin clave; se guardan en el celular para verlos sin señal.
+- Pagos: modo «una sola tarjeta» (todo lo paga una persona y cada pareja le transfiere) o «cada quien paga algo».
 
 ## Flujo de publicación
 1. Editar → `node --check app.js data.js sw.js`.

@@ -11,22 +11,32 @@
   };
   const person = (id) => PEOPLE.find((p) => p.id === id);
   const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const dots = (ps) => ps.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("");
 
-  /* ---------- Navegación por pestañas ---------- */
-  const VIEWS = ["inicio", "plan", "votar", "dinero", "guia"];
-  const OLD = { lago: "g-pueblos", grupo: "votar" }; // links viejos que ya circulan
-  // Acepta una vista (#plan) o una sección dentro de una vista (#g-maleta)
+  /* ---------- Etapas: Antes, Durante y Dinero ---------- */
+  const VIEWS = ["antes", "durante", "dinero"];
+  // Links viejos que ya circulan en WhatsApp → vista o sección nueva
+  const OLD = { inicio: "antes", plan: "durante", guia: "durante", votar: "s-hospedaje", grupo: "s-hospedaje", hospedaje: "s-hospedaje",
+    lago: "g-pueblos", "g-maleta": "s-maleta", "g-carretera": "s-frontera", "g-clima": "s-clima-ropa" };
+  const now = () => Date.now();
+  const tripStart = new Date(TRIP.start).getTime(), tripEnd = new Date(TRIP.end).getTime();
+  const defaultView = () => (now() < tripStart ? "antes" : "durante");
+  // Acepta una vista (#durante) o una sección dentro de una vista (#s-maleta): la abre y baja hasta ella
   function show(h) {
     h = OLD[h] || h;
     let view = h, target = null;
     if (!VIEWS.includes(h)) {
       const el = h && document.getElementById(h), sec = el && el.closest(".view");
-      if (sec) { view = sec.id.slice(2); target = el; } else view = "inicio";
+      if (sec) { view = sec.id.slice(2); target = el; } else view = defaultView();
     }
     $$(".view").forEach((v) => (v.hidden = v.id !== "v-" + view));
     document.body.dataset.view = view;
     $$(".tabbar a[data-view]").forEach((a) => a.setAttribute("aria-current", a.dataset.view === view ? "page" : "false"));
-    if (target) setTimeout(() => target.scrollIntoView({ block: "start" }), 80); else window.scrollTo({ top: 0 });
+    if (target) {
+      if (target.tagName === "DETAILS") target.open = true;
+      const d = target.closest("details"); if (d) d.open = true;
+      setTimeout(() => target.scrollIntoView({ block: "start" }), 60);
+    } else window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", () => {
     const h = location.hash.slice(1);
@@ -36,20 +46,182 @@
 
   /* ---------- Cuenta regresiva ---------- */
   function countdown() {
-    const now = Date.now(), s = new Date(TRIP.start).getTime(), e = new Date(TRIP.end).getTime();
-    const el = $("#cd");
-    if (now < s) {
-      const d = Math.floor((s - now) / 864e5), h = Math.floor(((s - now) % 864e5) / 36e5);
-      el.innerHTML = `<b>${d}</b> días <b>${h}</b> h para salir`;
-      $("#home-cd").innerHTML = `Faltan <b>${d}</b> ${d === 1 ? "día" : "días"}`;
-    } else if (now <= e) {
-      const day = Math.floor((now - s) / 864e5) + 1;
-      el.innerHTML = `Día <b>${day}</b> de ${DAYS.length}`;
-      $("#home-cd").innerHTML = `Hoy es el día <b>${day}</b> de ${DAYS.length}`;
-    } else { el.textContent = "Viaje terminado. ¡Gracias por venir!"; $("#home-cd").textContent = el.textContent; }
+    const t = now();
+    let a, d;
+    if (t < tripStart) {
+      const days = Math.ceil((tripStart - t) / 864e5);
+      a = `Faltan <b>${days}</b> ${days === 1 ? "día" : "días"}`;
+      d = `Empieza en <b>${days}</b> ${days === 1 ? "día" : "días"}`;
+    } else if (t <= tripEnd) {
+      const day = Math.floor((t - tripStart) / 864e5) + 1;
+      a = d = `Día <b>${day}</b> de ${DAYS.length}`;
+    } else a = d = "Viaje terminado";
+    $("#cd").innerHTML = a; $("#cd2").innerHTML = d;
   }
 
-  /* ---------- Plan ---------- */
+  /* ---------- Antes del viaje ---------- */
+  // Pastilla de estado de una sección según sus pendientes (sec en data.js): rojo = falta, verde = listo
+  function secPill(id, sec) {
+    const items = PENDING.filter((p) => p.sec === sec), open = items.filter((p) => !p.done).length, el = $(id);
+    if (!items.length) { el.textContent = ""; return; }
+    el.textContent = open ? `Falta ${open}` : "Listo";
+    el.className = "pill " + (open ? "pill-r" : "pill-g");
+  }
+  function renderTodo() {
+    const open = PENDING.filter((p) => !p.done), done = PENDING.filter((p) => p.done);
+    $("#todo").innerHTML = open.length ? open.map((p) => `<li><span>${esc(p.t)}</span>${p.go ? `<a class="btn btn-s btn-ghost" href="${p.go}">${esc(p.cta || "Ver")}</a>` : ""}</li>`).join("")
+      : `<li class="empty">No queda nada pendiente.</li>`;
+    $("#todo-done").innerHTML = done.map((p) => `<li>${icon("check")}<span>${esc(p.t)}</span></li>`).join("");
+    $("#todo-done-w").hidden = !done.length;
+    $("#sum-pend").textContent = open.length ? `${open.length} por resolver · ${done.length} resueltos` : "Todo resuelto";
+    const pill = $("#pill-pend");
+    pill.textContent = open.length || "Listo";
+    pill.className = "pill " + (open.length ? "pill-r" : "pill-g");
+  }
+  function renderGroupInfo() {
+    $("#sum-group").textContent = `${PEOPLE.length} viajeros · ${CARS.map((c) => c.name).join(", ")}`;
+    secPill("#pill-group", "grupo"); secPill("#pill-border", "frontera");
+    $("#cars").innerHTML = CARS.map((c) => {
+      const riders = PEOPLE.filter((p) => p.car === c.id);
+      return `<li class="car"><div class="car-h"><b>${esc(c.name)}</b><span class="tag ${c.status === "pendiente" ? "tag-tbd" : "tag-ok"}">${c.status === "pendiente" ? "Por confirmar" : "Confirmado"}</span></div>
+        <p>Maneja ${c.driver ? esc(c.driver) : "por definir"} · ${c.seats ? c.seats + " asientos" : "asientos: " + NA}</p>
+        <p class="riders">${dots(riders)}</p>
+        <p class="muted">${esc(c.note)}</p></li>`;
+    }).join("");
+    $("#route").innerHTML = ROUTE.map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r.note)}</span></li>`).join("");
+    $("#border-docs").innerHTML = BORDER.docs.map((d) => `<li>${esc(d)}</li>`).join("");
+    $("#border-tips").innerHTML = BORDER.tips.map((d) => `<li>${esc(d)}</li>`).join("");
+    $("#border-note").textContent = BORDER.note;
+  }
+
+  /* ---------- Votos (hospedaje y planes): un solo registro "votes" ---------- */
+  const VOTE_L = [["si", "Sí"], ["tal", "Tal vez"], ["no", "No"]];
+  const lodgeVotes = () => LODGING.options.map((o) => ({ id: "h-" + o.id, t: "Hospedaje: " + o.name }));
+  function voteSeg(id, label) {
+    const v = store.get("votes", {}), me = person(store.get("me", ""));
+    const mark = me ? `<i class="vdot" style="--c:${me.color}" aria-hidden="true"></i>` : "";
+    return `<div class="seg" role="group" aria-label="${esc(label)}">${VOTE_L.map(([k, l]) =>
+      `<button type="button" data-v="${id}" data-k="${k}" aria-pressed="${v[id] === k}">${v[id] === k ? mark : ""}${l}</button>`).join("")}</div>`;
+  }
+  function bindVotes(root) {
+    $$(root + " [data-v]").forEach((b) => b.addEventListener("click", () => {
+      const v2 = store.get("votes", {}); v2[b.dataset.v] = v2[b.dataset.v] === b.dataset.k ? undefined : b.dataset.k;
+      store.set("votes", v2); renderVotes(); renderLodge();
+    }));
+  }
+  function renderMe() {
+    const me = store.get("me", "");
+    $$("[data-me]").forEach((box) => {
+      box.innerHTML = PEOPLE.map((p) => `<button type="button" class="me-chip" data-id="${p.id}" aria-pressed="${p.id === me}"><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></button>`).join("");
+    });
+    $$("[data-me] button").forEach((b) => b.addEventListener("click", () => { store.set("me", b.dataset.id); renderMe(); renderVotes(); renderLodge(); }));
+  }
+  const AVAIL = { si: ["tag-ok", "Disponible"], no: ["tag-warn", "No disponible"], revisar: ["tag-tbd", "Por revisar"] };
+  function renderLodge() {
+    const v = store.get("votes", {});
+    $("#lodge-status").textContent = LODGING.status;
+    $("#lodge-wants").innerHTML = LODGING.wants.map((w) => `<li>${esc(w)}</li>`).join("");
+    const count = (s) => LODGING.options.filter((o) => o.stay === s).length;
+    $("#sum-lodge").textContent = Object.keys(LODGING.stays).map((s) => `${s === "jue" ? "Jueves" : "Lago"}: ${count(s)} opciones`).join(" · ");
+    secPill("#pill-lodge", "hospedaje");
+    let last = null;
+    $("#lodge").innerHTML = LODGING.options.map((o) => {
+      const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
+      const head = o.stay !== last ? `<li class="lodge-s"><h3>${esc(LODGING.stays[o.stay])}</h3></li>` : "";
+      last = o.stay;
+      const nights = o.stay === "jue" ? "1 noche" : "3 noches";
+      return `${head}<li class="lodge-c${o.avail === "no" ? " off" : ""}">
+        <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
+        <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
+        <p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>
+        ${o.cons[0] ? `<p class="lodge-k con">${icon("x")}<span>${esc(o.cons[0])}</span></p>` : ""}
+        <details class="more"><summary>Ver todo</summary>
+          <ul class="pc">${o.pros.slice(1).map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}${o.cons.slice(1).map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
+          <a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.site || "Airbnb")}</a>
+        </details>
+        ${voteSeg("h-" + o.id, "Voto para " + o.name)}
+      </li>`;
+    }).join("");
+    bindVotes("#lodge");
+    $("#lodge-checked").textContent = LODGING.checked;
+    $("#lodge-note").textContent = LODGING.note;
+  }
+  function renderVotes() {
+    const v = store.get("votes", {});
+    $("#votes").innerHTML = VOTES.map((o) => `<li><span>${esc(o.t)}</span>${voteSeg(o.id, o.t)}</li>`).join("");
+    bindVotes("#votes");
+    const n = VOTES.filter((o) => v[o.id]).length;
+    $("#sum-votes").textContent = `${VOTES.length} ideas · llevas ${n} ${n === 1 ? "voto" : "votos"}`;
+    const pill = $("#pill-votes"); pill.textContent = `${n}/${VOTES.length}`; pill.className = "pill " + (n === VOTES.length ? "pill-g" : n ? "pill-y" : "pill-r");
+  }
+  function initVoteShare() {
+    $$("[data-share-votes]").forEach((btn) => btn.addEventListener("click", () => {
+      const v = store.get("votes", {}), me = person(store.get("me", ""));
+      const L = { si: "✅ Sí", tal: "🤔 Tal vez", no: "❌ No" };
+      const lines = lodgeVotes().concat(VOTES).filter((o) => v[o.id]).map((o) => `${L[v[o.id]]} · ${o.t}`);
+      const err = $("[data-votes-err]", btn.parentElement);
+      if (!lines.length) { err.textContent = "Marquen al menos una opción antes de enviar."; return; }
+      err.textContent = "";
+      window.open("https://wa.me/?text=" + encodeURIComponent(`Mis votos para Atitlán${me ? " (" + me.name + ")" : ""}:\n` + lines.join("\n")), "_blank", "noopener");
+    }));
+  }
+  function renderCheck() {
+    const st = store.get("check", {});
+    const all = Object.values(CHECK).flat().length;
+    const done = Object.entries(st).filter(([k, x]) => x && Object.entries(CHECK).some(([g, it]) => it.some((i) => g + "|" + i === k))).length;
+    $("#check-bar").style.width = (done / all) * 100 + "%";
+    $("#sum-check").textContent = done ? `${done} de ${all} cosas listas` : `Lista de ${all} cosas para no olvidar nada`;
+    const pill = $("#pill-check"); pill.textContent = `${done}/${all}`; pill.className = "pill " + (done === all ? "pill-g" : done ? "pill-y" : "pill-r");
+    $("#check").innerHTML = Object.entries(CHECK).map(([g, items]) => `<fieldset><legend>${esc(g)}</legend>${items.map((it) => {
+      const k = g + "|" + it;
+      return `<label class="chk"><input type="checkbox" data-k="${esc(k)}" ${st[k] ? "checked" : ""}><span>${esc(it)}</span></label>`;
+    }).join("")}</fieldset>`).join("");
+    $$("#check input").forEach((i) => i.addEventListener("change", () => { const s = store.get("check", {}); s[i.dataset.k] = i.checked; store.set("check", s); renderCheck(); }));
+  }
+
+  /* ---------- Clima en tiempo real (Open-Meteo, gratis y sin clave) ---------- */
+  const WMO = [[[0], "Despejado", "sun"], [[1], "Mayormente despejado", "sun"], [[2], "Parcialmente nublado", "partly"], [[3], "Nublado", "cloud"],
+    [[45, 48], "Neblina", "fog"], [[51, 53, 55, 56, 57], "Llovizna", "rain"], [[61, 63, 65, 66, 67], "Lluvia", "rain"],
+    [[71, 73, 75, 77, 85, 86], "Nieve", "cloud"], [[80, 81, 82], "Chubascos", "rain"], [[95, 96, 99], "Tormenta", "storm"]];
+  const wmo = (c) => { const m = WMO.find(([cs]) => cs.includes(c)); return m ? { t: m[1], i: m[2] } : { t: NA, i: "cloud" }; };
+  const wIcon = (n) => `<svg class="wi" aria-hidden="true"><use href="#w-${n}"/></svg>`;
+  let wx = store.get("wx", null);
+  const hhmm = (t) => new Date(t).toLocaleTimeString("es-SV", { hour: "numeric", minute: "2-digit" });
+  const dayLabel = (iso) => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("es-SV", { weekday: "short", day: "numeric" }).replace(".", ""); };
+  function renderWx(offline) {
+    const boxes = $$("[data-wx]");
+    if (!wx) {
+      boxes.forEach((b) => (b.innerHTML = `<p class="wx-na">Clima en ${esc(WEATHER.name)}: ${NA}${offline ? " (sin conexión)" : "…"}</p>`));
+      $("#sum-wx-a").textContent = "Pronóstico en tiempo real y promedios de enero";
+      $("#pill-wx").textContent = "";
+      return;
+    }
+    const c = wx.current, w = wmo(c.weather_code), dd = wx.daily;
+    const trip = dd.time.map((t, i) => [t, i]).filter(([t]) => t >= TRIP.start.slice(0, 10) && t <= TRIP.end.slice(0, 10));
+    const show = trip.length ? trip : dd.time.slice(0, 5).map((t, i) => [t, i]);
+    const firstTrip = new Date(new Date(TRIP.start.slice(0, 10) + "T12:00:00").getTime() - 15 * 864e5);
+    const note = trip.length ? "Pronóstico para los días del viaje." :
+      `Próximos días. El pronóstico de las fechas del viaje aparece desde el ${firstTrip.toLocaleDateString("es-SV", { day: "numeric", month: "short" })} (16 días antes).`;
+    const html = `<div class="wx-now">${wIcon(w.i)}<b class="wx-t">${Math.round(c.temperature_2m)}°</b>
+        <span><b>${esc(w.t)}</b><small>Sensación ${Math.round(c.apparent_temperature)}° · viento ${Math.round(c.wind_speed_10m)} km/h</small></span></div>
+      <p class="wx-where">${esc(WEATHER.name)}, ahora · ${offline ? "sin señal: dato de las " : "actualizado "}${hhmm(wx.t)}</p>
+      <ul class="wx-days">${show.map(([t, i]) => { const d = wmo(dd.weather_code[i]); return `<li><span>${esc(dayLabel(t))}</span>${wIcon(d.i)}<b>${Math.round(dd.temperature_2m_max[i])}°</b><small>${Math.round(dd.temperature_2m_min[i])}°</small><em>${dd.precipitation_probability_max[i] ?? "–"}%</em></li>`; }).join("")}</ul>
+      <p class="note">${note} Fuente: Open-Meteo. % = probabilidad de lluvia.</p>`;
+    boxes.forEach((b) => (b.innerHTML = html));
+    $("#sum-wx-a").textContent = `Ahora en ${WEATHER.name}: ${w.t.toLowerCase()}`;
+    $("#pill-wx").textContent = `${Math.round(c.temperature_2m)}°`;
+  }
+  async function loadWx() {
+    if (wx && now() - wx.t < 30 * 6e4) return renderWx(false);
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${WEATHER.lat}&longitude=${WEATHER.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FGuatemala&forecast_days=16`;
+    try {
+      const j = await (await fetch(u, { cache: "no-store" })).json();
+      if (!j.current || !j.daily) throw new Error("sin datos");
+      wx = { current: j.current, daily: j.daily, t: now() }; store.set("wx", wx); renderWx(false);
+    } catch { renderWx(true); }
+  }
+
+  /* ---------- Durante el viaje: días, mapa, guía ---------- */
   const TAGS = { res: "Reservar", warn: "Ojo", tbd: "Por confirmar", rest: "Descanso" };
   function todayIndex() {
     const t = new Date().toLocaleDateString("en-CA", { timeZone: TRIP.tz });
@@ -59,22 +231,17 @@
   const qDay = parseInt(new URLSearchParams(location.search).get("dia"), 10);
   let curDay = qDay >= 1 && qDay <= DAYS.length ? qDay - 1 : Math.max(0, todayIndex());
   function renderPlan() {
-    const tabs = $("#day-tabs");
-    tabs.innerHTML = DAYS.map((d, i) => {
-      const n = d.date.slice(8);
-      return `<button role="tab" aria-selected="${i === curDay}" data-i="${i}"><span>${d.dow}</span><b>${+n}</b></button>`;
-    }).join("");
+    const ti = todayIndex();
+    $("#day-tabs").innerHTML = DAYS.map((d, i) => `<button role="tab" aria-selected="${i === curDay}" data-i="${i}"${i === ti ? ' class="today"' : ""}><span>${d.dow}</span><b>${+d.date.slice(8)}</b></button>`).join("");
     const d = DAYS[curDay];
     $("#day-body").innerHTML = `
-      <h2 class="day-title">${esc(d.title)}</h2>
+      <h3 class="day-title">${esc(d.title)}</h3>
       <ol class="timeline">${d.ev.map(([t, x, n, tags]) => `
         <li><time>${esc(t)}</time><div><p class="ev-t">${esc(x)}${(tags || []).map((g) => ` <span class="tag tag-${g}">${TAGS[g]}</span>`).join("")}</p>${n ? `<p class="ev-n">${esc(n)}</p>` : ""}</div></li>`).join("")}
       </ol>`;
     $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); drawLake(); }));
-    const aq = $("#ai-q"); if (aq) aq.textContent = d.ask ? "«" + d.ask + "»" : "Rutas, comida, qué hacer ahora";
+    $("#map-w").hidden = !d.places.length;
   }
-
-  /* ---------- Planes según el mood ---------- */
   let mood = store.get("mood", MOODS[0].id);
   function renderMoods() {
     if (!MOODS.some((m) => m.id === mood)) mood = MOODS[0].id;
@@ -82,15 +249,6 @@
     const m = MOODS.find((x) => x.id === mood);
     $("#mood-list").innerHTML = m.plans.map((p) => `<li><b>${esc(p.t)}</b><span>${esc(p.n)}</span>${p.safe ? `<span class="safe">${icon("shield")}${esc(p.safe)}</span>` : ""}</li>`).join("");
     $$("#mood-tabs button").forEach((b) => b.addEventListener("click", () => { mood = b.dataset.m; store.set("mood", mood); renderMoods(); }));
-  }
-
-  /* ---------- Inicio ---------- */
-  function renderHome() {
-    $("#home-n").textContent = `${PEOPLE.length} viajeros · ${CARS.length === 1 ? "un solo carro" : CARS.length + " carros"}`;
-    const open = PENDING.filter((p) => !p.done);
-    $("#home-todo").innerHTML = open.length ? `<h3>Falta decidir <span class="count">${open.length}</span></h3>
-      <ul class="todo">${open.map((p) => `<li><span>${esc(p.t)}</span>${p.go ? `<a class="btn btn-s ${p.cta ? "btn-primary" : "btn-ghost"}" href="${p.go}">${esc(p.cta || "Ver")}</a>` : ""}</li>`).join("")}</ul>`
-      : `<h3>Todo decidido</h3><p class="hint">No queda nada pendiente. Solo falta ir.</p>`;
   }
 
   /* ---------- Mapa del lago ---------- */
@@ -139,54 +297,49 @@
     $$(".lake").forEach((el) => {
       el.innerHTML = lakeSVG(d.places, d.road);
       $$(".pt", el).forEach((g) => {
-        const go = () => { if (location.hash !== "#g-pueblos") location.hash = "#g-pueblos"; else show("g-pueblos"); placeInfo(g.dataset.id); };
+        const go = () => { show("g-pueblos"); placeInfo(g.dataset.id); };
         g.addEventListener("click", go);
         g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
       });
     });
   }
   function placeInfo(id) {
-    // Resalta la fila del pueblo tocado en la lista (sin duplicar el texto)
     $$("#places li").forEach((li) => li.classList.toggle("sel", li.dataset.id === id));
     const li = $(`#places li[data-id="${id}"]`);
-    if (li) setTimeout(() => li.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    if (li) setTimeout(() => li.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
   }
-  function renderLake() {
+  function renderGuide() {
+    const nd = (v) => (v == null ? `<span class="na">${NA}</span>` : esc(v));
     $("#places").innerHTML = Object.entries(PLACES).map(([id, p]) => `<li data-id="${id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></li>`).join("");
-    $("#route").innerHTML = ROUTE.map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r.note)}</span></li>`).join("");
-    $("#border-docs").innerHTML = BORDER.docs.map((d) => `<li>${esc(d)}</li>`).join("");
-    $("#border-tips").innerHTML = BORDER.tips.map((d) => `<li>${esc(d)}</li>`).join("");
-    $("#border-note").textContent = BORDER.note;
-    $("#cars").innerHTML = CARS.map((c) => {
-      const riders = PEOPLE.filter((p) => p.car === c.id);
-      return `<li class="car"><div class="car-h"><b>${esc(c.name)}</b><span class="tag ${c.status === "pendiente" ? "tag-tbd" : "tag-ok"}">${c.status === "pendiente" ? "Por confirmar" : "Confirmado"}</span></div>
-        <p>Maneja ${c.driver ? esc(c.driver) : "por definir"} · ${c.seats ? c.seats + " asientos" : "asientos: Dato no disponible"}</p>
-        <p class="riders">${riders.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}${c.seats && riders.length < c.seats ? `<span class="free">${c.seats - riders.length} libres</span>` : ""}</p>
-        <p class="muted">${esc(c.note)}</p></li>`;
-    }).join("") + (() => {
-      const loose = PEOPLE.filter((p) => !p.car);
-      return loose.length ? `<li class="car car-tbd"><div class="car-h"><b>Sin carro todavía</b><span class="tag tag-tbd">Por decidir</span></div>
-        <p class="riders">${loose.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}</p>
-        <p class="muted">Falta decidir en qué carro van.</p></li>` : "";
-    })();
+    $("#shop-distance").textContent = SHOPS.distance;
+    $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
+    $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
+    $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
+    $("#party").innerHTML = PARTY.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}. ${esc(f.note)}</p></div><span class="lvl">${f.cover ? esc(f.cover) : ""}<small>${f.cover ? "cover" : "Cover: " + NA}</small></span></li>`).join("");
+    $("#prices").innerHTML = PRICES.map((p) => `<tr><th scope="row">${esc(p.what)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</th><td>${nd(p.price)}</td></tr>`).join("");
+    $("#clima").innerHTML = CLIMA.map((c) => `<li><b>${esc(c.temp)}</b><span>${esc(c.where)}</span><small>${esc(c.note)}</small></li>`).join("");
+    $("#looks").innerHTML = LOOKS.map((l) => `<li><b>${esc(l.when)}</b><span>${esc(l.what)}</span></li>`).join("");
+    $("#safety").innerHTML = SAFETY.map((s) => `<li>${esc(s)}</li>`).join("");
+    $("#sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+    $("#sos").innerHTML = EMERGENCY.map((e) => {
+      const link = e.tel ? `<a class="btn btn-call" href="tel:${e.tel}">${icon("phone")} ${esc(e.num)}</a>` : e.wa ? `<a class="btn btn-call" href="https://wa.me/${e.wa}" target="_blank" rel="noopener">${icon("chat")} ${esc(e.num)}</a>` : `<span class="na">${NA}</span>`;
+      return `<li><div><b>${esc(e.name)}</b>${e.note ? `<small>${esc(e.note)}</small>` : ""}</div>${link}</li>`;
+    }).join("");
   }
 
   /* ---------- Conversor ---------- */
   let rate = store.get("rate", null);
   function rateLabel() {
-    if (rate && rate.v) {
-      const d = new Date(rate.t).toLocaleDateString("es-SV", { day: "numeric", month: "short" });
-      return `1 USD = Q${rate.v.toFixed(2)} · tasa del ${d}`;
-    }
+    if (rate && rate.v) return `1 USD = Q${rate.v.toFixed(2)} · tasa del ${new Date(rate.t).toLocaleDateString("es-SV", { day: "numeric", month: "short" })}`;
     return `1 USD = Q${TRIP.fallbackRate.toFixed(2)} · tasa de respaldo (${TRIP.fallbackRateNote})`;
   }
   const R = () => (rate && rate.v) || TRIP.fallbackRate;
   async function loadRate() {
-    if (rate && Date.now() - rate.t < 6 * 36e5) return;
+    if (rate && now() - rate.t < 6 * 36e5) return;
     try {
-      const r = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
-      const j = await r.json();
-      if (j && j.rates && j.rates.GTQ) { rate = { v: j.rates.GTQ, t: Date.now() }; store.set("rate", rate); }
+      const j = await (await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" })).json();
+      if (j && j.rates && j.rates.GTQ) { rate = { v: j.rates.GTQ, t: now() }; store.set("rate", rate); }
     } catch {}
     updateConv(); renderExp();
   }
@@ -198,13 +351,12 @@
   }
   function updateConv() {
     $$(".rate-label").forEach((e) => (e.textContent = rateLabel()));
-    const tq = $("#tile-q100"); if (tq) tq.textContent = fmt(100 / R(), "usd");
     $$(".conv").forEach((c) => {
       const inp = $(".conv-in", c), v = parseFloat((inp.value || "0").replace(",", ".")) || 0;
       const out = dir === "gtq" ? v / R() : v * R();
       $(".conv-out", c).textContent = fmt(out, dir === "gtq" ? "usd" : "gtq");
       $(".conv-cur", c).textContent = dir === "gtq" ? "Q" : "$";
-      $(".conv-swap", c).setAttribute("aria-label", dir === "gtq" ? "Cambiar a dólares → quetzales" : "Cambiar a quetzales → dólares");
+      $$(".conv-dir button", c).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === dir)));
       $(".conv-quick", c).innerHTML = (dir === "gtq" ? [25, 50, 100, 200, 500] : [5, 10, 20, 50, 100])
         .map((q) => `<button type="button" data-q="${q}">${fmt(q, dir)}</button>`).join("");
       $$(".conv-quick button", c).forEach((b) => b.addEventListener("click", () => { inp.value = b.dataset.q; updateConv(); }));
@@ -213,25 +365,31 @@
   function initConv() {
     $$(".conv").forEach((c) => {
       $(".conv-in", c).addEventListener("input", updateConv);
-      $(".conv-swap", c).addEventListener("click", () => {
+      $$(".conv-dir button", c).forEach((b) => b.addEventListener("click", () => {
+        if (b.dataset.d === dir) return;
+        // Al cambiar de dirección, el resultado pasa a ser el monto escrito
         const out = parseFloat($(".conv-out", c).textContent.replace(/[^0-9.]/g, "")) || "";
-        dir = dir === "gtq" ? "usd" : "gtq";
+        dir = b.dataset.d;
         $$(".conv-in").forEach((i) => (i.value = out ? Math.round(out * 100) / 100 : ""));
         updateConv();
-      });
+      }));
     });
+    const sh = $("#conv-sheet");
+    $$("[data-conv]").forEach((b) => b.addEventListener("click", () => { sh.showModal(); $(".conv-in", sh).focus(); }));
+    $("#conv-close").addEventListener("click", () => sh.close());
+    $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
     updateConv();
     loadRate();
   }
 
-  /* ---------- Gastos compartidos ---------- */
-  /* Cada gasto: {desc, cat, amt, cur, rate, payer, split[]}.
-     Cada transferencia (reembolso): {type:"transfer", from, to, usd}.
-     Las cuentas se pueden ver por persona o por pareja (PEOPLE[].couple). */
+  /* ---------- Pagos compartidos ----------
+     Cada pago: {desc, cat, amt, cur, rate, payer, split[]}. Cada reembolso: {type:"transfer", from, to, usd}.
+     payMode "una" = todo con una sola tarjeta (el pagador es siempre su dueño); "varias" = cada quien anota lo que pagó. */
   let exp = store.get("exp", []);
   let byCouple = store.get("byCouple", true);
+  let payMode = store.get("payMode", "una");
+  let cardOwner = store.get("cardOwner", PEOPLE[0].id);
   const saveExp = () => { store.set("exp", exp); renderExp(); };
-  // Usa la tasa guardada al anotar el gasto, para que el total no cambie con la tasa del día
   function toUSD(e) { return e.type === "transfer" ? e.usd : e.cur === "usd" ? e.amt : e.amt / (e.rate || R()); }
   const isTransfer = (e) => e.type === "transfer";
   const couples = () => [...new Set(PEOPLE.map((p) => p.couple || p.id))];
@@ -252,7 +410,6 @@
     Object.entries(b).forEach(([id, v]) => { const k = coupleOf(id); c[k] = (c[k] || 0) + v; });
     return c;
   }
-  // Para registrar una transferencia entre parejas, se apunta a la primera persona de cada pareja
   const unitPerson = (u) => (byCouple ? members(u)[0].id : u);
   function settle(b) {
     const cred = [], debt = [];
@@ -273,13 +430,21 @@
     if (cs.length && cs.reduce((n, c) => n + members(c).length, 0) === split.length) return cs.map((c) => members(c).map((p) => p.name).join(" y ")).join(" + ");
     return split.map((id) => person(id)?.name).join(", ");
   }
+  function renderPayMode() {
+    $$("#pay-mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pm === payMode)));
+    $("#pm-una").hidden = payMode !== "una";
+    $("#pm-varias-hint").hidden = payMode !== "varias";
+    $("#payer-w").hidden = payMode === "una";
+    const o = person(cardOwner);
+    $("#card-owner").value = cardOwner;
+    $("#pm-una-hint").textContent = `Todo se paga con la tarjeta de ${o.name}. Anoten cada pago y entre quiénes se divide; abajo verán cuánto le transfiere cada ${byCouple ? "pareja" : "persona"} a ${o.name}.`;
+  }
   function renderExp() {
     const spent = exp.filter((e) => !isTransfer(e));
     const total = spent.reduce((s, e) => s + toUSD(e), 0);
     $("#exp-total").textContent = fmt(total, "usd");
     $("#exp-total-q").textContent = "≈ " + fmt(total * R(), "gtq");
-    $("#tile-exp").textContent = fmt(total, "usd");
-    // Total por categoría
+    $("#sum-exp").textContent = spent.length ? `${spent.length} ${spent.length === 1 ? "pago" : "pagos"} · ${fmt(total, "usd")}` : "Todavía no hay pagos";
     const cats = {};
     spent.forEach((e) => { const k = e.cat || "Otros"; cats[k] = (cats[k] || 0) + toUSD(e); });
     $("#exp-cats").innerHTML = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span>${esc(k)}</span><b>${fmt(v, "usd")}</b></li>`).join("");
@@ -295,35 +460,35 @@
       return `<li><span class="dot" style="--c:${p ? p.color : "#999"}">${esc(p ? p.name : "?")}</span>
         <div class="exp-d"><b>${esc(e.desc)}</b><small>${e.cat ? esc(e.cat) + " · " : ""}entre ${esc(splitLabel(e.split))}</small></div>
         <span class="exp-a">${fmt(e.amt, e.cur)}</span>
-        <button class="icon-btn" data-del="${i}" aria-label="Borrar gasto ${esc(e.desc)}">${icon("x")}</button></li>`;
-    }).join("") : `<li class="empty">Todavía no hay gastos. Agreguen el primero abajo.</li>`;
+        <button class="icon-btn" data-del="${i}" aria-label="Borrar pago ${esc(e.desc)}">${icon("x")}</button></li>`;
+    }).join("") : `<li class="empty">Todavía no hay pagos. Anoten el primero arriba.</li>`;
     $$("#exp-list [data-del]").forEach((b) => b.addEventListener("click", () => { exp.splice(+b.dataset.del, 1); saveExp(); }));
     $$("#exp-mode button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.m === "pareja") === byCouple)));
     const s = settle(balances());
     $("#exp-settle").innerHTML = s.length ? s.map(([d, c, m], i) =>
-      `<li><div class="st-t">${unitDots(d)} <span>le ${byCouple && members(d).length > 1 ? "deben" : "debe"}</span> <b>${fmt(m, "usd")}</b> <small>(${fmt(m * R(), "gtq")})</small> <span>a</span> ${unitDots(c)}</div>
+      `<li><div class="st-t">${unitDots(d)} <span>le ${byCouple && members(d).length > 1 ? "transfieren" : "transfiere"}</span> <b>${fmt(m, "usd")}</b> <small>(${fmt(m * R(), "gtq")})</small> <span>a</span> ${unitDots(c)}</div>
         <button type="button" class="btn btn-done" data-st="${i}">Ya transfirió</button></li>`
-    ).join("") : `<li class="empty">Todos están a mano.</li>`;
+    ).join("") : `<li class="empty">${spent.length ? "Todos están a mano." : "Cuando anoten pagos, aquí aparece quién le transfiere a quién."}</li>`;
     $$("#exp-settle [data-st]").forEach((b) => b.addEventListener("click", () => {
       const [d, c, m] = s[+b.dataset.st];
-      exp.push({ type: "transfer", from: unitPerson(d), to: unitPerson(c), usd: Math.round(m * 100) / 100, t: Date.now() });
+      exp.push({ type: "transfer", from: unitPerson(d), to: unitPerson(c), usd: Math.round(m * 100) / 100, t: now() });
       saveExp();
     }));
+    renderPayMode();
   }
   function setSplit(ids) { $$("#exp-split input").forEach((i) => (i.checked = ids.includes(i.value))); }
   function initExp() {
-    $("#exp-payer").innerHTML = PEOPLE.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+    const opts = PEOPLE.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+    $("#exp-payer").innerHTML = opts; $("#card-owner").innerHTML = opts;
     $("#exp-cat").innerHTML = EXPENSE_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
-    $("#exp-split").innerHTML = PEOPLE.map((p) => `<label class="chk"><input type="checkbox" value="${p.id}" checked><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></label>`).join("");
-    // Atajos para dividir: todos, una pareja o los de un carro
-    const quick = [["Todos", PEOPLE.map((p) => p.id), "all"]]
-      .concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id), "couple"]))
-      .concat(CARS.map((c) => { const ids = PEOPLE.filter((p) => p.car === c.id); return [`Los del ${c.name.split(" ")[0]} (${ids.map((p) => p.name).join(", ")})`, ids.map((p) => p.id), "car"]; }).filter(([, ids]) => ids.length && ids.length < PEOPLE.length));
-    const btn = (q, i) => `<button type="button" data-q="${i}">${q[2] === "car" ? icon("car") : ""}${esc(q[0])}</button>`;
-    const grp = (k, label) => { const items = quick.map((q, i) => [q, i]).filter(([q]) => q[2] === k); return items.length ? `<div class="quick-g${label ? "" : " quick-solo"}">${label ? `<span class="quick-l">${label}</span>` : ""}<div class="pills pills-btn">${items.map(([q, i]) => btn(q, i)).join("")}</div></div>` : ""; };
-    $("#exp-quick").innerHTML = `<p class="quick-t">Atajos para marcar personas</p>` + grp("all", "") + grp("couple", "Una pareja") + grp("car", "Gasolina de un carro");
+    $("#exp-split").innerHTML = PEOPLE.map((p) => `<label class="chk chk-p"><input type="checkbox" value="${p.id}" checked><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></label>`).join("");
+    // Atajos: todos o una pareja
+    const quick = [["Todos", PEOPLE.map((p) => p.id)]].concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id)]));
+    $("#exp-quick").innerHTML = quick.map((q, i) => `<button type="button" data-q="${i}">${esc(q[0])}</button>`).join("");
     $$("#exp-quick button").forEach((b) => b.addEventListener("click", () => setSplit(quick[+b.dataset.q][1])));
     $$("#exp-mode button").forEach((b) => b.addEventListener("click", () => { byCouple = b.dataset.m === "pareja"; store.set("byCouple", byCouple); renderExp(); }));
+    $$("#pay-mode button").forEach((b) => b.addEventListener("click", () => { payMode = b.dataset.pm; store.set("payMode", payMode); renderPayMode(); }));
+    $("#card-owner").addEventListener("change", (e) => { cardOwner = e.target.value; store.set("cardOwner", cardOwner); renderPayMode(); });
     $("#exp-form").addEventListener("submit", (ev) => {
       ev.preventDefault();
       const desc = $("#exp-desc").value.trim(), amt = parseFloat($("#exp-amt").value.replace(",", "."));
@@ -333,7 +498,8 @@
       if (!(amt > 0)) { err.textContent = "Pongan un monto mayor que cero."; return $("#exp-amt").focus(); }
       if (!split.length) { err.textContent = "Marquen al menos una persona para dividir."; return; }
       err.textContent = "";
-      exp.push({ desc, cat: $("#exp-cat").value, amt, cur: $("#exp-cur").value, rate: Math.round(R() * 10000) / 10000, payer: $("#exp-payer").value, split, t: Date.now() });
+      const payer = payMode === "una" ? cardOwner : $("#exp-payer").value;
+      exp.push({ desc, cat: $("#exp-cat").value, amt, cur: $("#exp-cur").value, rate: Math.round(R() * 10000) / 10000, payer, split, t: now() });
       $("#exp-desc").value = ""; $("#exp-amt").value = "";
       saveExp();
     });
@@ -342,7 +508,7 @@
       const url = location.origin + location.pathname + "#g=" + b64;
       const lines = settle(balances()).map(([d, c, m]) => `• ${unitName(d)} → ${unitName(c)}: ${fmt(m, "usd")} (${fmt(m * R(), "gtq")})`);
       const total = exp.filter((e) => !isTransfer(e)).reduce((s, e) => s + toUSD(e), 0);
-      const text = `Gastos Atitlán · total ${fmt(total, "usd")}\nTransferencias pendientes${byCouple ? " (por pareja)" : ""}:\n${lines.join("\n") || "Todos a mano ✅"}\n\nAbrir la lista completa en tu celular:\n${url}`;
+      const text = `Pagos Atitlán · total ${fmt(total, "usd")}\nTransferencias pendientes${byCouple ? " (por pareja)" : ""}:\n${lines.join("\n") || "Todos a mano ✅"}\n\nAbrir la lista completa en tu celular:\n${url}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
     renderExp();
@@ -360,152 +526,17 @@
     } catch { show("dinero"); }
   }
 
-  /* ---------- Guía ---------- */
-  function renderShops() {
-    $("#shop-distance").textContent = SHOPS.distance;
-    $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
-    $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
-  }
-  function renderGuide() {
-    renderShops();
-    const nd = (v) => (v == null ? `<span class="na">${NA}</span>` : esc(v));
-    $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
-    $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
-    $("#party").innerHTML = PARTY.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}. ${esc(f.note)}</p></div><span class="lvl">${f.cover ? esc(f.cover) : ""}<small>${f.cover ? "cover" : "Cover: " + NA}</small></span></li>`).join("");
-    $("#prices").innerHTML = PRICES.map((p) => `<tr><th scope="row">${esc(p.what)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</th><td>${nd(p.price)}</td></tr>`).join("");
-    $("#clima").innerHTML = CLIMA.map((c) => `<li><b>${esc(c.temp)}</b><span>${esc(c.where)}</span><small>${esc(c.note)}</small></li>`).join("");
-    $("#looks").innerHTML = LOOKS.map((l) => `<li><b>${esc(l.when)}</b><span>${esc(l.what)}</span></li>`).join("");
-    $("#safety").innerHTML = SAFETY.map((s) => `<li>${esc(s)}</li>`).join("");
-    $("#sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
-  }
-
-  /* ---------- Grupo ---------- */
-  /* Votos: un solo registro (localStorage "votes") para hospedaje y planes */
-  const VOTE_L = [["si", "Sí"], ["tal", "Tal vez"], ["no", "No"]];
-  const lodgeVotes = () => LODGING.options.map((o) => ({ id: "h-" + o.id, t: "Hospedaje: " + o.name }));
-  function voteSeg(id, label) {
-    const v = store.get("votes", {}), me = person(store.get("me", ""));
-    const mark = me ? `<i class="vdot" style="--c:${me.color}" aria-hidden="true"></i>` : "";
-    return `<div class="seg" role="group" aria-label="${esc(label)}">${VOTE_L.map(([k, l]) =>
-      `<button type="button" data-v="${id}" data-k="${k}" aria-pressed="${v[id] === k}">${v[id] === k ? mark : ""}${l}</button>`).join("")}</div>`;
-  }
-  function bindVotes(root) {
-    $$(root + " [data-v]").forEach((b) => b.addEventListener("click", () => {
-      const v2 = store.get("votes", {}); v2[b.dataset.v] = v2[b.dataset.v] === b.dataset.k ? undefined : b.dataset.k;
-      store.set("votes", v2); renderVotes(); renderLodge();
-    }));
-  }
-  const AVAIL = { si: ["tag-ok", "Disponible"], no: ["tag-warn", "No disponible"], revisar: ["tag-tbd", "Por revisar"] };
-  function renderLodge() {
-    $("#lodge-status").textContent = LODGING.status;
-    $("#lodge-wants").innerHTML = LODGING.wants.map((w) => `<li>${esc(w)}</li>`).join("");
-    let lastStay = null;
-    $("#lodge").innerHTML = LODGING.options.map((o) => {
-      const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
-      const head = o.stay !== lastStay && LODGING.stays && LODGING.stays[o.stay] ? `<li class="lodge-s"><h4>${esc(LODGING.stays[o.stay])}</h4></li>` : "";
-      lastStay = o.stay;
-      const nights = o.stay === "jue" ? "1 noche" : "3 noches";
-      return `${head}<li class="lodge-c${o.avail === "no" ? " off" : ""}">
-        <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
-        <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> total ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
-        <ul class="pc" aria-label="Ventajas">${o.pros.map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
-        <ul class="pc" aria-label="Contras">${o.cons.map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
-        <div class="lodge-f">${voteSeg("h-" + o.id, "Voto para " + o.name)}<a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.site || "Airbnb")}</a></div>
-      </li>`;
-    }).join("");
-    bindVotes("#lodge");
-    $("#lodge-checked").textContent = LODGING.checked;
-    $("#lodge-note").textContent = LODGING.note;
-  }
-  function renderGroup() {
-    $("#sos").innerHTML = EMERGENCY.map((e) => {
-      const link = e.tel ? `<a class="btn btn-call" href="tel:${e.tel}">${icon("phone")} ${esc(e.num)}</a>` : e.wa ? `<a class="btn btn-call" href="https://wa.me/${e.wa}" target="_blank" rel="noopener">${icon("chat")} ${esc(e.num)}</a>` : `<span class="na">${NA}</span>`;
-      return `<li><div><b>${esc(e.name)}</b>${e.note ? `<small>${esc(e.note)}</small>` : ""}</div>${link}</li>`;
-    }).join("");
-    // Votos
-    renderMe();
-    renderLodge();
-    renderVotes();
-    renderCheck();
-  }
-  function renderMe() {
-    const me = store.get("me", "");
-    $("#me").innerHTML = PEOPLE.map((p) => `<button type="button" class="me-chip" data-id="${p.id}" aria-pressed="${p.id === me}"><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></button>`).join("");
-    $$("#me button").forEach((b) => b.addEventListener("click", () => { store.set("me", b.dataset.id); renderMe(); renderVotes(); renderLodge(); }));
-  }
-  function renderVotes() {
-    $("#votes").innerHTML = VOTES.map((o) => `<li><span>${esc(o.t)}</span>${voteSeg(o.id, o.t)}</li>`).join("");
-    bindVotes("#votes");
-  }
-  function initVoteShare() {
-    $("#votes-share").addEventListener("click", () => {
-      const v = store.get("votes", {}), me = person(store.get("me", ""));
-      const L = { si: "✅ Sí", tal: "🤔 Tal vez", no: "❌ No" };
-      const lines = lodgeVotes().concat(VOTES).filter((o) => v[o.id]).map((o) => `${L[v[o.id]]} · ${o.t}`);
-      if (!lines.length) { $("#votes-err").textContent = "Marquen al menos una opción antes de enviar."; return; }
-      $("#votes-err").textContent = "";
-      window.open("https://wa.me/?text=" + encodeURIComponent(`Mis votos para Atitlán${me ? " (" + me.name + ")" : ""}:\n` + lines.join("\n")), "_blank", "noopener");
-    });
-  }
-  function renderCheck() {
-    const st = store.get("check", {});
-    const all = Object.values(CHECK).flat().length;
-    const done = Object.values(st).filter(Boolean).length;
-    $("#check-bar").style.setProperty("--p", (done / all) * 100 + "%");
-    $("#check-n").textContent = `${done} de ${all} listos`;
-    $("#home-check").textContent = done ? `${done} de ${all} cosas listas` : `Lista de ${all} cosas para no olvidar nada`;
-    $("#check").innerHTML = Object.entries(CHECK).map(([g, items]) => `<fieldset><legend>${esc(g)}</legend>${items.map((it) => {
-      const k = g + "|" + it;
-      return `<label class="chk"><input type="checkbox" data-k="${esc(k)}" ${st[k] ? "checked" : ""}><span>${esc(it)}</span></label>`;
-    }).join("")}</fieldset>`).join("");
-    $$("#check input").forEach((i) => i.addEventListener("change", () => { const s = store.get("check", {}); s[i.dataset.k] = i.checked; store.set("check", s); renderCheck(); }));
-  }
-
-  /* ---------- Preguntar a la IA (gratis: abre la app de IA con el contexto) ---------- */
-  function tripContext() {
-    const d = DAYS.map((x) => `${x.dow} ${x.date.slice(8)}: ${x.title} (${x.ev.map((e) => e[0] + " " + e[1]).join("; ")})`).join("\n");
-    const open = PENDING.filter((p) => !p.done).map((p) => "- " + p.t).join("\n");
-    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 14 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos todos en ${CARS.map((c) => c.name).join(" y ")}. Salimos el jueves 14 en la tarde y dormimos esa noche cerca del aeropuerto La Aurora (lugar por definir). Ariel aterriza en La Aurora el viernes 15 a las 5:50 am y la recogemos. Del 15 al 18 dormimos en un solo lugar en Panajachel (aún sin reservar). Ritmo tranquilo, sin correr. La seguridad es prioridad: nada de lancha ni carretera de noche, ni zonas peligrosas. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
-  }
-  function initAsk() {
-    const sheet = $("#ask-sheet");
-    $$("[data-ask]").forEach((b) => b.addEventListener("click", () => {
-      // El mosaico del día ya trae su pregunta escrita
-      if (b.classList.contains("tile-ai") && DAYS[curDay].ask && !$("#ask-q").value) $("#ask-q").value = DAYS[curDay].ask;
-      sheet.showModal(); $("#ask-q").focus();
-    }));
-    $("#ask-close").addEventListener("click", () => sheet.close());
-    $$("#ask-ideas button").forEach((b) => b.addEventListener("click", () => { $("#ask-q").value = b.textContent; $("#ask-q").focus(); }));
-    $$("#ask-sheet [data-ai]").forEach((b) => b.addEventListener("click", async () => {
-      const q = $("#ask-q").value.trim();
-      if (!q) { $("#ask-err").textContent = "Escribe tu pregunta primero."; return $("#ask-q").focus(); }
-      $("#ask-err").textContent = "";
-      const full = tripContext() + q;
-      const ai = b.dataset.ai;
-      if (ai === "chatgpt") return window.open("https://chatgpt.com/?q=" + encodeURIComponent(full), "_blank", "noopener");
-      if (ai === "claude") return window.open("https://claude.ai/new?q=" + encodeURIComponent(full), "_blank", "noopener");
-      try { await navigator.clipboard.writeText(full); $("#ask-ok").textContent = "Pregunta copiada. Pégala en Gemini."; } catch { $("#ask-ok").textContent = "No se pudo copiar; escribe la pregunta en Gemini."; }
-      window.open("https://gemini.google.com/app", "_blank", "noopener");
-    }));
-  }
-
-  /* ---------- Conversor rápido (hoja) ---------- */
-  function initQuick() {
-    const sh = $("#conv-sheet");
-    $$("[data-conv]").forEach((b) => b.addEventListener("click", () => { sh.showModal(); $(".conv-in", sh).focus(); }));
-    $("#conv-close").addEventListener("click", () => sh.close());
-    $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
-  }
-
-  /* ---------- Inicio ---------- */
+  /* ---------- Arranque ---------- */
   function init() {
     countdown(); setInterval(countdown, 60000);
-    renderHome(); renderPlan(); renderMoods(); renderLake(); drawLake();
+    renderTodo(); renderGroupInfo(); renderMe(); renderLodge(); renderVotes(); renderCheck(); initVoteShare();
+    renderPlan(); renderMoods(); renderGuide(); drawLake();
+    initConv(); initExp();
+    renderWx(false); loadWx(); setInterval(loadWx, 30 * 6e4);
     const help = $("#help");
-    if (!store.get("helpSeen", false)) { help.open = true; store.set("helpSeen", true); }
-    initConv(); initExp(); renderGuide(); renderGroup(); initVoteShare(); initAsk(); initQuick();
+    if (!store.get("helpSeen2", false)) { help.open = true; store.set("helpSeen2", true); }
     const h = location.hash.slice(1);
-    if (h.startsWith("g=")) importExpenses(h.slice(2)); else show(h || (qDay ? "plan" : "inicio"));
+    if (h.startsWith("g=")) importExpenses(h.slice(2)); else show(h || (qDay ? "durante" : defaultView()));
     $("#updated").textContent = document.lastModified ? new Date(document.lastModified).toLocaleDateString("es-SV", { day: "numeric", month: "long", year: "numeric" }) : "";
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
