@@ -8,8 +8,8 @@
 
 const TRIP = {
   title: "Atitlán con la gente",
-  // Salida: jueves 14 en la tarde (hora exacta por definir)
-  start: "2027-01-14T12:00:00-06:00",
+  // Salida: jueves 14 de Santa Tecla, entre 2 y 3 pm
+  start: "2027-01-14T14:00:00-06:00",
   end: "2027-01-18T23:59:00-06:00",
   tz: "America/Guatemala",
   // Tasa de respaldo si no hay internet (Banguat, mar 2026: 1 USD = Q7.66)
@@ -30,7 +30,7 @@ const PEOPLE = [
 
 /* Un solo carro para todos. seats/driver = null → «Dato no disponible» / «por definir» */
 const CARS = [
-  { id: "walter", name: "Camioneta de Walter", driver: null, seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Modelo y número de asientos: Dato no disponible.", status: "confirmado" }
+  { id: "walter", name: "Camioneta de Walter", driver: "Angel y Jaime (se turnan)", seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Sería de 3 filas (por confirmar). Modelo y número de asientos: Dato no disponible.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva */
@@ -38,12 +38,12 @@ const PENDING = [
   { t: "Ariel aterriza en La Aurora el viernes 15 a las 5:50 am", done: true },
   { t: "Vuelo de Ariel: número de vuelo de llegada y hora del vuelo de regreso (lunes 18)", done: false },
   { t: "Todos en la camioneta de Walter: ¿modelo, cuántos asientos y caben las maletas de 6?", done: false },
-  { t: "¿Quién maneja la camioneta? (el que maneje debe llevar licencia vigente)", done: false },
-  { t: "Carta poder notariada de Walter para sacar la camioneta del país. Sin ella pueden retenerla en la frontera", done: false },
-  { t: "Jueves 14: hora de salida y dónde se juntan con Jenny y Milton (vienen de Chalatenango)", done: false },
+  { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true },
+  { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false },
+  { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
-  { t: "Antigua (lo pidió Ariel): ¿parada el viernes después de recogerla o el lunes?", done: false, go: "#votar", cta: "Votar" },
+  { t: "Antigua (lo pidió Ariel) es opcional: ¿el viernes después de recogerla, el lunes o no ir?", done: false, go: "#votar", cta: "Votar" },
   { t: "Presupuesto por pareja", done: false },
   { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true }
 ];
@@ -95,20 +95,22 @@ const DAYS = [
     places: [],
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
-      ["Tarde", "Salida en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Hora y punto de encuentro con Jenny y Milton: por definir. Punto sugerido antes: Santa Ana.", ["tbd"]],
-      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"]],
-      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: si salen tarde, llegarán de noche. Mientras más temprano salgan, mejor.", ["tbd", "warn"]]
+      ["Antes de las 2:00 pm", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango.", []],
+      ["2:00–3:00 pm", "Salida de Santa Tecla en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", []],
+      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"]],
+      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: el tramo de la frontera a la ciudad será de noche. Vayan por la carretera principal, sin paradas en lugares solos, y lleguen directo al hospedaje.", ["tbd", "warn"]]
     ]
   },
   {
     date: "2027-01-15", dow: "Vie", title: "Recoger a Ariel y al lago",
     places: ["panajachel"],
     road: { label: "Desde Sololá · CA-1", dir: "in" },
-    ask: "¿Dónde desayunamos en Antigua y a qué hora salimos para llegar al lago con luz?",
+    ask: "¿Dónde desayunamos de camino del aeropuerto La Aurora a Panajachel?",
     ev: [
       ["5:50", "Ariel aterriza en La Aurora", "Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala.", []],
-      ["Mañana", "Desayuno y paseo corto en Antigua", "Antigua queda de camino (~1 h del aeropuerto). Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
-      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Ruta: Panamericana (CA-1) → Los Encuentros → Sololá. No manejar de noche.", ["warn"]],
+      ["Mañana", "Desayuno en el camino y directo al lago", "Lugar del desayuno: por definir. Ruta: Panamericana (CA-1) → Los Encuentros → Sololá → Panajachel.", ["tbd"]],
+      ["Opcional", "Paseo corto en Antigua", "Solo si el grupo quiere: queda a ~1 h del aeropuerto. Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
+      ["Antes de las 5:30 pm", "Llegar a Panajachel", "Si llegan temprano, pregunten al anfitrión si pueden entrar antes de la hora de check-in. No manejar de noche.", ["warn"]],
       ["Tarde", "Descanso: piscina, ducha, siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
       ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", []]
     ]
@@ -343,7 +345,7 @@ const VOTES = [
   { id: "sanjuan", t: "Lancha a San Juan el domingo" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en la Nariz del Indio (4 am, con guía)" },
-  { id: "antigua", t: "Paseo corto por Antigua (viernes después de recoger a Ariel, o lunes)" },
+  { id: "antigua", t: "Paseo corto por Antigua (opcional: viernes después de recoger a Ariel, o lunes)" },
   { id: "kayak", t: "Kayak en el lago" },
   { id: "piscina", t: "Una tarde completa de piscina sin planes" }
 ];
