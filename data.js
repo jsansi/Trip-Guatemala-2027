@@ -33,7 +33,7 @@ const PEOPLE = [
 
 /* Un solo carro para todos. seats/driver = null → «Dato no disponible» / «por definir» */
 const CARS = [
-  { id: "walter", name: "Camioneta de Walter", driver: "Angel y Jaime (se turnan)", seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Sería de 3 filas (por confirmar). Modelo y número de asientos: Dato no disponible.", status: "confirmado" }
+  { id: "walter", name: "Kia Sorento 2016 de Walter", driver: "Angel y Jaime (se turnan)", seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Sería de 3 filas, 7 asientos (por confirmar). Con la tercera fila arriba queda poco espacio para maletas.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva.
@@ -43,13 +43,14 @@ const PENDING = [
   { t: "Vuelo de Ariel: Avianca AV655 llega el vie 15 a las 5:50 am; regreso Avianca AV654 sale el lun 18 a las 8:00 pm", done: true, sec: "grupo" },
   { t: "Lunes 18: el grupo sale del lago a las 6 am para dormir en El Salvador", done: true, sec: "grupo" },
   { t: "Ariel el lunes: ¿espera ~10 h en el aeropuerto, se queda en el lago y toma un shuttle compartido al aeropuerto ($32–40 por persona, livinginguatemala sep 2026; se quedaría sola) o cambia su vuelo a uno más temprano?", done: false, sec: "grupo" },
-  { t: "Todos en la camioneta de Walter: ¿modelo, cuántos asientos y caben las maletas de 6?", done: false, sec: "grupo" },
+  { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
+  { t: "Kia Sorento: confirmar que tenga la tercera fila (7 asientos) y ver si caben las maletas de 6. Con la tercera fila arriba queda poco espacio atrás: maletas pequeñas o mochilas, o un portaequipaje en el techo", done: false, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false, sec: "frontera" },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
-  { t: "Antigua (lo pidió Ariel) es opcional: ¿el viernes después de recogerla o no ir? El lunes ya no da tiempo", done: false, go: "#s-planes", cta: "Votar" },
+  { t: "Antigua: no van. Del aeropuerto, directo al lago", done: true, sec: "grupo" },
   { t: "Presupuesto por pareja", done: false },
   { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true, sec: "grupo" }
 ];
@@ -129,7 +130,7 @@ const DAYS = [
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
       ["Antes de las 2:00 pm", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango.", [], "Salgan con tiempo para no manejar con prisa. Avisen en el grupo al llegar."],
-      ["2:00–3:00 pm", "Salida de Santa Tecla en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", [], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
+      ["2:00–3:00 pm", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", [], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
       ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
       ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: el tramo de la frontera a la ciudad será de noche.", ["tbd", "warn"], "Vayan por la carretera principal, sin paradas en lugares solos, y directo al hospedaje. Parqueen adentro o en parqueo vigilado."]
     ]
@@ -142,7 +143,6 @@ const DAYS = [
     ev: [
       ["5:50", "Ariel aterriza en La Aurora (Avianca AV655)", "Sale de Washington D.C. a las 2:30 am, vuelo directo de 4 h 20 min. Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas.", [], "Espérenla en el área de llegadas o en el parqueo oficial. No acepten ayuda de desconocidos con las maletas. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala."],
       ["Mañana", "Desayuno en el camino y directo al lago", "Lugar del desayuno: por definir. Ruta: Panamericana (CA-1) → Los Encuentros → Sololá → Panajachel.", ["tbd"], "Paren en restaurantes con parqueo vigilado sobre la CA-1, no a la orilla de la carretera."],
-      ["Opcional", "Paseo corto en Antigua", "Solo si el grupo quiere: queda a ~1 h del aeropuerto. Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"], "Parqueo pagado y nada a la vista en la camioneta. Celulares en bolsa de adelante."],
       ["Antes de las 5:30 pm", "Llegar a Panajachel", "Si llegan temprano, pregunten al anfitrión si pueden entrar antes de la hora de check-in.", ["warn"], "La bajada de Sololá a Panajachel es empinada: marcha baja y sin pegarse al de adelante. No manejar de noche."],
       ["Tarde", "Descanso: ducha y siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
       ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", [], "Ir y volver en grupo por calles iluminadas."]
@@ -215,7 +215,6 @@ const MOODS = [
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía." },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto de mañana.", safe: "Ir y volver de día; tuk-tuk o lancha acordando el precio antes." },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz." },
-    { t: "Paseo corto por Antigua", n: "Solo el viernes, de camino al lago. El lunes no da tiempo.", safe: "Parqueo pagado y salir de Antigua antes de las 2:30 pm para no manejar de noche." }
   ] },
   { id: "comida", name: "Con hambre", plans: [
     { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer." },
@@ -266,7 +265,6 @@ const PLACES = {
 const ROUTE = [
   { id: "san-cristobal", name: "Frontera San Cristóbal", note: "Recomendada para juntar Santa Tecla y Chalatenango en Santa Ana. Alternativa: Las Chinamas–Valle Nuevo." },
   { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 en la mañana, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
-  { id: "antigua", name: "Antigua Guatemala", note: "Opcional el viernes, de camino del aeropuerto al lago (~1 h del aeropuerto)." }
 ];
 
 /* Frontera y auto. Fuentes: elsalvador.com y livinginguatemala.com (2026). Confirmar antes de salir. */
@@ -312,8 +310,6 @@ const PARTY = [
   { name: "Sócrates Disco / El Aleph / Chapiteau", town: "Panajachel", what: "Discotecas para bailar hasta tarde", cover: null, note: "La opción del plan: cerca de la casa y se vuelve caminando en grupo. Info de Fodor's, puede estar desactualizada: confirmen que sigan abiertas." },
   { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "No recomendado para este viaje: volver a Panajachel de noche es solo en lancha privada." },
   { name: "Calle Principal de bares", town: "San Pedro La Laguna", what: "Varios bares seguidos", cover: null, note: "No recomendado por la misma razón: lancha de noche." },
-  { name: "Las Palmas", town: "Antigua Guatemala", what: "Salsa y bachata (jue y dom 9 pm) y música en vivo", cover: "Q30", note: "No entra en el plan: implicaría manejar o dormir fuera del lago. Cover según SalsaVida, 2026." },
-  { name: "La Sin Ventura", town: "Antigua Guatemala", what: "Club de salsa con banda los fines de semana", cover: null, note: "No entra en el plan por la misma razón. Cierra lunes a miércoles." }
 ];
 
 /* Precios útiles (por persona). Fuentes y fechas en note. */
@@ -325,7 +321,6 @@ const PRICES = [
   { what: "Pase de día La Casa del Mundo (Jaibalito)", price: "Q50", note: "Según una guía sin fecha; confirmar con el hotel." },
   { what: "Tour San Juan + Santiago (6 h, guía local)", price: "US$30", note: "Más entrada de Q15. Fuente: livinginguatemala.com, oct 2026." },
   { what: "Shuttle a Chichicastenango (ida y vuelta)", price: "US$30", note: "Solo días de mercado. Nosotros vamos en carro." },
-  { what: "Cover Las Palmas (Antigua)", price: "Q30", note: "SalsaVida, 2026." },
   { what: "Entradas en los pueblos", price: null, note: "" }
 ];
 
@@ -334,7 +329,6 @@ const CLIMA = [
   { where: "Atitlán de día", temp: "~24 °C", note: "Sol fuerte por la altura. Casi nunca llueve en enero." },
   { where: "Atitlán de noche", temp: "~12 °C", note: "Las noches más frías pueden bajar a ~6 °C." },
   { where: "Chichicastenango", temp: "Más frío que el lago", note: "Está más alto: chumpa en la mañana." },
-  { where: "Antigua", temp: "Fresco de noche", note: "Temperatura exacta: Dato no disponible." }
 ];
 
 /* Vestuario */
@@ -392,7 +386,6 @@ const VOTES = [
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en el Rostro Maya el sábado (4 am, con tour que recoge en la casa)" },
   { id: "casa-mundo", t: "Casa del Mundo (Jaibalito) el domingo: nadar, tirarse al lago y almorzar" },
-  { id: "antigua", t: "Paseo corto por Antigua el viernes, después de recoger a Ariel" },
   { id: "kayak", t: "Kayak en el lago" },
   { id: "piscina", t: "Una tarde completa en la casa sin planes" }
 ];
@@ -405,7 +398,6 @@ const SOURCES = [
   ["elsalvador.com: prechequeo migratorio terrestre", "https://www.elsalvador.com/turismo/rutas-y-aventuras/como-hacer-prechequeo-migratorio-terrestre-en-linea/1275336/2026/"],
   ["Lonely Planet: vida nocturna en el lago Atitlán", "https://www.lonelyplanet.com/guatemala/the-highlands-lago-de-atitlan/nightlife"],
   ["Fodor's: bares en Panajachel", "https://www.fodors.com/world/mexico-and-central-america/guatemala/the-highlands/places/panajachel/things-to-do/nightlife"],
-  ["SalsaVida: Las Palmas Antigua", "https://salsavida.com/event/guatemala/antigua-guatemala/thursday-sunday-salsa-bachata-party-at-las-palmas-antigua/"],
   ["Selina Atitlán: alquiler de JetSki por hora", "https://selinaatitlan.rezdy.com/545274/jet-skis"],
   ["livinginguatemala.com: Nariz del Indio / Rostro Maya (actualizado nov 2026)", "https://livinginguatemala.com/hiking/indian-nose/"],
   ["Expedia: tour de amanecer al Rostro Maya (precios de referencia)", "https://www.expedia.com/things-to-do/rostro-maya-sunrise-experience.a52260045.activity-details"],
