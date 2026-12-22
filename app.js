@@ -399,14 +399,18 @@
   function renderLodge() {
     $("#lodge-status").textContent = LODGING.status;
     $("#lodge-wants").innerHTML = LODGING.wants.map((w) => `<li>${esc(w)}</li>`).join("");
+    let lastStay = null;
     $("#lodge").innerHTML = LODGING.options.map((o) => {
       const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
-      return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
+      const head = o.stay !== lastStay && LODGING.stays && LODGING.stays[o.stay] ? `<li class="lodge-s"><h4>${esc(LODGING.stays[o.stay])}</h4></li>` : "";
+      lastStay = o.stay;
+      const nights = o.stay === "jue" ? "1 noche" : "3 noches";
+      return `${head}<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
-        <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> total 3 noches</span><span><b>${o.perCouple ? "~" + fmt(o.perCouple, "usd") : NA}</b> por pareja</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
+        <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> total ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
         <ul class="pc" aria-label="Ventajas">${o.pros.map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
         <ul class="pc" aria-label="Contras">${o.cons.map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
-        <div class="lodge-f">${voteSeg("h-" + o.id, "Voto para " + o.name)}<a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en Airbnb</a></div>
+        <div class="lodge-f">${voteSeg("h-" + o.id, "Voto para " + o.name)}<a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.site || "Airbnb")}</a></div>
       </li>`;
     }).join("");
     bindVotes("#lodge");

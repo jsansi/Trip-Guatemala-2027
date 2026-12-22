@@ -41,7 +41,7 @@ const PENDING = [
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true },
-  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false },
+  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#votar", cta: "Votar" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
   { t: "Antigua (lo pidió Ariel) es opcional: ¿el viernes después de recogerla, el lunes o no ir?", done: false, go: "#votar", cta: "Votar" },
   { t: "Presupuesto por pareja", done: false },
@@ -51,38 +51,64 @@ const PENDING = [
 /* Tipos de gasto (para ver en qué se va el dinero) */
 const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y entradas", "Fiesta", "Frontera y peajes", "Otros"];
 
-/* Hospedaje: lo que buscamos y opciones para revisar.
-   Precios = "desde" en sitios de reserva, fecha desconocida o enero 2026: confirmar para nuestras fechas. */
+/* Hospedaje: lo que buscamos y opciones para votar.
+   stay = "jue" (jueves 14, 1 noche cerca de La Aurora) o "lago" (15–18 ene, 3 noches).
+   total = precio total que mostraba el sitio el 22 dic 2026 para nuestras fechas. per = total ÷ 3 cuartos. */
 const LODGING = {
-  status: "Aún sin reservar. Presupuesto: unos $300 por pareja en total (≈ $900 la casa por 3 noches). Voten abajo.",
-  checked: "Precios y disponibilidad vistos en Airbnb el 12 dic 2026 para 15–18 ene, 6 huéspedes. Cambian rápido: revisen antes de reservar.",
+  status: "Aún sin reservar. Hay que elegir dos: el jueves cerca del aeropuerto y las 3 noches en el lago (máx. ~$300 por pareja).",
+  checked: "Precios y disponibilidad vistos en Airbnb y Booking el 22 dic 2026 (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
+  stays: { jue: "Jueves 14 · cerca de La Aurora (1 noche)", lago: "Lago · 15 al 18 de enero (3 noches)" },
   wants: [
-    "Un solo lugar para las 3 noches (15–18 ene).",
-    "Seguro: casa con portón o vigilancia, parqueo cerrado y cerca del centro de Panajachel, para no andar de noche por calles solas.",
-    "Una habitación con cama doble por pareja (nada de dormir separados).",
-    "Piscina. En enero las noches bajan a ~12 °C: mejor si es temperada o hay jacuzzi. Preguntar al anfitrión.",
-    "Cerca del lago y de Panajachel, que es de donde salen las lanchas.",
-    "Parqueo para la camioneta.",
+    "Lago: mínimo 3 habitaciones, cada una con cama queen o king (una por pareja). Las «matrimoniales» de Airbnb son más pequeñas que una queen: no cuentan.",
+    "Lago: un solo lugar para las 3 noches, en Panajachel o cerca, porque de ahí salen las lanchas.",
+    "Seguro: portón o cámaras, parqueo cerrado para la camioneta y cerca del centro, para no andar de noche por calles solas.",
+    "Piscina o jacuzzi si se puede. De las casas que cumplen con las camas, ninguna tiene piscina; Villa Serena 2 tiene jacuzzi.",
+    "Jueves: cerca del aeropuerto (Ariel aterriza a las 5:50 am), con parqueo y entrada fácil de noche.",
     "Cancelación gratuita, por si cambia algo."
   ],
   options: [
-    { id: "casa-pana", name: "Casa en Panajachel", town: "Panajachel · a 8 min a pie del lago",
-      total: 751, perCouple: 250, avail: "si", rating: "4.77 · 711 reseñas",
-      url: "https://www.airbnb.com/rooms/5942520",
-      pros: ["Cada pareja tiene su cuarto con cama doble (4 recámaras).", "Piscina privada al aire libre.", "Parqueo gratis.", "Caminan al centro, restaurantes y muelle de lanchas.", "Muchas reseñas; cancelación gratis antes del 1 ene."],
-      cons: ["Una reseña dice que hay poca privacidad porque entra y sale gente: preguntar quién tiene acceso y si se puede cerrar con llave.", "No está a la orilla del lago.", "No dice si la piscina es temperada."] },
-    { id: "villa-sap", name: "Villa en San Antonio Palopó", town: "San Antonio Palopó · a 10 min a pie del lago",
-      total: 755, perCouple: 252, avail: "si", rating: "4.63 · 147 reseñas",
-      url: "https://www.airbnb.com/rooms/699244275616224980",
-      pros: ["Piscina privada al aire libre.", "Vista al lago y tranquila.", "Parqueo gratis."],
-      cons: ["Solo un cuarto tiene cama king; los otros dos tienen 4 camas individuales: dos parejas dormirían separadas.", "Sin vecinos alrededor: más aislada si pasa algo.", "Más lejos de Panajachel (unos 25 min en carro): para salir de noche habría que manejar."] },
-    { id: "villas-coco", name: "Villas d Coco", town: "Panajachel · a 10 min a pie del lago",
-      total: 664, perCouple: 221, avail: "no", rating: "4.88 · 217 reseñas",
-      url: "https://www.airbnb.com/rooms/25804246",
-      pros: ["Piscina temperada y jacuzzi.", "La más barata.", "En Panajachel."],
-      cons: ["Al revisarla decía «Fechas no disponibles».", "Piscina y jacuzzi compartidos con otras villas.", "4 camas en 3 cuartos: alguna pareja podría quedar en camas separadas."] }
+    { id: "luna", stay: "jue", name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
+      total: 72, per: 24, avail: "si", rating: "4.88 · 130 reseñas",
+      url: "https://www.airbnb.com/rooms/1529058886521605891",
+      pros: ["La más barata.", "3 cuartos: queen, queen y king.", "Parqueo en el edificio.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión; cancelación gratuita."],
+      cons: ["Zona exacta: Dato no disponible. Revisen el mapa antes de reservar."] },
+    { id: "aero-z14", stay: "jue", name: "Apartamento amplio cerca del aeropuerto", town: "Ciudad de Guatemala · zona 14", site: "Airbnb",
+      total: 96, per: 32, avail: "si", rating: "4.74 · 97 reseñas",
+      url: "https://www.airbnb.com/rooms/1535926065949596380",
+      pros: ["3 cuartos con cama queen.", "Zona 14, cerca del aeropuerto.", "Parqueo en el edificio.", "Llegada autónoma; cancelación gratuita."],
+      cons: ["Calificación un poco más baja que las otras."] },
+    { id: "vista-30", stay: "jue", name: "Apartamento con vista a los volcanes (nivel 30)", town: "Ciudad de Guatemala", site: "Airbnb",
+      total: 112, per: 37, avail: "si", rating: "4.97 · 35 reseñas",
+      url: "https://www.airbnb.com/rooms/1669697641674375870",
+      pros: ["3 cuartos con cama queen.", "Edificio con seguridad 24/7 y parqueo.", "Llegada autónoma."],
+      cons: ["Distancia al aeropuerto: Dato no disponible.", "Pocas reseñas."] },
+    { id: "terraza-imperial", stay: "jue", name: "Suites Terraza Imperial (hotel)", town: "A 1.2 km del aeropuerto", site: "Booking",
+      total: 206, per: 69, avail: "si", rating: "9.0 en Booking",
+      url: "https://www.booking.com/hotel/gt/suites-terraza-imperial.es.html",
+      pros: ["Hotel: 3 habitaciones, cada una con cama extragrande.", "Parqueo privado gratis.", "Cancelación gratuita."],
+      cons: ["Casi el triple que los apartamentos.", "El precio de Booking puede no incluir impuestos.", "Sin desayuno (de todos modos salen antes de las 5:30 am)."] },
+    { id: "villa-serena-4", stay: "lago", name: "Villa Serena 4", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+      total: 863, per: 288, avail: "si", rating: "4.89 · 143 reseñas",
+      url: "https://www.airbnb.com/rooms/1017883343358089569",
+      pros: ["Cumple las camas: king, queen y un cuarto con 2 queen.", "Parqueo dentro de la propiedad y cámaras exteriores.", "Jardín y barbacoa.", "Dentro del presupuesto."],
+      cons: ["Sin piscina. Jacuzzi inflable por $50 extra, si está disponible: preguntar antes.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+    { id: "villa-serena-2", stay: "lago", name: "Villa Serena 2", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+      total: 966, per: 322, avail: "si", rating: "4.81 · 167 reseñas",
+      url: "https://www.airbnb.com/rooms/1268295782754348555",
+      pros: ["4 cuartos: uno king y tres queen (sobra uno).", "Jacuzzi privado (avisar 1 día antes).", "Parqueo dentro de la propiedad y cámaras exteriores."],
+      cons: ["Unos $22 por pareja arriba del presupuesto.", "Sin piscina.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+    { id: "casa-santander", stay: "lago", name: "Casa a una cuadra de la Calle Santander", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+      total: 774, per: 258, avail: "si", rating: "4.68 · 336 reseñas",
+      url: "https://www.airbnb.com/rooms/504208747559095364",
+      pros: ["La más barata que cumple las camas: queen, queen y king.", "Parqueo dentro de la propiedad.", "A una cuadra de la Calle Santander: se camina a todo, también de noche."],
+      cons: ["Sin piscina ni jacuzzi.", "Es casa adosada y está en zona movida: puede haber ruido. Lean las reseñas.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+    { id: "san-pedro-lago", stay: "lago", name: "Casa frente al lago en San Pedro", town: "San Pedro La Laguna · al otro lado del lago", site: "Airbnb",
+      total: 929, per: 310, avail: "si", rating: "4.78 · 130 reseñas",
+      url: "https://www.airbnb.com/rooms/1147064426136921107",
+      pros: ["4 cuartos: tres king y uno con 2 queen.", "Frente al lago, con aire acondicionado y azotea con billar.", "Superanfitrión."],
+      cons: ["El plan está armado en Panajachel (JetSki, salir a bailar, lanchas): desde San Pedro todo es en lancha y no se regresa de noche.", "Parqueo: Dato no disponible.", "Un poco arriba del presupuesto."] }
   ],
-  note: "Descartadas: La Ermita (Santa Catarina Palopó) no está disponible en esas fechas. Los hoteles con piscina revisados salen en $165 o más por habitación y noche (≈ $500+ por pareja), arriba del presupuesto. Quedan casas en Santiago Atitlán ($623–777) sin revisar; están al otro lado del lago, a más de 1 h en carro de Panajachel."
+  note: "Descartadas por las camas (tienen cuartos sin queen): Casa en Panajachel, Villa en San Antonio Palopó, Villas d Coco y Pinar de Juanes. Cumplen las camas pero no están disponibles el 15–18 ene: La Ermita, Vistas al lago en las Rocosas y la villa con aguas termales (las tres en Santa Catarina Palopó). Casa Valentina (Calle Santander, 6 cuartos, $823) no publica el tamaño de sus camas: habría que preguntar."
 };
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.

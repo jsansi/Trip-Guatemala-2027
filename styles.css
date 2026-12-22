@@ -360,6 +360,7 @@ details.more summary { cursor: pointer; font-weight: 700; color: var(--lake-d); 
 .lodge { display: grid; gap: 12px; margin-bottom: 8px; }
 .lodge-c { border: 1px solid var(--line); border-radius: var(--r, 14px); padding: 14px; }
 .lodge-c.off { opacity: .62; }
+.lodge-s h4 { margin: 10px 0 0; font-size: .95rem; color: var(--ink); }
 .lodge-h { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
 .lodge-h b { color: var(--cobalt); font-size: 1.02rem; }
 .lodge-h small { display: block; color: var(--lake); font-weight: 600; font-size: .82rem; }
