@@ -33,7 +33,7 @@ const PEOPLE = [
 
 /* Un solo carro para todos. seats/driver = null → «Dato no disponible» / «por definir» */
 const CARS = [
-  { id: "walter", name: "Kia Sorento 2016 de Walter", driver: "Angel y Jaime (se turnan)", seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Sería de 3 filas, 7 asientos (por confirmar). Con la tercera fila arriba queda poco espacio para maletas.", status: "confirmado" }
+  { id: "walter", name: "Kia Sorento 2016 de Walter", driver: "Angel y Jaime (se turnan)", seats: 7, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. 3 filas, 7 asientos: sobra uno. Con la tercera fila arriba queda poco espacio para maletas.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva.
@@ -44,7 +44,8 @@ const PENDING = [
   { t: "Lunes 18: el grupo sale del lago a las 6 am para dormir en El Salvador", done: true, sec: "grupo" },
   { t: "Ariel el lunes: ¿espera ~10 h en el aeropuerto, se queda en el lago y toma un shuttle compartido al aeropuerto ($32–40 por persona, livinginguatemala sep 2026; se quedaría sola) o cambia su vuelo a uno más temprano?", done: false, sec: "grupo" },
   { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
-  { t: "Kia Sorento: confirmar que tenga la tercera fila (7 asientos) y ver si caben las maletas de 6. Con la tercera fila arriba queda poco espacio atrás: maletas pequeñas o mochilas, o un portaequipaje en el techo", done: false, sec: "grupo" },
+  { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
+  { t: "Maletas de 6 en la Kia: con la tercera fila arriba queda poco espacio atrás. Lleven maletas pequeñas o mochilas, o consigan un portaequipaje para el techo", done: false, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false, sec: "frontera" },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
