@@ -86,7 +86,7 @@
 
   /* ---------- Inicio ---------- */
   function renderHome() {
-    $("#home-n").textContent = `${PEOPLE.length} viajeros · ${CARS.length} carros`;
+    $("#home-n").textContent = `${PEOPLE.length} viajeros · ${CARS.length === 1 ? "un solo carro" : CARS.length + " carros"}`;
     const open = PENDING.filter((p) => !p.done);
     $("#home-todo").innerHTML = open.length ? `<h3>Falta decidir <span class="count">${open.length}</span></h3>
       <ul class="todo">${open.map((p) => `<li><span>${esc(p.t)}</span>${p.go ? `<a class="btn btn-s ${p.cta ? "btn-primary" : "btn-ghost"}" href="${p.go}">${esc(p.cta || "Ver")}</a>` : ""}</li>`).join("")}</ul>`
@@ -160,14 +160,14 @@
     $("#cars").innerHTML = CARS.map((c) => {
       const riders = PEOPLE.filter((p) => p.car === c.id);
       return `<li class="car"><div class="car-h"><b>${esc(c.name)}</b><span class="tag ${c.status === "pendiente" ? "tag-tbd" : "tag-ok"}">${c.status === "pendiente" ? "Por confirmar" : "Confirmado"}</span></div>
-        <p>Maneja ${esc(c.driver)} · ${c.seats} asientos</p>
-        <p class="riders">${riders.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}${riders.length < c.seats ? `<span class="free">${c.seats - riders.length} libres</span>` : ""}</p>
+        <p>Maneja ${c.driver ? esc(c.driver) : "por definir"} · ${c.seats ? c.seats + " asientos" : "asientos: Dato no disponible"}</p>
+        <p class="riders">${riders.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}${c.seats && riders.length < c.seats ? `<span class="free">${c.seats - riders.length} libres</span>` : ""}</p>
         <p class="muted">${esc(c.note)}</p></li>`;
     }).join("") + (() => {
       const loose = PEOPLE.filter((p) => !p.car);
       return loose.length ? `<li class="car car-tbd"><div class="car-h"><b>Sin carro todavía</b><span class="tag tag-tbd">Por decidir</span></div>
         <p class="riders">${loose.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("")}</p>
-        <p class="muted">Hay lugar en los dos carros.</p></li>` : "";
+        <p class="muted">Falta decidir en qué carro van.</p></li>` : "";
     })();
   }
 
@@ -318,7 +318,7 @@
     // Atajos para dividir: todos, una pareja o los de un carro
     const quick = [["Todos", PEOPLE.map((p) => p.id), "all"]]
       .concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id), "couple"]))
-      .concat(CARS.map((c) => { const ids = PEOPLE.filter((p) => p.car === c.id); return [`Los del ${c.name.split(" ")[0]} (${ids.map((p) => p.name).join(", ")})`, ids.map((p) => p.id), "car"]; }).filter(([, ids]) => ids.length));
+      .concat(CARS.map((c) => { const ids = PEOPLE.filter((p) => p.car === c.id); return [`Los del ${c.name.split(" ")[0]} (${ids.map((p) => p.name).join(", ")})`, ids.map((p) => p.id), "car"]; }).filter(([, ids]) => ids.length && ids.length < PEOPLE.length));
     const btn = (q, i) => `<button type="button" data-q="${i}">${q[2] === "car" ? icon("car") : ""}${esc(q[0])}</button>`;
     const grp = (k, label) => { const items = quick.map((q, i) => [q, i]).filter(([q]) => q[2] === k); return items.length ? `<div class="quick-g${label ? "" : " quick-solo"}">${label ? `<span class="quick-l">${label}</span>` : ""}<div class="pills pills-btn">${items.map(([q, i]) => btn(q, i)).join("")}</div></div>` : ""; };
     $("#exp-quick").innerHTML = `<p class="quick-t">Atajos para marcar personas</p>` + grp("all", "") + grp("couple", "Una pareja") + grp("car", "Gasolina de un carro");
@@ -461,7 +461,7 @@
   function tripContext() {
     const d = DAYS.map((x) => `${x.dow} ${x.date.slice(8)}: ${x.title} (${x.ev.map((e) => e[0] + " " + e[1]).join("; ")})`).join("\n");
     const open = PENDING.filter((p) => !p.done).map((p) => "- " + p.t).join("\n");
-    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 15 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos en ${CARS.map((c) => c.name).join(" y ")}. Ariel vuela a La Aurora y la recogemos. Dormimos las 3 noches en un solo lugar en Panajachel. Ritmo tranquilo, sin correr. La seguridad es prioridad: nada de lancha ni carretera de noche, ni zonas peligrosas. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
+    return `Contexto: somos ${PEOPLE.length} amigos de El Salvador (${PEOPLE.map((p) => p.name).join(", ")}) en un viaje por carretera al Lago Atitlán, Guatemala, del 14 al 18 de enero de 2027. Somos 3 parejas (cada una quiere su propia habitación). Vamos todos en ${CARS.map((c) => c.name).join(" y ")}. Salimos el jueves 14 en la tarde y dormimos esa noche cerca del aeropuerto La Aurora (lugar por definir). Ariel aterriza en La Aurora el viernes 15 a las 5:50 am y la recogemos. Del 15 al 18 dormimos en un solo lugar en Panajachel (aún sin reservar). Ritmo tranquilo, sin correr. La seguridad es prioridad: nada de lancha ni carretera de noche, ni zonas peligrosas. Tipo de cambio aprox: 1 USD = Q${R().toFixed(2)}.\nItinerario:\n${d}\nPendientes:\n${open}\nResponde en español de El Salvador, corto y práctico, con precios aproximados en quetzales y dólares si aplica, y avisa si algo no es seguro o no lo sabes.\n\nPregunta: `;
   }
   function initAsk() {
     const sheet = $("#ask-sheet");

@@ -1,7 +1,7 @@
 # Proyecto: Trip Guatemala 2027 (Atitlán con la gente)
 
-App web del viaje grupal al Lago Atitlán (15–18 ene 2027). Mejora del proyecto Colombia (`jsansi/Trip-Colombia-2026`).
-Viajeros confirmados: Jaime, Ariel, Angel, Nicole, Jenny, Milton (pueden sumarse más).
+App web del viaje grupal al Lago Atitlán (14–18 ene 2027). Mejora del proyecto Colombia (`jsansi/Trip-Colombia-2026`).
+Viajeros (grupo final): Jaime, Ariel, Angel, Nicole, Jenny, Milton. Salen el jueves 14 en la tarde, todos en la camioneta prestada de Walter (hermano de Ariel); Ariel aterriza en La Aurora el vie 15 a las 5:50 am.
 
 - Carpeta local: `Documents/CLAUDE CODE/GUATEMALA`
 - Repo: https://github.com/jsansi/Trip-Guatemala-2027 (público, rama `main`)

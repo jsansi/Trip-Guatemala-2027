@@ -8,7 +8,8 @@
 
 const TRIP = {
   title: "Atitlán con la gente",
-  start: "2027-01-15T05:00:00-06:00",
+  // Salida: jueves 14 en la tarde (hora exacta por definir)
+  start: "2027-01-14T12:00:00-06:00",
   end: "2027-01-18T23:59:00-06:00",
   tz: "America/Guatemala",
   // Tasa de respaldo si no hay internet (Banguat, mar 2026: 1 USD = Q7.66)
@@ -19,29 +20,32 @@ const TRIP = {
 /* Viajeros: agrega o quita personas aquí. color = su color fijo.
    couple = pareja (las cuentas se cuadran por pareja). car = en qué auto va (null = por definir) */
 const PEOPLE = [
-  { id: "jaime",  name: "Jaime",  color: "#E0A100", from: "Santa Tecla",   car: "bt50", couple: "jaime-ariel" },
-  { id: "ariel",  name: "Ariel",  color: "#D2557A", from: "Richmond (vuela a La Aurora)", car: "bt50", couple: "jaime-ariel" },
-  { id: "angel",  name: "Angel",  color: "#2E8B57", from: "Santa Tecla",   car: "cx30", couple: "angel-nicole" },
-  { id: "nicole", name: "Nicole", color: "#7AA63A", from: "Santa Tecla",   car: "cx30", couple: "angel-nicole" },
-  { id: "jenny",  name: "Jenny",  color: "#2F7FC1", from: "Chalatenango",  car: null, couple: "jenny-milton" },
-  { id: "milton", name: "Milton", color: "#1F4E8C", from: "Chalatenango",  car: null, couple: "jenny-milton" }
+  { id: "jaime",  name: "Jaime",  color: "#E0A100", from: "Santa Tecla",   car: "walter", couple: "jaime-ariel" },
+  { id: "ariel",  name: "Ariel",  color: "#D2557A", from: "Richmond (aterriza en La Aurora el vie 15, 5:50 am)", car: "walter", couple: "jaime-ariel" },
+  { id: "angel",  name: "Angel",  color: "#2E8B57", from: "Santa Tecla",   car: "walter", couple: "angel-nicole" },
+  { id: "nicole", name: "Nicole", color: "#7AA63A", from: "Santa Tecla",   car: "walter", couple: "angel-nicole" },
+  { id: "jenny",  name: "Jenny",  color: "#2F7FC1", from: "Chalatenango",  car: "walter", couple: "jenny-milton" },
+  { id: "milton", name: "Milton", color: "#1F4E8C", from: "Chalatenango",  car: "walter", couple: "jenny-milton" }
 ];
 
+/* Un solo carro para todos. seats/driver = null → «Dato no disponible» / «por definir» */
 const CARS = [
-  { id: "bt50", name: "BT-50 2008", driver: "Jaime", seats: 5, note: "Es de Jaime. Recoge y deja a Ariel en el aeropuerto. Carga del palangana tapada y con candado.", status: "confirmado" },
-  { id: "cx30", name: "CX-30 2021", driver: "Angel", seats: 5, note: "Es de Angel.", status: "confirmado" }
+  { id: "walter", name: "Camioneta de Walter", driver: null, seats: null, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. Modelo y número de asientos: Dato no disponible.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva */
 const PENDING = [
-  { t: "Boleto de Ariel (Richmond → La Aurora): número de vuelo y horarios de llegada y salida", done: false },
-  { t: "¿En cuál carro van Jenny y Milton?", done: false },
-  { t: "¿Caravana juntos o cada quien por su lado? Punto de encuentro", done: false },
+  { t: "Ariel aterriza en La Aurora el viernes 15 a las 5:50 am", done: true },
+  { t: "Vuelo de Ariel: número de vuelo de llegada y hora del vuelo de regreso (lunes 18)", done: false },
+  { t: "Todos en la camioneta de Walter: ¿modelo, cuántos asientos y caben las maletas de 6?", done: false },
+  { t: "¿Quién maneja la camioneta? (el que maneje debe llevar licencia vigente)", done: false },
+  { t: "Carta poder notariada de Walter para sacar la camioneta del país. Sin ella pueden retenerla en la frontera", done: false },
+  { t: "Jueves 14: hora de salida y dónde se juntan con Jenny y Milton (vienen de Chalatenango)", done: false },
+  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#votar", cta: "Votar" },
-  { t: "Antigua (lo pidió Ariel): ¿parada el viernes o el lunes? Depende de los horarios de vuelo", done: false, go: "#votar", cta: "Votar" },
-  { t: "Carta poder: no hace falta si Jaime maneja la BT-50 y Angel la CX-30 (cada quien maneja el suyo)", done: true },
+  { t: "Antigua (lo pidió Ariel): ¿parada el viernes después de recogerla o el lunes?", done: false, go: "#votar", cta: "Votar" },
   { t: "Presupuesto por pareja", done: false },
-  { t: "¿Se une más gente?", done: false }
+  { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true }
 ];
 
 /* Tipos de gasto (para ver en qué se va el dinero) */
@@ -58,7 +62,7 @@ const LODGING = {
     "Una habitación con cama doble por pareja (nada de dormir separados).",
     "Piscina. En enero las noches bajan a ~12 °C: mejor si es temperada o hay jacuzzi. Preguntar al anfitrión.",
     "Cerca del lago y de Panajachel, que es de donde salen las lanchas.",
-    "Parqueo para la BT-50 y la CX-30.",
+    "Parqueo para la camioneta.",
     "Cancelación gratuita, por si cambia algo."
   ],
   options: [
@@ -87,15 +91,23 @@ const LODGING = {
    tag "res" = hay que reservar · "warn" = ojo · "tbd" = por confirmar */
 const DAYS = [
   {
-    date: "2027-01-15", dow: "Vie", title: "Llegar y descansar",
-    places: ["san-cristobal", "aurora", "panajachel"],
-    road: { label: "Desde Sololá · CA-1", dir: "in" },
-    ask: "¿Dónde cenamos rico y tranquilo cerca de Calle Santander?",
+    date: "2027-01-14", dow: "Jue", title: "Salida a Guatemala",
+    places: [],
+    ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
-      ["4:00", "Salida de Santa Tecla y Chalatenango", "Punto de encuentro sugerido: Santa Ana, para cruzar juntos.", ["tbd"]],
-      ["7:00", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia y tarjeta de circulación originales. Ver Guía › Carretera.", []],
-      ["Por confirmar", "Recoger a Ariel en La Aurora", "Depende de su vuelo. La CX-30 puede seguir directo al lago. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala.", ["tbd"]],
-      ["Si Ariel aterriza antes de las 10 am", "Almuerzo y paseo corto en Antigua", "Antigua queda de camino (~1 h del aeropuerto). Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
+      ["Tarde", "Salida en la camioneta de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Hora y punto de encuentro con Jenny y Milton: por definir. Punto sugerido antes: Santa Ana.", ["tbd"]],
+      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencia, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"]],
+      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: si salen tarde, llegarán de noche. Mientras más temprano salgan, mejor.", ["tbd", "warn"]]
+    ]
+  },
+  {
+    date: "2027-01-15", dow: "Vie", title: "Recoger a Ariel y al lago",
+    places: ["panajachel"],
+    road: { label: "Desde Sololá · CA-1", dir: "in" },
+    ask: "¿Dónde desayunamos en Antigua y a qué hora salimos para llegar al lago con luz?",
+    ev: [
+      ["5:50", "Ariel aterriza en La Aurora", "Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala.", []],
+      ["Mañana", "Desayuno y paseo corto en Antigua", "Antigua queda de camino (~1 h del aeropuerto). Salir de Antigua a más tardar a las 2:30 pm para llegar al lago con luz.", ["tbd", "warn"]],
       ["Antes de las 5:30 pm", "Llegar a Panajachel", "Ruta: Panamericana (CA-1) → Los Encuentros → Sololá. No manejar de noche.", ["warn"]],
       ["Tarde", "Descanso: piscina, ducha, siesta", "Fue un día largo de carretera. Nada más planeado.", ["rest"]],
       ["Noche", "Cena tranquila cerca de la casa", "Calle Santander está a pocos minutos a pie.", []]
@@ -133,7 +145,7 @@ const DAYS = [
     ev: [
       ["Temprano", "Desayuno y salida del lago", "Del lago al aeropuerto: de 3 a 4 h según el tráfico en Chimaltenango (horas pico 7–9 am y 4–6 pm).", ["warn"]],
       ["Si el vuelo de Ariel sale después de las 4 pm", "Parada en Antigua", "Lago → Antigua 2.5–3 h, 2 h de paseo por el centro, Antigua → aeropuerto ~1 h.", ["tbd"]],
-      ["Por confirmar", "Dejar a Ariel en La Aurora", "Llegar 3 h antes de un vuelo internacional.", ["tbd"]],
+      ["Por confirmar", "Dejar a Ariel en La Aurora", "Depende de su vuelo de regreso. Llegar 3 h antes de un vuelo internacional.", ["tbd"]],
       ["Tarde", "Frontera y casa", "Cruzar con luz de día. Desde Antigua o el aeropuerto a San Cristóbal: pasar por Ciudad de Guatemala, evitar la hora pico (4–6 pm).", ["warn"]]
     ]
   }
@@ -207,7 +219,7 @@ const PLACES = {
 /* Lugares fuera del lago (para la ruta) */
 const ROUTE = [
   { id: "san-cristobal", name: "Frontera San Cristóbal", note: "Recomendada para juntar Santa Tecla y Chalatenango en Santa Ana. Alternativa: Las Chinamas–Valle Nuevo." },
-  { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger y dejar a Ariel." },
+  { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger a Ariel el viernes 15 a las 5:50 am y dejarla el lunes 18." },
   { id: "antigua", name: "Antigua Guatemala", note: "Opción para la última noche: a ~1 h del aeropuerto y con la mejor salsa." }
 ];
 
@@ -226,7 +238,7 @@ const BORDER = {
     "Lleven efectivo en dólares y quetzales para posibles cobros en frontera (montos: Dato no disponible).",
     "Ruta al lago: Panamericana (CA-1) hacia Sololá. Eviten la ruta Godínez–Patzún y la de Cocales–San Lucas Tolimán.",
     "No manejar de noche. En enero oscurece cerca de las 6 pm.",
-    "BT-50: revisar frenos, llantas y refacción antes del viaje; la bajada de Sololá a Panajachel es empinada."
+    "Camioneta: revisar frenos, llantas y refacción antes del viaje; la bajada de Sololá a Panajachel es empinada."
   ],
   note: "No encontramos la lista oficial de Guatemala para carros con placas salvadoreñas. Confirmen con SAT Guatemala o en la frontera."
 };
@@ -316,11 +328,11 @@ const EMERGENCY = [
 
 /* Checklist por categoría (se guarda en cada celular) */
 const CHECK = {
-  "Documentos": ["DUI", "Pasaporte (por si acaso)", "Licencia de conducir", "Tarjeta de circulación", "Carta poder notariada (si aplica)", "Prechequeo migratorio DGME", "Seguro de viaje / del carro"],
+  "Documentos": ["DUI", "Pasaporte (por si acaso)", "Licencia de conducir", "Tarjeta de circulación", "Carta poder notariada de Walter (camioneta)", "Prechequeo migratorio DGME", "Seguro de viaje / del carro"],
   "Dinero": ["Quetzales en billetes pequeños", "Dólares de respaldo", "Tarjeta de débito y de crédito"],
   "Ropa": ["Chumpa abrigada", "Suéter", "Pantalón largo", "Tenis cómodos", "Sandalias", "Traje de baño", "Outfit para bailar", "Gorra y lentes de sol"],
   "Salud": ["Bloqueador", "Repelente", "Pastillas para mareo (lancha)", "Medicinas personales", "Alcohol en gel"],
-  "Carro": ["Revisión de frenos y llantas", "Llanta de repuesto y gata", "Triángulos", "Lona y candado para el palangana", "Cargador de carro"],
+  "Carro": ["Revisión de frenos y llantas", "Llanta de repuesto y gata", "Triángulos", "Lona y candado para las maletas (si van atrás)", "Cargador de carro"],
   "Otros": ["Cargador y batería portátil", "Linterna (Nariz del Indio)", "Bolsa seca para el celular", "Botella de agua"]
 };
 
@@ -331,7 +343,7 @@ const VOTES = [
   { id: "sanjuan", t: "Lancha a San Juan el domingo" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
   { id: "nariz", t: "Amanecer en la Nariz del Indio (4 am, con guía)" },
-  { id: "antigua", t: "Paseo corto por Antigua (viernes o lunes, según el vuelo de Ariel)" },
+  { id: "antigua", t: "Paseo corto por Antigua (viernes después de recoger a Ariel, o lunes)" },
   { id: "kayak", t: "Kayak en el lago" },
   { id: "piscina", t: "Una tarde completa de piscina sin planes" }
 ];
