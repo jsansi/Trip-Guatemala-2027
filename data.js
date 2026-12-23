@@ -33,7 +33,7 @@ const PEOPLE = [
 
 /* Un solo carro para todos. seats/driver = null → «Dato no disponible» / «por definir» */
 const CARS = [
-  { id: "walter", name: "Kia Sorento 2016 de Walter", driver: "Angel y Jaime (se turnan)", seats: 7, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. 3 filas, 7 asientos: sobra uno. Con la tercera fila arriba queda poco espacio para maletas.", status: "confirmado" }
+  { id: "walter", name: "Kia Sorento 2016 de Walter", driver: "Angel y Jaime (se turnan)", seats: 7, note: "Prestada por Walter, hermano de Ariel. Van todos juntos. 3 filas, 7 asientos: sobra uno. Equipaje: cada quien con maleta pequeña o mochila blanda, porque con la tercera fila arriba queda poco espacio atrás.", status: "confirmado" }
 ];
 
 /* Pendientes del grupo: done:true cuando se resuelva.
@@ -44,14 +44,12 @@ const PENDING = [
   { t: "Lunes 18: el grupo sale del lago a las 6 am para dormir en El Salvador", done: true, sec: "grupo" },
   { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
-  { t: "Maletas de 6 en la Kia: con la tercera fila arriba queda poco espacio atrás. Lleven maletas pequeñas o mochilas, o consigan un portaequipaje para el techo", done: false, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: true, sec: "frontera" },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Antigua: no van. Del aeropuerto, directo al lago", done: true, sec: "grupo" },
-  { t: "Presupuesto por pareja", done: false },
   { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true, sec: "grupo" }
 ];
 
@@ -63,13 +61,14 @@ const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y ent
    total = precio total que mostraba el sitio el 22 dic 2026 para nuestras fechas. per = total ÷ 3 cuartos. */
 const LODGING = {
   status: "Aún sin reservar. Hay que elegir dos: el jueves cerca del aeropuerto y las 3 noches en el lago (máx. ~$300 por pareja).",
-  checked: "Precios y disponibilidad vistos en Airbnb y Booking el 22 dic 2026 (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
+  checked: "Precios y disponibilidad vistos en Airbnb y Booking el 22 dic 2026; las casas con piscina, el 23 dic (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
   stays: { jue: "Jueves 14 · cerca de La Aurora (1 noche)", lago: "Lago · 15 al 18 de enero (3 noches)" },
   wants: [
     "Lago: mínimo 3 habitaciones, cada una con cama queen o king (una por pareja). Las «matrimoniales» de Airbnb son más pequeñas que una queen: no cuentan.",
-    "Lago: un solo lugar para las 3 noches, en Panajachel o cerca, porque de ahí salen las lanchas.",
+    "Lago: un solo lugar para las 3 noches. De preferencia en Panajachel (de ahí salen las lanchas), pero sirve otro pueblo del lago si cumple todo lo demás.",
+    "Que se llegue en carro hasta la puerta, con parqueo privado para la Kia. Santa Cruz y Jaibalito solo tienen acceso en lancha: no sirven.",
     "Seguro: portón o cámaras, parqueo cerrado para la camioneta y cerca del centro, para no andar de noche por calles solas.",
-    "Piscina o jacuzzi si se puede. De las casas que cumplen con las camas, ninguna tiene piscina; Villa Serena 2 tiene jacuzzi.",
+    "Piscina o jacuzzi si se puede. Con piscina y las camas correctas: Oasis frente al lago (Panajachel) y la villa de San Antonio Palopó, las dos más caras.",
     "Jueves: cerca del aeropuerto (Ariel aterriza a las 5:50 am), con parqueo y entrada fácil de noche.",
     "Cancelación gratuita, por si cambia algo."
   ],
@@ -109,13 +108,23 @@ const LODGING = {
       url: "https://www.airbnb.com/rooms/504208747559095364",
       pros: ["La más barata que cumple las camas: queen, queen y king.", "Parqueo dentro de la propiedad.", "A una cuadra de la Calle Santander: se camina a todo, también de noche."],
       cons: ["Sin piscina ni jacuzzi.", "Es casa adosada y está en zona movida: puede haber ruido. Lean las reseñas.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+    { id: "oasis-pana", stay: "lago", name: "Oasis frente al lago (con piscina)", town: "Panajachel · frente al lago", site: "Airbnb",
+      total: 1340, per: 447, avail: "si", rating: "4.88 · 125 reseñas",
+      url: "https://www.airbnb.com/rooms/31878193",
+      pros: ["Piscina privada al aire libre (con horario).", "Cumple las camas: 3 cuartos con cama queen (más una individual cada uno) y un cuarto extra con 2 individuales.", "Parqueo gratis dentro de la propiedad.", "En Panajachel, cerca de las lanchas."],
+      cons: ["Unos $147 por pareja arriba del presupuesto.", "La piscina tiene horario: preguntar cuál.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+    { id: "villa-sap", stay: "lago", name: "Villa con vista al lago (con piscina)", town: "San Antonio Palopó · a unos 20 min en carro de Panajachel", site: "Airbnb",
+      total: 1512, per: 504, avail: "si", rating: "4.79 · 269 reseñas",
+      url: "https://www.airbnb.com/rooms/22261883",
+      pros: ["Piscina privada.", "6 cuartos, cuatro con queen o king: sobra espacio.", "Parqueo gratis dentro de la propiedad.", "Superanfitrión."],
+      cons: ["La más cara: unos $204 por pareja arriba del presupuesto.", "Fuera de Panajachel: para salir de noche hay que manejar o pedir tuk-tuk; de noche, mejor no manejar por esa carretera.", "Política de cancelación: Dato no disponible, revisar antes de reservar."] },
     { id: "san-pedro-lago", stay: "lago", name: "Casa frente al lago en San Pedro", town: "San Pedro La Laguna · al otro lado del lago", site: "Airbnb",
       total: 929, per: 310, avail: "si", rating: "4.78 · 130 reseñas",
       url: "https://www.airbnb.com/rooms/1147064426136921107",
       pros: ["4 cuartos: tres king y uno con 2 queen.", "Frente al lago, con aire acondicionado y azotea con billar.", "Superanfitrión."],
-      cons: ["El plan está armado en Panajachel (JetSki, salir a bailar, lanchas): desde San Pedro todo es en lancha y no se regresa de noche.", "Parqueo: Dato no disponible.", "Un poco arriba del presupuesto."] }
+      cons: ["El plan está armado en Panajachel (JetSki, salir a bailar, lanchas): desde San Pedro se va en lancha y no se regresa de noche.", "Parqueo: Dato no disponible.", "Un poco arriba del presupuesto."] }
   ],
-  note: "Descartadas por las camas (tienen cuartos sin queen): Casa en Panajachel, Villa en San Antonio Palopó, Villas d Coco y Pinar de Juanes. Cumplen las camas pero no están disponibles el 15–18 ene: La Ermita, Vistas al lago en las Rocosas y la villa con aguas termales (las tres en Santa Catarina Palopó). Casa Valentina (Calle Santander, 6 cuartos, $823) no publica el tamaño de sus camas: habría que preguntar."
+  note: "Descartadas por las camas (tienen cuartos sin queen): Casa en Panajachel, Villa en San Antonio Palopó, Villas d Coco y Pinar de Juanes. Cumplen las camas pero no están disponibles el 15–18 ene: La Ermita, Vistas al lago en las Rocosas y la villa con aguas termales (las tres en Santa Catarina Palopó). Casa Valentina (Calle Santander, 6 cuartos, $823) no publica el tamaño de sus camas: habría que preguntar. Con piscina, revisadas el 23 dic 2026: Casa Monarca cumple las camas pero cuesta $1,915 (unos $638 por pareja); Vista Bella (San Antonio Palopó), Casa Bellavista (Cerro de Oro) y La KzonA (Cerro de Oro) solo tienen 2 cuartos con queen; La Villa Iglesias (Santiago, $1,078), Casa de la Bahía 2 (San Lucas Tolimán, $960) y Stone House (San Lucas Tolimán, $1,321) tienen piscina y parqueo pero no publican el tamaño de sus camas: habría que preguntar."
 };
 
 /* Itinerario. Cada día: eventos con hora, texto, nota y tags.
