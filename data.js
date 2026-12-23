@@ -8,8 +8,8 @@
 
 const TRIP = {
   title: "Atitlán con la gente",
-  // Salida: jueves 14 de Santa Tecla, entre 2 y 3 pm
-  start: "2027-01-14T14:00:00-06:00",
+  // Salida: jueves 14 de Santa Tecla, 10:30 am (Jenny y Milton llegan antes desde Chalatenango)
+  start: "2027-01-14T10:30:00-06:00",
   end: "2027-01-18T23:59:00-06:00",
   tz: "America/Guatemala",
   // Tasa de respaldo si no hay internet (Banguat, mar 2026: 1 USD = Q7.66)
@@ -46,7 +46,8 @@ const PENDING = [
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: true, sec: "frontera" },
-  { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
+  { t: "Jueves 14: Jenny y Milton llegan a Santa Tecla desde Chalatenango a las 10:00 am; a las 10:30 am salen los cinco juntos", done: true, sec: "grupo" },
+  { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Antigua: no van. Del aeropuerto, directo al lago", done: true, sec: "grupo" },
@@ -181,10 +182,11 @@ const DAYS = [
     places: [],
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
-      ["Antes de las 2:00 pm", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango.", [], "Salgan con tiempo para no manejar con prisa. Avisen en el grupo al llegar."],
-      ["2:00–3:00 pm", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose.", [], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
-      ["Tarde", "Frontera San Cristóbal (CA-1)", "Lleven DUI, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Ver Guía › Carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
-      ["Noche", "Dormir cerca del aeropuerto La Aurora", "Lugar por definir. En enero oscurece cerca de las 6 pm: el tramo de la frontera a la ciudad será de noche.", ["tbd", "warn"], "Vayan por la carretera principal, sin paradas en lugares solos, y directo al hospedaje. Parqueen adentro o en parqueo vigilado."]
+      ["10:00 am", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango. Tiempo de viaje: Dato no disponible, revisen Waze la noche anterior. Si no quieren madrugar, pueden dormir en Santa Tecla el miércoles.", [], "Salgan con tiempo para no manejar con prisa. Avisen en el grupo al salir y al llegar."],
+      ["10:30 am", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose. Hasta la frontera son unas 2 h (estimado, sin tráfico) por Ahuachapán. En la salida de Santa Tecla hay obras en Los Chorros: revisen esa semana si hay cierre.", ["warn"], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
+      ["~1:00 pm", "Frontera Las Chinamas–Valle Nuevo (CA-8)", "Lleven DUI, pasaportes, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Tiempo en la fila: Dato no disponible. Ver Antes › Papeles, frontera y carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
+      ["Tarde", "De la frontera a Ciudad de Guatemala", "121 km, unas 2 h y media sin tráfico: Valle Nuevo → Jalpatagua → Barberena → la ciudad. La CA-8 está en ampliación entre El Molino y la frontera (último reporte: octubre de 2026), así que puede tardar más.", ["warn"], "Sigan directo y paren solo en gasolineras o restaurantes grandes. No se detengan si alguien les hace señas en la carretera."],
+      ["Antes de las 6 pm", "Llegar al hospedaje cerca de La Aurora", "Lugar por definir. La idea es llegar con luz: en enero oscurece cerca de las 6 pm.", ["tbd"], "Directo al hospedaje, sin paradas en la ciudad. Parqueen adentro o en parqueo vigilado."]
     ]
   },
   {
@@ -230,15 +232,16 @@ const DAYS = [
   },
   {
     date: "2027-01-18", dow: "Lun", title: "Regreso a El Salvador",
-    places: ["panajachel", "aurora", "san-cristobal"],
+    places: ["panajachel", "aurora", "las-chinamas"],
     road: { label: "Hacia Sololá · CA-1", dir: "out" },
-    ask: "¿Cuánto se tarda hoy de La Aurora a la frontera San Cristóbal?",
+    ask: "¿Cuánto se tarda hoy de La Aurora a la frontera Valle Nuevo–Las Chinamas?",
     ev: [
       ["6:00 am", "Salida del lago con la primera luz", "La meta: que todos duerman en El Salvador. Desayuno para llevar o en el camino. Lago → aeropuerto: 3 a 4 h (horas pico en Chimaltenango 7–9 am).", ["warn"], "Carguen la camioneta en la mañana, no la noche anterior. Turnos de manejo cortos entre Angel y Jaime."],
       ["~10:00 am", "Dejar a Ariel en La Aurora", "La llevamos al aeropuerto. Su vuelo Avianca AV654 sale a las 8:00 pm.", [], "Déjenla en el área de salidas. Del aeropuerto, directo a la carretera: sin paradas en otras zonas de la ciudad."],
-      ["Mediodía", "Del aeropuerto a la frontera San Cristóbal", "~170 km. Un reportaje de La Hora (2026) midió unas 4 h y media con obras en la carretera. Almuercen en el camino.", ["warn"], "Paren solo en gasolineras o restaurantes grandes con parqueo. No recojan a nadie y no se detengan si alguien les hace señas en la carretera."],
+      ["Mediodía", "Del aeropuerto a la frontera Valle Nuevo–Las Chinamas", "121 km, unas 2 h y media sin tráfico, por Barberena y Jalpatagua (CA-8, con obras de ampliación). Almuercen en el camino.", ["warn"], "Paren solo en gasolineras o restaurantes grandes con parqueo. No recojan a nadie y no se detengan si alguien les hace señas en la carretera."],
       ["Tarde", "Cruzar la frontera", "Prechequeo migratorio de la DGME hecho antes. Tiempo en la fila: Dato no disponible.", [], "Documentos a mano y dinero guardado. Nada de cambistas ni tramitadores en la calle."],
-      ["Antes de las 6 pm", "Santa Tecla y Chalatenango", "En Santa Tecla se quedan Jaime, Angel y Nicole; Jenny y Milton siguen hasta Chalatenango. Tiempos en El Salvador: Dato no disponible, revisen Waze al cruzar la frontera.", ["warn"], "Si Jenny y Milton salen de Santa Tecla después de las 5 pm, mejor que duerman en Santa Tecla y sigan el martes temprano. Cada quien avisa en el grupo al llegar a su casa."]
+      ["Antes de las 6 pm", "Llegar a Santa Tecla", "De la frontera son unas 2 h (estimado, sin tráfico) por Ahuachapán. Ahí se quedan Jaime, Angel y Nicole.", ["warn"], "Revisen en Waze si hay cierre en Los Chorros antes de cruzar la frontera."],
+      ["Después", "Jenny y Milton siguen a Chalatenango", "Solo si alcanzan a llegar con luz. Tiempo de viaje: Dato no disponible, revisen Waze.", ["warn"], "Si llegan a Santa Tecla después de las 4 pm, mejor duerman ahí y sigan el martes temprano. Avisen en el grupo al llegar a su casa."]
     ]
   }
 ];
@@ -275,13 +278,13 @@ const MOODS = [
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar de San Marcos y Casa del Mundo." } }
   ] },
   { id: "comida", name: "Con hambre", plans: [
-    { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, al llegar." } },
+    { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, ya instalados." } },
     { t: "Desayuno en la carretera", n: "Lugar por definir.", safe: "Restaurantes con parqueo vigilado sobre la CA-1.", on: { 15: "En la mañana, después de recoger a Ariel." } },
     { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer.", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
     { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos.", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
     { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
     { t: "Desayuno para llevar", n: "Déjenlo listo el domingo en la noche.", on: { 18: "6:00 am, al salir del lago." } },
-    { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
+    { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 14: "Al mediodía, antes de cruzar la frontera.", 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
   ] },
   { id: "frio", name: "Frío o lluvia", plans: [
     { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana.", on: { 16: "En la mañana, aunque cancelen el Rostro Maya por nubes." } },
@@ -323,10 +326,14 @@ const PLACES = {
   "chichi":       { name: "Chichicastenango",   x: 0,   y: 0,   kind: "trip",  desc: "Mercado jueves y domingo. Fuera del mapa, al norte." }
 };
 
-/* Lugares fuera del lago (para la ruta) */
+/* Lugares fuera del lago (para la ruta), en orden de ida */
 const ROUTE = [
-  { id: "san-cristobal", name: "Frontera San Cristóbal", note: "Recomendada para juntar Santa Tecla y Chalatenango en Santa Ana. Alternativa: Las Chinamas–Valle Nuevo." },
-  { id: "aurora", name: "Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 en la mañana, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
+  { id: "santa-tecla", name: "1. Santa Tecla: punto de salida", note: "Jenny y Milton llegan desde Chalatenango a las 10:00 am. A las 10:30 am salen los cinco en la Kia. De Santa Tecla a la frontera, por Ahuachapán: unas 2 h (estimado, sin tráfico)." },
+  { id: "las-chinamas", name: "2. Frontera Las Chinamas–Valle Nuevo", note: "La ruta más corta en Guatemala: 121 km y 2 h 30 a la capital, contra 165 km y 3 h por San Cristóbal (tiempos oficiales de 2020, sin tráfico). Migración atiende 24 horas; la aduana salvadoreña, de 5 am a medianoche." },
+  { id: "aurora", name: "3. Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. El jueves duermen cerca. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 en la mañana, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
+  { id: "lago", name: "4. Al lago", note: "Panamericana (CA-1): Chimaltenango → Los Encuentros → Sololá → Panajachel. A veces hay bloqueos en Los Encuentros (hubo uno el 10 dic 2026): revisen @ProvialOficial antes de salir." },
+  { id: "regreso", name: "5. Regreso", note: "Lago → La Aurora → Valle Nuevo–Las Chinamas → Santa Tecla. Jenny y Milton siguen a Chalatenango solo si alcanzan a llegar con luz; si no, duermen en Santa Tecla." },
+  { id: "san-cristobal", name: "Plan B: frontera San Cristóbal", note: "Si hay cierre o mucho atraso en la CA-8. Es más larga: a La Hora le tomó unas 4 h y media en octubre de 2024, con la carretera en mal estado. La SAT no publica ahí permiso de turista para carros: confirmen antes." }
 ];
 
 /* Frontera y auto. Fuentes: elsalvador.com y livinginguatemala.com (2026). Confirmar antes de salir. */
@@ -337,16 +344,18 @@ const BORDER = {
     "Tarjeta de circulación original del vehículo.",
     "Si el carro no está a nombre de quien maneja: autorización notarial del dueño que permita sacarlo del país. Sin ella pueden retener el carro.",
     "Prechequeo migratorio en línea de la DGME (permiso digital con código QR).",
-    "Llevar pasaporte de todos modos: en San Pedro La Laguna han pedido documento original."
+    "Pasaporte, sobre todo Angel y Jaime: puede hacer falta para el permiso del carro, y en San Pedro La Laguna han pedido documento original.",
   ],
   tips: [
-    "Crucen temprano: en la mañana suele haber menos fila.",
+    "Los del carro salen todos juntos de Santa Tecla: Jenny y Milton llegan antes desde Chalatenango.",
+    "Crucen con luz y no se detengan cerca de la frontera: el Reino Unido advierte de ataques a vehículos en esa zona, sobre todo del lado de Guatemala y a carros con placas salvadoreñas (nov 2026).",
+    "Antes de salir, comparen en Waze Las Chinamas y San Cristóbal: hay obras en la CA-8 (Guatemala) y en Los Chorros (Santa Tecla).",
     "Lleven efectivo en dólares y quetzales para posibles cobros en frontera (montos: Dato no disponible).",
     "Ruta al lago: Panamericana (CA-1) hacia Sololá. Eviten la ruta Godínez–Patzún y la de Cocales–San Lucas Tolimán.",
     "No manejar de noche. En enero oscurece cerca de las 6 pm.",
     "Camioneta: revisar frenos, llantas y refacción antes del viaje; la bajada de Sololá a Panajachel es empinada."
   ],
-  note: "No encontramos la lista oficial de Guatemala para carros con placas salvadoreñas. Confirmen con SAT Guatemala o en la frontera."
+  note: "Permiso de Guatemala para carros extranjeros de turismo: Q160, según livinginguatemala.com (dic 2026). No está claro si aplica a placas salvadoreñas: confirmen con SAT Guatemala o en la frontera."
 };
 
 /* Comida. price = nivel ($, $$, $$$) según livinginguatemala.com (dic 2026). Sin precios de menú publicados. */
@@ -409,9 +418,9 @@ const SAFETY = [
   "Dormir las 3 noches en el mismo lugar, en Panajachel o cerca: menos maletas en el carro y menos carretera.",
   "Ciudad de Guatemala: solo el aeropuerto (zona 13). No paseen ni se detengan en otras zonas.",
   "Salir a bailar solo en Panajachel, cerca de la casa, y volver los seis juntos. Nada de lancha ni carretera de noche.",
-  "Carros: nada a la vista dentro, carga del palangana tapada y con candado, y parquear en lugar cerrado o vigilado.",
+  "Camioneta: nada a la vista dentro, y parquear en lugar cerrado o vigilado.",
   "Moverse en lancha entre pueblos y llegar a todo antes de que oscurezca.",
-  "No manejar de noche. Ruta Panamericana hacia Sololá.",
+  "No manejar de noche. A Guatemala por Las Chinamas y al lago por la Panamericana (Sololá).",
   "En lancha: chaleco puesto todo el trayecto, cruzar temprano antes del viento xocomil y no subir a lanchas sobrecargadas.",
   "Senderos y volcanes solo con guía local con gafete. Ha habido asaltos en algunos senderos: al Rostro Maya vayan solo con tour que los recoja en la casa, nunca por su cuenta de noche.",
   "Saltos al lago (Casa del Mundo, Cerro Tzankujil): solo quien nade bien, sin alcohol, de a uno y con alguien mirando. El agua es fría y honda.",
@@ -438,7 +447,7 @@ const CHECK = {
   "Dinero": ["Quetzales en billetes pequeños", "Dólares de respaldo", "Tarjeta de débito y de crédito"],
   "Ropa": ["Chumpa abrigada", "Suéter", "Pantalón largo", "Tenis cómodos", "Sandalias", "Traje de baño", "Outfit para bailar", "Gorra y lentes de sol"],
   "Salud": ["Bloqueador", "Repelente", "Pastillas para mareo (lancha)", "Medicinas personales", "Alcohol en gel"],
-  "Carro": ["Revisión de frenos y llantas", "Llanta de repuesto y gata", "Triángulos", "Lona y candado para las maletas (si van atrás)", "Cargador de carro"],
+  "Carro": ["Revisión de frenos y llantas", "Llanta de repuesto y gata", "Triángulos", "Cargador de carro"],
   "Otros": ["Cargador y batería portátil", "Linterna (Rostro Maya)", "Traje de baño y toalla (Casa del Mundo)", "Bolsa seca para el celular", "Botella de agua"]
 };
 
@@ -472,7 +481,13 @@ const SOURCES = [
   ["livinginguatemala.com: lancha de Panajachel a San Marcos", "https://livinginguatemala.com/transport/panajachel-to-san-marcos/"],
   ["livinginguatemala.com: tejidos en San Juan La Laguna", "https://livinginguatemala.com/activities/san-juan-la-laguna-textile-tour/"],
   ["Indie Traveller: qué hacer en cada pueblo del lago", "https://www.indietraveller.co/lake-atitlan-travel-guide/"],
-  ["La Hora: de Ciudad de Guatemala a la frontera San Cristóbal (~170 km, ~4.5 h)", "https://lahora.gt/?p=754090"],
+  ["La Hora: de Ciudad de Guatemala a la frontera San Cristóbal (~170 km, ~4.5 h; viaje de oct 2024)", "https://lahora.gt/?p=754090"],
+  ["livinginguatemala.com: fronteras con El Salvador (dic 2026)", "https://livinginguatemala.com/transport/el-salvador-border-crossings"],
+  ["livinginguatemala.com: frontera Valle Nuevo–Las Chinamas (dic 2026)", "https://livinginguatemala.com/transport/valle-nuevo-border-crossing-el-salvador"],
+  ["livinginguatemala.com: permiso para carros extranjeros (dic 2026)", "https://livinginguatemala.com/es/tramites/calcomania-vehiculo-extranjero/"],
+  ["Metroredes: ampliación de la CA-8 El Molino–Valle Nuevo (oct 2026)", "https://metroredes.com/2026/10/08/mas-de-408-mil-personas-se-beneficiaran-con-el-proyecto-vial-el-molino-oratorio-valle-nuevo/"],
+  ["La Hora: bloqueo en Los Encuentros (10 dic 2026)", "https://lahora.gt/nacionales/hbeteta/2026/12/10/vecinos-bloquean-ruta-interamericana-en-los-encuentros-por-danos-tras-incendio-de-pipa-now/"],
+  ["elsalvador.com: obras en Los Chorros (dic 2026)", "https://www.elsalvador.com/?p=1307105"],
   ["livinginguatemala.com: shuttles entre el aeropuerto y el lago (sep 2026)", "https://livinginguatemala.com/transport/guatemala-airport-to-lake-atitlan/"],
   ["Atitlán Vida: mercados y supermercados del lago", "https://atitlanvida.com/eat/markets-groceries/"],
   ["Pana tu Destino: supermercados y abarroterías", "https://panatudestino.com/index.php/super-mercados-y-abarroterias/"],

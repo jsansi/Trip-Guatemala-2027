@@ -53,7 +53,7 @@
       a = `Faltan <b>${days}</b> ${days === 1 ? "día" : "días"}`;
       d = `Empieza en <b>${days}</b> ${days === 1 ? "día" : "días"}`;
     } else if (t <= tripEnd) {
-      const day = Math.floor((t - tripStart) / 864e5) + 1;
+      const day = todayIndex() + 1;
       a = d = `Día <b>${day}</b> de ${DAYS.length}`;
     } else a = d = "Viaje terminado";
     $("#cd").innerHTML = a; $("#cd2").innerHTML = d;
