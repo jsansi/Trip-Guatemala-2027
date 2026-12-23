@@ -42,12 +42,11 @@ const PENDING = [
   { t: "Ariel aterriza en La Aurora el viernes 15 a las 5:50 am", done: true, sec: "grupo" },
   { t: "Vuelo de Ariel: Avianca AV655 llega el vie 15 a las 5:50 am; regreso Avianca AV654 sale el lun 18 a las 8:00 pm", done: true, sec: "grupo" },
   { t: "Lunes 18: el grupo sale del lago a las 6 am para dormir en El Salvador", done: true, sec: "grupo" },
-  { t: "Ariel el lunes: ¿espera ~10 h en el aeropuerto, se queda en el lago y toma un shuttle compartido al aeropuerto ($32–40 por persona, livinginguatemala sep 2026; se quedaría sola) o cambia su vuelo a uno más temprano?", done: false, sec: "grupo" },
   { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
   { t: "Maletas de 6 en la Kia: con la tercera fila arriba queda poco espacio atrás. Lleven maletas pequeñas o mochilas, o consigan un portaequipaje para el techo", done: false, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
-  { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime. Sin ella pueden retenerla en la frontera", done: false, sec: "frontera" },
+  { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: true, sec: "frontera" },
   { t: "Jueves 14: salida de Santa Tecla entre 2 y 3 pm; Jenny y Milton llegan antes desde Chalatenango", done: true, sec: "grupo" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
@@ -184,7 +183,7 @@ const DAYS = [
     ask: "¿Cuánto se tarda hoy de La Aurora a la frontera San Cristóbal?",
     ev: [
       ["6:00 am", "Salida del lago con la primera luz", "La meta: que todos duerman en El Salvador. Desayuno para llevar o en el camino. Lago → aeropuerto: 3 a 4 h (horas pico en Chimaltenango 7–9 am).", ["warn"], "Carguen la camioneta en la mañana, no la noche anterior. Turnos de manejo cortos entre Angel y Jaime."],
-      ["~10:00 am", "Dejar a Ariel en La Aurora", "Su vuelo Avianca AV654 sale a las 8:00 pm: con este plan esperaría unas 10 h en el aeropuerto. Hay otras opciones en Antes › Falta decidir.", ["tbd"], "Déjenla en el área de salidas. Del aeropuerto, directo a la carretera: sin paradas en otras zonas de la ciudad."],
+      ["~10:00 am", "Dejar a Ariel en La Aurora", "La llevamos al aeropuerto. Su vuelo Avianca AV654 sale a las 8:00 pm.", [], "Déjenla en el área de salidas. Del aeropuerto, directo a la carretera: sin paradas en otras zonas de la ciudad."],
       ["Mediodía", "Del aeropuerto a la frontera San Cristóbal", "~170 km. Un reportaje de La Hora (2026) midió unas 4 h y media con obras en la carretera. Almuercen en el camino.", ["warn"], "Paren solo en gasolineras o restaurantes grandes con parqueo. No recojan a nadie y no se detengan si alguien les hace señas en la carretera."],
       ["Tarde", "Cruzar la frontera", "Prechequeo migratorio de la DGME hecho antes. Tiempo en la fila: Dato no disponible.", [], "Documentos a mano y dinero guardado. Nada de cambistas ni tramitadores en la calle."],
       ["Antes de las 6 pm", "Santa Tecla y Chalatenango", "En Santa Tecla se quedan Jaime, Angel y Nicole; Jenny y Milton siguen hasta Chalatenango. Tiempos en El Salvador: Dato no disponible, revisen Waze al cruzar la frontera.", ["warn"], "Si Jenny y Milton salen de Santa Tecla después de las 5 pm, mejor que duerman en Santa Tecla y sigan el martes temprano. Cada quien avisa en el grupo al llegar a su casa."]
