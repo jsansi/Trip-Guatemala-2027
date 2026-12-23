@@ -169,8 +169,17 @@ button { cursor: pointer; }
 
 /* ---------- Hospedaje ---------- */
 .lodge { display: grid; gap: var(--s3); }
-.lodge-s h3 { font: 400 1.1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; padding-top: var(--s2); }
-.lodge-s:first-child h3 { padding-top: 0; }
+.stay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.stay-tabs button { min-height: 84px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--paper); display: grid; justify-items: start; align-content: center; padding: var(--s2) var(--s3); text-align: left; }
+.stay-tabs b { font: 400 1.35rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.stay-tabs span { font-weight: 600; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.stay-tabs small { font-size: .8rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.stay-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.stay-tabs button[aria-selected="true"] b { color: var(--yellow); }
+.stay-tabs button[aria-selected="true"] small { color: #E9E7E1; }
+.stay-h { padding: var(--s5) 0 var(--s4); display: grid; gap: var(--s1); }
+.stay-h h3 { font: 400 1.35rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.stay-h p { color: var(--ink-2); font-size: .92rem; }
 .lodge-c { border-top: 1px solid var(--line); padding: var(--s4) 0 var(--s2); display: grid; gap: var(--s2); }
 .lodge-c.off { opacity: .6; }
 .lodge-h { display: flex; justify-content: space-between; gap: var(--s3); align-items: start; }

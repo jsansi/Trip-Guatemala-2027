@@ -96,7 +96,7 @@
 
   /* ---------- Votos (hospedaje y planes): un solo registro "votes" ---------- */
   const VOTE_L = [["si", "Sí"], ["tal", "Tal vez"], ["no", "No"]];
-  const lodgeVotes = () => LODGING.options.map((o) => ({ id: "h-" + o.id, t: "Hospedaje: " + o.name }));
+  const lodgeVotes = () => LODGING.options.map((o) => ({ id: "h-" + o.id, t: `Hospedaje ${o.stay === "jue" ? "jueves" : "lago"}: ${o.name}` }));
   function voteSeg(id, label) {
     const v = store.get("votes", {}), me = person(store.get("me", ""));
     const mark = me ? `<i class="vdot" style="--c:${me.color}" aria-hidden="true"></i>` : "";
@@ -117,6 +117,7 @@
     $$("[data-me] button").forEach((b) => b.addEventListener("click", () => { store.set("me", b.dataset.id); renderMe(); renderVotes(); renderLodge(); }));
   }
   const AVAIL = { si: ["tag-ok", "Disponible"], no: ["tag-warn", "No disponible"], revisar: ["tag-tbd", "Por revisar"] };
+  let stay = store.get("stay", "jue");
   function renderLodge() {
     const v = store.get("votes", {});
     $("#lodge-status").textContent = LODGING.status;
@@ -124,13 +125,19 @@
     const count = (s) => LODGING.options.filter((o) => o.stay === s).length;
     $("#sum-lodge").textContent = Object.keys(LODGING.stays).map((s) => `${s === "jue" ? "Jueves" : "Lago"}: ${count(s)} opciones`).join(" · ");
     secPill("#pill-lodge", "hospedaje");
-    let last = null;
-    $("#lodge").innerHTML = LODGING.options.map((o) => {
+    // Dos reservas distintas: una pestaña por parada, nunca mezcladas en la misma lista
+    if (!LODGING.stays[stay]) stay = "jue";
+    const st = LODGING.stays[stay];
+    $("#stay-tabs").innerHTML = Object.entries(LODGING.stays).map(([k, s]) =>
+      `<button type="button" role="tab" id="stay-${k}" aria-controls="stay-panel" aria-selected="${k === stay}" data-s="${k}"><b>${esc(s.place)}</b><span>${esc(s.tab)}</span><small>${count(k)} opciones</small></button>`).join("");
+    $$("#stay-tabs button").forEach((b) => b.addEventListener("click", () => { stay = b.dataset.s; store.set("stay", stay); renderLodge(); $("#stay-" + stay).focus({ preventScroll: true }); }));
+    $("#stay-panel").setAttribute("aria-labelledby", "stay-" + stay);
+    $("#stay-title").textContent = st.title;
+    $("#stay-sub").textContent = st.sub;
+    $("#lodge").innerHTML = LODGING.options.filter((o) => o.stay === stay).map((o) => {
       const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
-      const head = o.stay !== last ? `<li class="lodge-s"><h3>${esc(LODGING.stays[o.stay])}</h3></li>` : "";
-      last = o.stay;
       const nights = o.stay === "jue" ? "1 noche" : "3 noches";
-      return `${head}<li class="lodge-c${o.avail === "no" ? " off" : ""}">
+      return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
         <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
         <p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>
