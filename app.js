@@ -253,16 +253,23 @@
       <ol class="timeline">${d.ev.map(([t, x, n, tags, safe]) => `
         <li><time>${esc(t)}</time><div><p class="ev-t">${esc(x)}${(tags || []).map((g) => ` <span class="tag tag-${g}">${TAGS[g]}</span>`).join("")}</p>${n ? `<p class="ev-n">${esc(n)}</p>` : ""}${safe ? `<p class="ev-safe"><b>Seguridad</b> ${esc(safe)}</p>` : ""}</div></li>`).join("")}
       </ol>`;
-    $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); drawLake(); }));
+    $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); renderMoods(); drawLake(); }));
     $("#map-w").hidden = !d.places.length;
   }
   let mood = store.get("mood", MOODS[0].id);
+  // Solo muestra los ánimos y planes que caben en el día elegido arriba
   function renderMoods() {
-    if (!MOODS.some((m) => m.id === mood)) mood = MOODS[0].id;
-    $("#mood-tabs").innerHTML = MOODS.map((m) => `<button type="button" role="tab" aria-selected="${m.id === mood}" data-m="${m.id}">${esc(m.name)}</button>`).join("");
-    const m = MOODS.find((x) => x.id === mood);
-    $("#mood-list").innerHTML = m.plans.map((p) => `<li><b>${esc(p.t)}</b><span>${esc(p.n)}</span>${p.safe ? `<span class="safe">${icon("shield")}${esc(p.safe)}</span>` : ""}</li>`).join("");
-    $$("#mood-tabs button").forEach((b) => b.addEventListener("click", () => { mood = b.dataset.m; store.set("mood", mood); renderMoods(); }));
+    const d = DAYS[curDay], n = +d.date.slice(8);
+    const name = new Date(d.date + "T12:00:00").toLocaleDateString("es-SV", { weekday: "long" });
+    const avail = MOODS.map((m) => ({ ...m, plans: m.plans.filter((p) => p.on[n]) })).filter((m) => m.plans.length);
+    const m = avail.find((x) => x.id === mood) || avail[0];
+    $("#s-mood").hidden = !m;
+    if (!m) return;
+    $("#mood-title").textContent = `¿Qué hacemos el ${name}?`;
+    $("#mood-sub").textContent = avail.map((x) => x.name).join(" · ");
+    $("#mood-tabs").innerHTML = avail.map((x) => `<button type="button" role="tab" aria-selected="${x === m}" data-m="${x.id}">${esc(x.name)}</button>`).join("");
+    $("#mood-list").innerHTML = m.plans.map((p) => `<li><b>${esc(p.t)}</b><span class="when">${esc(p.on[n])}</span><span>${esc(p.n)}</span>${p.safe ? `<span class="safe">${icon("shield")}${esc(p.safe)}</span>` : ""}</li>`).join("");
+    $$("#mood-tabs button").forEach((b) => b.addEventListener("click", () => { mood = b.dataset.m; store.set("mood", mood); renderMoods(); $(`#mood-tabs [data-m="${mood}"]`).focus(); }));
   }
 
   /* ---------- Mapa del lago ---------- */

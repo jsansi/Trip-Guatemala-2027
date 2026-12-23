@@ -243,41 +243,50 @@ const DAYS = [
   }
 ];
 
-/* Planes según el mood del día. safe = nota de seguridad para ese plan */
+/* Planes según el ánimo del grupo, por día.
+   on = { día del mes: cuándo hacerlo ese día }. Un plan solo sale en los días que tiene en "on".
+   Un ánimo sin planes ese día no se muestra. safe = nota de seguridad para ese plan */
 const MOODS = [
   { id: "tranqui", name: "Tranquilos", plans: [
-    { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha." },
-    { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander." },
-    { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie.", safe: "Volver a la casa apenas oscurezca, en grupo." },
-    { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Guía › Precios." }
+    { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: el viernes hay que estar en el aeropuerto antes de las 5:50 am." } },
+    { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 16: "En la mañana, si deciden no ir al Rostro Maya.", 17: "En la mañana, en lugar de San Marcos o antes de tomar una lancha más tarde." } },
+    { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "En la tarde, al llegar de la carretera.", 16: "En la tarde, después de madrugar.", 17: "En la tarde, y dejan las maletas hechas." } },
+    { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Guía › Precios.", on: { 15: "En la tarde, si llegan con tiempo.", 16: "En la tarde, después de la siesta.", 17: "En la tarde: última oportunidad para los recuerdos." } },
+    { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie. En enero oscurece cerca de las 6 pm.", safe: "Volver a la casa apenas oscurezca, en grupo.", on: { 15: "Antes de las 6 pm, si ya llegaron.", 16: "Antes de las 6 pm, después de la siesta.", 17: "Antes de las 6 pm, para despedirse del lago." } }
   ] },
   { id: "aventura", name: "Aventura", plans: [
-    { t: "JetSki el domingo, en lugar de San Marcos", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar." },
-    { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla." },
-    { t: "Amanecer en el Rostro Maya (Nariz del Indio)", n: "Tour de 4 am que recoge en la casa, Q100–200 por persona con transporte (inicio de 2026).", safe: "Solo con tour y guía local con gafete: ha habido asaltos en senderos. Nunca subir por su cuenta de noche." },
-    { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Pase de día Q50 según una guía sin fecha: confirmar.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde." },
-    { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago.", safe: "De día, en grupo, chaleco en la lancha." }
+    { t: "Amanecer en el Rostro Maya (Nariz del Indio)", n: "Tour de 4 am que recoge en la casa, Q100–200 por persona con transporte (inicio de 2026).", safe: "Solo con tour y guía local con gafete: ha habido asaltos en senderos. Nunca subir por su cuenta de noche.", on: { 16: "4:00 am. Es el plan del día.", 17: "4:00 am, solo si el sábado amaneció nublado y lo cambiaron." } },
+    { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Pase de día Q50 según una guía sin fecha: confirmar.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde.", on: { 17: "11:30 am, después de San Marcos. Es el plan del día." } },
+    { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago. Horario del domingo: Dato no disponible.", safe: "De día, en grupo, chaleco en la lancha.", on: { 17: "En la mañana, durante el paseo por San Marcos." } },
+    { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar.", on: { 17: "En la mañana, en lugar de San Marcos." } },
+    { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla.", on: { 16: "Temprano, solo si no van al Rostro Maya.", 17: "Temprano, en lugar de San Marcos." } }
   ] },
   { id: "fiesta", name: "Fiesta", plans: [
-    { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca." },
-    { t: "Bailar en Panajachel", n: "Sócrates, El Aleph o Chapiteau (confirmen que sigan abiertas).", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche." }
+    { t: "Brindis de bienvenida en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 15: "En la noche, cortito: el sábado salen a las 4 am al Rostro Maya." } },
+    { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 16: "En la noche, antes de salir a bailar." } },
+    { t: "Bailar en Panajachel", n: "Sócrates, El Aleph o Chapiteau (confirmen que sigan abiertas).", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 16: "En la noche. Es la noche de fiesta del viaje." } },
+    { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel y Jaime manejan el lunes: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 6 am." } }
   ] },
   { id: "pueblos", name: "Pueblos y cultura", plans: [
-    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía." },
-    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana y con efectivo." },
-    { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía." },
-    { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto de mañana.", safe: "Ir y volver de día; tuk-tuk o lancha acordando el precio antes." },
-    { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz." },
+    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía.", on: { 16: "8:30 a 11:30 am, al bajar del Rostro Maya. Es el plan del día." } },
+    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana y con efectivo.", on: { 17: "Desde las 9:00 am. Es el plan del día." } },
+    { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto.", safe: "Ir y volver de día; tuk-tuk o lancha acordando el precio antes.", on: { 16: "En la mañana, solo si no van al Rostro Maya ni a San Juan.", 17: "En la mañana, en lugar de San Marcos." } },
+    { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía.", on: { 17: "En la mañana, en lugar de San Marcos." } },
+    { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar de San Marcos y Casa del Mundo." } }
   ] },
   { id: "comida", name: "Con hambre", plans: [
-    { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer." },
-    { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos." },
-    { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados." }
+    { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, al llegar." } },
+    { t: "Desayuno en la carretera", n: "Lugar por definir.", safe: "Restaurantes con parqueo vigilado sobre la CA-1.", on: { 15: "En la mañana, después de recoger a Ariel." } },
+    { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer.", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
+    { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos.", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
+    { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
+    { t: "Desayuno para llevar", n: "Déjenlo listo el domingo en la noche.", on: { 18: "6:00 am, al salir del lago." } },
+    { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
   ] },
-  { id: "frio", name: "Día frío o lluvioso", plans: [
-    { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana." },
-    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel." },
-    { t: "Juegos y película en la casa", n: "Lleven cartas o un juego de mesa." }
+  { id: "frio", name: "Frío o lluvia", plans: [
+    { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana.", on: { 16: "En la mañana, aunque cancelen el Rostro Maya por nubes." } },
+    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel.", on: { 15: "Al llegar, si todavía es hora de almuerzo.", 16: "Al mediodía, de vuelta de San Juan.", 17: "Al mediodía, si no salen en lancha." } },
+    { t: "Juegos y película en la casa", n: "Lleven cartas o un juego de mesa.", on: { 15: "En la noche.", 16: "En la tarde o en la noche, si no salen a bailar.", 17: "En la tarde o en la noche, con las maletas ya hechas." } }
   ] }
 ];
 

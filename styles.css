@@ -284,6 +284,10 @@ button { cursor: pointer; }
 .lake .pt:focus-visible circle { stroke: var(--red); stroke-width: 3; }
 
 /* Moods */
+.mood-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.mood-tabs button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: var(--pill); background: var(--paper); font-weight: 600; font-size: .92rem; }
+.mood-tabs button[aria-selected="true"] { background: var(--blue); color: #fff; }
+.mood-list .when { color: var(--ink); font-weight: 600; }
 .mood-list { display: grid; }
 .mood-list li { display: grid; gap: 2px; padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .mood-list li:first-child { border-top: 0; }
