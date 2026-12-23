@@ -1,5 +1,5 @@
 /* Funciona sin internet: guarda la app y usa la red cuando hay. Sube VERSION al publicar cambios. */
-const VERSION = "gt27-v27";
+const VERSION = "gt27-v28";
 const FILES = ["./", "index.html", "styles.css", "data.js", "app.js", "manifest.webmanifest", "img/icon.svg", "assets/fonts/anton-400-latin.woff2", "assets/fonts/anton-400-latin-ext.woff2", "assets/fonts/work-sans-latin.woff2", "assets/fonts/work-sans-latin-ext.woff2"];
 
 self.addEventListener("install", (e) => {

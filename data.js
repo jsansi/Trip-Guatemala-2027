@@ -8,8 +8,8 @@
 
 const TRIP = {
   title: "Atitlán con la gente",
-  // Salida: jueves 14 de Santa Tecla, 10:30 am (Jenny y Milton llegan antes desde Chalatenango)
-  start: "2027-01-14T10:30:00-06:00",
+  // Salida: jueves 14 de Santa Tecla, 2:00 pm (Jenny y Milton salen de Chalatenango a las 12:00)
+  start: "2027-01-14T14:00:00-06:00",
   end: "2027-01-18T23:59:00-06:00",
   tz: "America/Guatemala",
   // Tasa de respaldo si no hay internet (Banguat, mar 2026: 1 USD = Q7.66)
@@ -46,7 +46,7 @@ const PENDING = [
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: true, sec: "frontera" },
-  { t: "Jueves 14: Jenny y Milton llegan a Santa Tecla desde Chalatenango a las 10:00 am; a las 10:30 am salen los cinco juntos", done: true, sec: "grupo" },
+  { t: "Jueves 14: Jenny y Milton salen de Chalatenango a las 12:00 del mediodía; a las 2:00 pm salen los cinco de Santa Tecla", done: true, sec: "grupo" },
   { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
@@ -59,12 +59,13 @@ const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y ent
 
 /* Hospedaje: lo que buscamos y opciones para votar.
    stay = "jue" (jueves 14, 1 noche cerca de La Aurora) o "lago" (15–18 ene, 3 noches).
+   air = tiempo en carro hasta la terminal de La Aurora, sin tráfico (OSRM con la ubicación aproximada del anuncio, 23 dic 2026).
    total = precio total que mostraba el sitio el 22 dic 2026 para nuestras fechas. per = total ÷ 3 cuartos. */
 const LODGING = {
   status: "Aún sin reservar. Son dos reservas distintas: voten en las dos.",
   checked: "Precios y disponibilidad vistos en Airbnb y Booking el 22 dic 2026; las casas con piscina y las opciones nuevas, el 23 dic (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
   stays: {
-    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Es solo una parada para recoger a Ariel a las 5:50 am: que sea barato, con parqueo y cerca." },
+    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Es solo una parada para recoger a Ariel a las 5:50 am: que sea barato, con parqueo y cerca. Van a llegar de noche: confirmen la hora de entrada antes de reservar. Los tiempos al aeropuerto son en carro y sin tráfico, con la ubicación aproximada de cada anuncio." },
     lago: { tab: "15 al 18", place: "Lago", title: "Tres noches en el lago", sub: "Del viernes 15 al lunes 18, los 6. Presupuesto: hasta unos $300 por pareja en total; más caro, solo si vale la pena." }
   },
   wants: [
@@ -77,47 +78,47 @@ const LODGING = {
     "Cancelación gratuita, por si cambia algo."
   ],
   options: [
-    { id: "zona-12", stay: "jue", name: "Apartamento acogedor en zona 12", town: "Ciudad de Guatemala · zona 12, a 10 min del aeropuerto", site: "Airbnb",
+    { id: "zona-12", stay: "jue", air: { min: 11, km: 6.3 }, name: "Apartamento acogedor en zona 12", town: "Ciudad de Guatemala · zona 12", site: "Airbnb",
       total: 56, per: 19, avail: "si", rating: "4.97 · 346 reseñas",
       url: "https://www.airbnb.com/rooms/50655286",
       pros: ["La más barata y con muchas reseñas muy buenas.", "3 cuartos: king, matrimonial y uno con 2 individuales.", "Parqueo techado gratis.", "El personal del edificio entrega el apartamento: no dependen del anfitrión.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Una de las parejas duerme en cama matrimonial, más pequeña que una queen.", "Máximo 5 personas: justo los que duermen el jueves."] },
-    { id: "luna", stay: "jue", name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
+    { id: "luna", stay: "jue", air: { min: 5, km: 2.5 }, name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
       total: 72, per: 24, avail: "si", rating: "4.88 · 130 reseñas",
       url: "https://www.airbnb.com/rooms/1529058886521605891",
       pros: ["La más barata con cama grande en los 3 cuartos: queen, queen y king.", "Parqueo en el edificio.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión; cancelación gratuita."],
       cons: ["Zona exacta: Dato no disponible. Revisen el mapa antes de reservar."] },
-    { id: "booking-aurora", stay: "jue", name: "Apartamento Aeropuerto La Aurora", town: "Ciudad de Guatemala · zona 13, a 0.7 km del aeropuerto", site: "Booking",
+    { id: "booking-aurora", stay: "jue", air: { min: 4, km: 1.5 }, name: "Apartamento Aeropuerto La Aurora", town: "Ciudad de Guatemala · zona 13", site: "Booking",
       total: 79, per: 40, avail: "si", rating: "9.2 en Booking · 95 reseñas",
       url: "https://www.booking.com/hotel/gt/apartamento-aeropuerto-la-aurora-guatemala.es.html",
       pros: ["El más cerca del aeropuerto.", "4 camas queen y un sofá cama, 2 baños.", "Parqueo privado gratis.", "Se paga al llegar; cancelación gratis antes del 13 ene.", "El precio ya incluye impuestos ($65 + $14)."],
       cons: ["Solo 2 cuartos: alguien comparte cuarto o usa el sofá cama.", "Hora límite para llegar de noche: Dato no disponible. Avisen al anfitrión."] },
-    { id: "confort-z13", stay: "jue", name: "Apartamento a 5 min del aeropuerto", town: "Ciudad de Guatemala · a 1.7 km del aeropuerto", site: "Airbnb",
+    { id: "confort-z13", stay: "jue", air: { min: 5, km: 2.4 }, name: "Apartamento a 5 min del aeropuerto", town: "Ciudad de Guatemala", site: "Airbnb",
       total: 80, per: 27, avail: "si", rating: "4.98 · 209 reseñas",
       url: "https://www.airbnb.com/rooms/1498256991580791363",
       pros: ["Muy cerca del aeropuerto y con reseñas casi perfectas.", "3 cuartos: queen, matrimonial y matrimonial. También sofá cama.", "2 parqueos en el sótano del edificio y cámaras exteriores.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Dos camas son matrimoniales, más pequeñas que una queen.", "El edificio pide datos de los huéspedes antes de llegar."] },
-    { id: "pamplona-z13", stay: "jue", name: "Apartamento en Torre Pamplona", town: "Ciudad de Guatemala · zona 13, a 5 min del aeropuerto", site: "Airbnb",
+    { id: "pamplona-z13", stay: "jue", air: { min: 5, km: 2.3 }, name: "Apartamento en Torre Pamplona", town: "Ciudad de Guatemala · zona 13", site: "Airbnb",
       total: 82, per: 27, avail: "si", rating: "4.93 · 175 reseñas",
       url: "https://www.airbnb.com/rooms/1521236537003235060",
       pros: ["En la misma zona del aeropuerto.", "3 cuartos, 3 camas y 2 baños.", "2 parqueos privados y cámaras exteriores.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión."],
       cons: ["Tamaño de las camas: Dato no disponible. Pregunten antes de reservar.", "Cancelación gratis solo antes del 9 ene."] },
-    { id: "obelisco", stay: "jue", name: "Apartamento cerca del Obelisco", town: "Ciudad de Guatemala · a 2 km del aeropuerto", site: "Airbnb",
+    { id: "obelisco", stay: "jue", air: { min: 8, km: 4.5 }, name: "Apartamento cerca del Obelisco", town: "Ciudad de Guatemala · cerca del Obelisco", site: "Airbnb",
       total: 89, per: 30, avail: "si", rating: "4.86 · 587 reseñas",
       url: "https://www.airbnb.com/rooms/52238812",
       pros: ["El que tiene más reseñas: muchos lo usan para ir al aeropuerto.", "3 cuartos: king, matrimonial y matrimonial. 2 baños.", "2 parqueos gratis en el edificio.", "Llegada autónoma con teclado: sirve si llegan de noche.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Dos camas son matrimoniales, más pequeñas que una queen."] },
-    { id: "aero-z14", stay: "jue", name: "Apartamento amplio cerca del aeropuerto", town: "Ciudad de Guatemala · zona 14", site: "Airbnb",
+    { id: "aero-z14", stay: "jue", air: { min: 9, km: 5.9 }, name: "Apartamento amplio cerca del aeropuerto", town: "Ciudad de Guatemala · zona 14", site: "Airbnb",
       total: 96, per: 32, avail: "si", rating: "4.74 · 97 reseñas",
       url: "https://www.airbnb.com/rooms/1535926065949596380",
       pros: ["3 cuartos con cama queen.", "Zona 14, cerca del aeropuerto.", "Parqueo en el edificio.", "Llegada autónoma; cancelación gratuita."],
       cons: ["Calificación un poco más baja que las otras."] },
-    { id: "vista-30", stay: "jue", name: "Apartamento con vista a los volcanes (nivel 30)", town: "Ciudad de Guatemala", site: "Airbnb",
+    { id: "vista-30", stay: "jue", air: { min: 9, km: 5.6 }, name: "Apartamento con vista a los volcanes (nivel 30)", town: "Ciudad de Guatemala", site: "Airbnb",
       total: 112, per: 37, avail: "si", rating: "4.97 · 35 reseñas",
       url: "https://www.airbnb.com/rooms/1669697641674375870",
       pros: ["3 cuartos con cama queen.", "Edificio con seguridad 24/7 y parqueo.", "Llegada autónoma."],
-      cons: ["Distancia al aeropuerto: Dato no disponible.", "Pocas reseñas."] },
-    { id: "terraza-imperial", stay: "jue", name: "Suites Terraza Imperial (hotel)", town: "A 1.2 km del aeropuerto", site: "Booking",
+      cons: ["Pocas reseñas."] },
+    { id: "terraza-imperial", stay: "jue", air: { min: 8, km: 4.5 }, name: "Suites Terraza Imperial (hotel)", town: "Ciudad de Guatemala", site: "Booking",
       total: 206, per: 69, avail: "si", rating: "9.0 en Booking",
       url: "https://www.booking.com/hotel/gt/suites-terraza-imperial.es.html",
       pros: ["Hotel: 3 habitaciones, cada una con cama extragrande.", "Parqueo privado gratis.", "Cancelación gratuita."],
@@ -182,11 +183,11 @@ const DAYS = [
     places: [],
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ev: [
-      ["10:00 am", "Jenny y Milton llegan a Santa Tecla", "Vienen desde Chalatenango. Tiempo de viaje: Dato no disponible, revisen Waze la noche anterior. Si no quieren madrugar, pueden dormir en Santa Tecla el miércoles.", [], "Salgan con tiempo para no manejar con prisa. Avisen en el grupo al salir y al llegar."],
-      ["10:30 am", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose. Hasta la frontera son unas 2 h (estimado, sin tráfico) por Ahuachapán. En la salida de Santa Tecla hay obras en Los Chorros: revisen esa semana si hay cierre.", ["warn"], "Revisen llantas, frenos y refacción antes de salir. Nada de valor a la vista dentro de la camioneta."],
-      ["~1:00 pm", "Frontera Las Chinamas–Valle Nuevo (CA-8)", "Lleven DUI, pasaportes, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Tiempo en la fila: Dato no disponible. Ver Antes › Papeles, frontera y carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
-      ["Tarde", "De la frontera a Ciudad de Guatemala", "121 km, unas 2 h y media sin tráfico: Valle Nuevo → Jalpatagua → Barberena → la ciudad. La CA-8 está en ampliación entre El Molino y la frontera (último reporte: octubre de 2026), así que puede tardar más.", ["warn"], "Sigan directo y paren solo en gasolineras o restaurantes grandes. No se detengan si alguien les hace señas en la carretera."],
-      ["Antes de las 6 pm", "Llegar al hospedaje cerca de La Aurora", "Lugar por definir. La idea es llegar con luz: en enero oscurece cerca de las 6 pm.", ["tbd"], "Directo al hospedaje, sin paradas en la ciudad. Parqueen adentro o en parqueo vigilado."]
+      ["12:00 pm", "Jenny y Milton salen de Chalatenango", "90 km hasta Santa Tecla, cerca de 1 h y media sin tráfico. Llegan entre 1:30 y 2:00 pm.", [], "Avisen en el grupo al salir y al llegar. Vayan ya almorzados y con las maletas listas para pasarlas a la Kia."],
+      ["2:00 pm", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose. Hasta la frontera son 106 km, cerca de 1 h 40 sin tráfico, por Ahuachapán. En la salida de Santa Tecla hay obras en Los Chorros: revisen esa semana si hay cierre.", ["warn"], "Tengan la camioneta cargada, con gasolina y revisada (llantas, frenos, luces y refacción) antes de que lleguen Jenny y Milton. Cada minuto cuenta para manejar menos de noche."],
+      ["~4:00 pm", "Frontera Las Chinamas–Valle Nuevo (CA-8)", "Lleven DUI, pasaportes, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Tiempo en la fila: Dato no disponible. Ver Antes › Papeles, frontera y carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
+      ["~4:30 pm", "De la frontera a Ciudad de Guatemala", "121 km, unas 2 h y media sin tráfico: Valle Nuevo → Jalpatagua → Barberena → la ciudad. Oscurece cerca de las 6 pm: la segunda mitad será de noche. La CA-8 está en ampliación entre El Molino y la frontera (último reporte: octubre de 2026), así que puede tardar más.", ["warn"], "Sigan directo por la carretera principal, con seguros puestos y Waze abierto. Paren solo en gasolineras grandes e iluminadas. No se detengan si alguien les hace señas. Compartan la ubicación en vivo con un familiar."],
+      ["7:00–8:00 pm", "Llegar al hospedaje cerca de La Aurora", "Lugar por definir. La hora es un estimado: depende de la fila en la frontera, las obras y el tráfico al entrar a la ciudad.", ["tbd", "warn"], "Directo al hospedaje, sin paradas en la ciudad. Avisen al anfitrión que llegan de noche. Parqueen adentro o en parqueo vigilado."]
     ]
   },
   {
@@ -240,8 +241,8 @@ const DAYS = [
       ["~10:00 am", "Dejar a Ariel en La Aurora", "La llevamos al aeropuerto. Su vuelo Avianca AV654 sale a las 8:00 pm.", [], "Déjenla en el área de salidas. Del aeropuerto, directo a la carretera: sin paradas en otras zonas de la ciudad."],
       ["Mediodía", "Del aeropuerto a la frontera Valle Nuevo–Las Chinamas", "121 km, unas 2 h y media sin tráfico, por Barberena y Jalpatagua (CA-8, con obras de ampliación). Almuercen en el camino.", ["warn"], "Paren solo en gasolineras o restaurantes grandes con parqueo. No recojan a nadie y no se detengan si alguien les hace señas en la carretera."],
       ["Tarde", "Cruzar la frontera", "Prechequeo migratorio de la DGME hecho antes. Tiempo en la fila: Dato no disponible.", [], "Documentos a mano y dinero guardado. Nada de cambistas ni tramitadores en la calle."],
-      ["Antes de las 6 pm", "Llegar a Santa Tecla", "De la frontera son unas 2 h (estimado, sin tráfico) por Ahuachapán. Ahí se quedan Jaime, Angel y Nicole.", ["warn"], "Revisen en Waze si hay cierre en Los Chorros antes de cruzar la frontera."],
-      ["Después", "Jenny y Milton siguen a Chalatenango", "Solo si alcanzan a llegar con luz. Tiempo de viaje: Dato no disponible, revisen Waze.", ["warn"], "Si llegan a Santa Tecla después de las 4 pm, mejor duerman ahí y sigan el martes temprano. Avisen en el grupo al llegar a su casa."]
+      ["Antes de las 6 pm", "Llegar a Santa Tecla", "De la frontera son 106 km, cerca de 1 h 40 sin tráfico, por Ahuachapán. Ahí se quedan Jaime, Angel y Nicole.", ["warn"], "Revisen en Waze si hay cierre en Los Chorros antes de cruzar la frontera."],
+      ["Después", "Jenny y Milton siguen a Chalatenango", "90 km, cerca de 1 h y media sin tráfico. Solo si alcanzan a llegar con luz.", ["warn"], "Si llegan a Santa Tecla después de las 4 pm, mejor duerman ahí y sigan el martes temprano. Avisen en el grupo al llegar a su casa."]
     ]
   }
 ];
@@ -278,13 +279,14 @@ const MOODS = [
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar de San Marcos y Casa del Mundo." } }
   ] },
   { id: "comida", name: "Con hambre", plans: [
-    { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, ya instalados." } },
+    { t: "Almorzar antes de salir", n: "Así no hay que parar en la carretera.", on: { 14: "Antes de las 2:00 pm: Jenny y Milton en Chalatenango, los demás en Santa Tecla." } },
+    { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, al llegar (7:00–8:00 pm)." } },
     { t: "Desayuno en la carretera", n: "Lugar por definir.", safe: "Restaurantes con parqueo vigilado sobre la CA-1.", on: { 15: "En la mañana, después de recoger a Ariel." } },
     { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer.", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
     { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos.", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
     { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
     { t: "Desayuno para llevar", n: "Déjenlo listo el domingo en la noche.", on: { 18: "6:00 am, al salir del lago." } },
-    { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 14: "Al mediodía, antes de cruzar la frontera.", 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
+    { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
   ] },
   { id: "frio", name: "Frío o lluvia", plans: [
     { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana.", on: { 16: "En la mañana, aunque cancelen el Rostro Maya por nubes." } },
@@ -328,7 +330,7 @@ const PLACES = {
 
 /* Lugares fuera del lago (para la ruta), en orden de ida */
 const ROUTE = [
-  { id: "santa-tecla", name: "1. Santa Tecla: punto de salida", note: "Jenny y Milton llegan desde Chalatenango a las 10:00 am. A las 10:30 am salen los cinco en la Kia. De Santa Tecla a la frontera, por Ahuachapán: unas 2 h (estimado, sin tráfico)." },
+  { id: "santa-tecla", name: "1. Santa Tecla: punto de salida", note: "Jenny y Milton salen de Chalatenango a las 12:00 y llegan entre 1:30 y 2:00 pm (90 km). A las 2:00 pm salen los cinco en la Kia. De Santa Tecla a la frontera, por Ahuachapán: 106 km, cerca de 1 h 40 sin tráfico." },
   { id: "las-chinamas", name: "2. Frontera Las Chinamas–Valle Nuevo", note: "La ruta más corta en Guatemala: 121 km y 2 h 30 a la capital, contra 165 km y 3 h por San Cristóbal (tiempos oficiales de 2020, sin tráfico). Migración atiende 24 horas; la aduana salvadoreña, de 5 am a medianoche." },
   { id: "aurora", name: "3. Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. El jueves duermen cerca. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 en la mañana, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
   { id: "lago", name: "4. Al lago", note: "Panamericana (CA-1): Chimaltenango → Los Encuentros → Sololá → Panajachel. A veces hay bloqueos en Los Encuentros (hubo uno el 10 dic 2026): revisen @ProvialOficial antes de salir." },
@@ -347,12 +349,12 @@ const BORDER = {
     "Pasaporte, sobre todo Angel y Jaime: puede hacer falta para el permiso del carro, y en San Pedro La Laguna han pedido documento original.",
   ],
   tips: [
-    "Los del carro salen todos juntos de Santa Tecla: Jenny y Milton llegan antes desde Chalatenango.",
+    "Jenny y Milton salen de Chalatenango a las 12:00 y todos salen juntos de Santa Tecla a las 2:00 pm. Con la Kia ya cargada, no se pierde tiempo.",
     "Crucen con luz y no se detengan cerca de la frontera: el Reino Unido advierte de ataques a vehículos en esa zona, sobre todo del lado de Guatemala y a carros con placas salvadoreñas (nov 2026).",
     "Antes de salir, comparen en Waze Las Chinamas y San Cristóbal: hay obras en la CA-8 (Guatemala) y en Los Chorros (Santa Tecla).",
     "Lleven efectivo en dólares y quetzales para posibles cobros en frontera (montos: Dato no disponible).",
     "Ruta al lago: Panamericana (CA-1) hacia Sololá. Eviten la ruta Godínez–Patzún y la de Cocales–San Lucas Tolimán.",
-    "No manejar de noche. En enero oscurece cerca de las 6 pm.",
+    "En enero oscurece cerca de las 6 pm. El jueves el último tramo a Ciudad de Guatemala será de noche: vayan directo y sin paradas. El resto del viaje, nada de carretera de noche.",
     "Camioneta: revisar frenos, llantas y refacción antes del viaje; la bajada de Sololá a Panajachel es empinada."
   ],
   note: "Permiso de Guatemala para carros extranjeros de turismo: Q160, según livinginguatemala.com (dic 2026). No está claro si aplica a placas salvadoreñas: confirmen con SAT Guatemala o en la frontera."
@@ -420,7 +422,7 @@ const SAFETY = [
   "Salir a bailar solo en Panajachel, cerca de la casa, y volver los seis juntos. Nada de lancha ni carretera de noche.",
   "Camioneta: nada a la vista dentro, y parquear en lugar cerrado o vigilado.",
   "Moverse en lancha entre pueblos y llegar a todo antes de que oscurezca.",
-  "No manejar de noche. A Guatemala por Las Chinamas y al lago por la Panamericana (Sololá).",
+  "Nada de carretera de noche, salvo el último tramo del jueves: ese, directo al hospedaje y sin paradas. A Guatemala por Las Chinamas y al lago por la Panamericana (Sololá).",
   "En lancha: chaleco puesto todo el trayecto, cruzar temprano antes del viento xocomil y no subir a lanchas sobrecargadas.",
   "Senderos y volcanes solo con guía local con gafete. Ha habido asaltos en algunos senderos: al Rostro Maya vayan solo con tour que los recoja en la casa, nunca por su cuenta de noche.",
   "Saltos al lago (Casa del Mundo, Cerro Tzankujil): solo quien nade bien, sin alcohol, de a uno y con alguien mirando. El agua es fría y honda.",
@@ -482,6 +484,7 @@ const SOURCES = [
   ["livinginguatemala.com: tejidos en San Juan La Laguna", "https://livinginguatemala.com/activities/san-juan-la-laguna-textile-tour/"],
   ["Indie Traveller: qué hacer en cada pueblo del lago", "https://www.indietraveller.co/lake-atitlan-travel-guide/"],
   ["La Hora: de Ciudad de Guatemala a la frontera San Cristóbal (~170 km, ~4.5 h; viaje de oct 2024)", "https://lahora.gt/?p=754090"],
+  ["OSRM / OpenStreetMap: distancias y tiempos en carro sin tráfico (23 dic 2026)", "https://project-osrm.org/"],
   ["livinginguatemala.com: fronteras con El Salvador (dic 2026)", "https://livinginguatemala.com/transport/el-salvador-border-crossings"],
   ["livinginguatemala.com: frontera Valle Nuevo–Las Chinamas (dic 2026)", "https://livinginguatemala.com/transport/valle-nuevo-border-crossing-el-salvador"],
   ["livinginguatemala.com: permiso para carros extranjeros (dic 2026)", "https://livinginguatemala.com/es/tramites/calcomania-vehiculo-extranjero/"],

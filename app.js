@@ -147,6 +147,7 @@
       return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
         <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
+        ${o.air ? `<p class="lodge-air">${icon("car")}<span><b>~${o.air.min} min</b> al aeropuerto en carro (${o.air.km} km)</span></p>` : ""}
         <a class="btn btn-primary btn-s lodge-go" href="${esc(lodgeUrl(o))}" target="_blank" rel="noopener" aria-label="Ver ${esc(o.name)} en ${esc(o.site || "Airbnb")}">Ver fotos y precio en ${esc(o.site || "Airbnb")}</a>
         <p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>
         ${o.cons[0] ? `<p class="lodge-k con">${icon("x")}<span>${esc(o.cons[0])}</span></p>` : ""}
