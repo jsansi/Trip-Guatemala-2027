@@ -118,6 +118,13 @@
   }
   const AVAIL = { si: ["tag-ok", "Disponible"], no: ["tag-warn", "No disponible"], revisar: ["tag-tbd", "Por revisar"] };
   let stay = store.get("stay", "jue");
+  // El enlace abre el anuncio con nuestras fechas y número de personas ya puestos
+  function lodgeUrl(o) {
+    const [a, b, n] = o.stay === "jue" ? ["2027-01-14", "2027-01-15", 5] : ["2027-01-15", "2027-01-18", 6];
+    return o.url + (o.site === "Booking"
+      ? `?checkin=${a}&checkout=${b}&group_adults=${n}&no_rooms=3&selected_currency=USD`
+      : `?check_in=${a}&check_out=${b}&adults=${n}&currency=USD`);
+  }
   function renderLodge() {
     const v = store.get("votes", {});
     $("#lodge-status").textContent = LODGING.status;
@@ -140,11 +147,11 @@
       return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
         <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
+        <a class="btn btn-primary btn-s lodge-go" href="${esc(lodgeUrl(o))}" target="_blank" rel="noopener" aria-label="Ver ${esc(o.name)} en ${esc(o.site || "Airbnb")}">Ver fotos y precio en ${esc(o.site || "Airbnb")}</a>
         <p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>
         ${o.cons[0] ? `<p class="lodge-k con">${icon("x")}<span>${esc(o.cons[0])}</span></p>` : ""}
         <details class="more"><summary>Ver todo</summary>
           <ul class="pc">${o.pros.slice(1).map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}${o.cons.slice(1).map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
-          <a class="btn btn-ghost btn-s" href="${esc(o.url)}" target="_blank" rel="noopener">Ver en ${esc(o.site || "Airbnb")}</a>
         </details>
         ${voteSeg("h-" + o.id, "Voto para " + o.name)}
       </li>`;
