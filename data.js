@@ -165,21 +165,21 @@ const DAYS = [
       ["4:00 am", "Tour al Rostro Maya (Nariz del Indio)", "Con tour que los recoja en la casa en carro: a esa hora no hay lanchas públicas (la primera sale a las 7 am). Subida corta pero empinada, 30–45 min desde Santa Clara La Laguna. Tours locales con transporte Q100–200 por persona (livinginguatemala, 2026); en páginas como Expedia, $35–88. Lleven linterna, chumpa y efectivo para la entrada (precio: Dato no disponible).", ["res", "warn"], "Reserven con un operador con buenas reseñas y guía local con gafete, y confirmen quién los recoge. Nunca suban por su cuenta de noche: ha habido asaltos en senderos. Un operador no lo recomienda a personas con asma."],
       ["Amanecer", "Ver salir el sol sobre el lago y los volcanes", "Si el pronóstico de la noche anterior dice nublado, mejor cambiar el día: con nubes no se ve nada.", ["tbd"], "Quédense con el guía y lejos de la orilla del barranco para las fotos."],
       ["8:30", "Bajar a San Juan La Laguna y desayunar", "El cerro queda arriba de San Juan. Pidan al tour que los deje ahí en vez de volver a Panajachel.", [], "Bajen por el camino que indique el guía, todos juntos."],
-      ["9:30", "Pasear San Juan", "Lo pidió Ariel. Murales, cooperativas de tejido con tintes naturales y chocolate.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
+      ["9:30", "Pasear San Juan sin prisa", "Lo pidió Ariel. Escojan una o dos cosas, no todo: ver cómo tiñen y tejen el algodón en una cooperativa (en MayAchik' el recorrido de 20 min es gratis, según livinginguatemala), probar chocolate o café, y caminar entre los murales.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
       ["11:30", "Lancha pública de regreso a Panajachel", "Q25 por persona; pregunten el precio antes de subir.", ["warn"], "Chaleco puesto todo el viaje y no suban a lanchas sobrecargadas. Vuelvan antes del mediodía, cuando el lago se pone picado."],
       ["Tarde", "Siesta", "Madrugaron. Descansen para la noche.", ["rest"]],
       ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar; confirmen que sigan abiertos).", ["warn"], "Ir y volver los seis juntos caminando por la Calle Santander. No dejen bebidas solas, lleven poco efectivo y una sola tarjeta. Nada de lancha de noche."]
     ]
   },
   {
-    date: "2027-01-17", dow: "Dom", title: "JetSki y Casa del Mundo",
-    places: ["panajachel", "jaibalito", "panajachel"],
+    date: "2027-01-17", dow: "Dom", title: "San Marcos y Casa del Mundo, con calma",
+    places: ["panajachel", "san-marcos", "jaibalito", "panajachel"],
     ask: "¿La Casa del Mundo recibe visitas de día y cuánto cuesta?",
     ev: [
-      ["Sin alarma", "Desayuno sin prisa", "", ["rest"]],
-      ["9:00", "JetSki en el lago (opcional)", "En la mañana el lago está más calmado; en la tarde sopla el xocomil. Selina Atitlán (Panajachel) alquila por hora; precio: Dato no disponible, preguntar y reservar antes.", ["res", "warn"], "Chaleco siempre y nada de alcohol. Lejos de lanchas, muelles y nadadores. Antes de firmar, revisen el equipo y pregunten qué cubre el depósito."],
-      ["10:30", "Lancha a Jaibalito: La Casa del Mundo", "Hotel en un risco al que solo se llega en lancha (~20 min desde Panajachel). Una guía sin fecha dice que dan pase de día por Q50 con acceso al restaurante y a la zona para nadar: confirmen con el hotel antes de ir.", ["tbd", "res"], "Chaleco puesto. Si el lago amanece picado, no vayan. Acuerden con el lanchero el precio y la hora de regreso antes de subir."],
-      ["11:00", "Nadar, tirarse al lago y almorzar", "", [], "El agua es fría y honda. Salten solo los que nadan bien, de a uno y con alguien mirando. Nada de alcohol antes de tirarse."],
+      ["8:30", "Lancha pública a San Marcos La Laguna", "Q25 por persona, 20–25 min (livinginguatemala, 2026). Salen cada 20–30 min, sin horario fijo: si se levantan más tarde, toman la siguiente.", [], "Chaleco puesto. Si el lago amanece picado, no vayan: quédense en Panajachel."],
+      ["9:00", "Desayuno y paseo por San Marcos", "El pueblo tranquilo del yoga: callecitas a pie, cafés y tiendas. Si quieren, la reserva Cerro Tzankujil queda a unos 5 min del muelle, con senderito y vista al lago. Entrada: unos Q20–25 en efectivo, por confirmar; horario del domingo: Dato no disponible.", ["tbd"], "Lleven efectivo desde Panajachel. En el cerro, tenis: el sendero puede estar resbaloso. De día y en grupo."],
+      ["11:15", "Lancha a Jaibalito: La Casa del Mundo", "Queda en la misma ruta de regreso a Panajachel. Hotel en un risco al que solo se llega en lancha. Una guía sin fecha dice que dan pase de día por Q50 con acceso al restaurante y a la zona para nadar: confirmen con el hotel antes de ir. Si están a gusto en San Marcos, quédense a almorzar ahí y sáltense esta parada.", ["tbd", "res"], "Chaleco puesto. Pregunten el precio antes de subir y a qué hora pasan las lanchas de regreso."],
+      ["11:30", "Nadar, tirarse al lago y almorzar", "", [], "El agua es fría y honda. Salten solo los que nadan bien, de a uno y con alguien mirando. Nada de alcohol antes de tirarse."],
       ["1:30 pm", "Regreso a Panajachel", "Antes de que el viento ponga el lago picado.", ["warn"], "Chaleco puesto todo el viaje."],
       ["Tarde", "Descanso y maletas", "Dejen las maletas hechas: el lunes salen a las 6 am.", ["rest"]],
       ["Noche", "Última cena juntos en Panajachel", "Cena temprano para dormir bien antes de la carretera.", [], "Ir y volver caminando en grupo. Los que manejan el lunes, sin alcohol."]
@@ -209,7 +209,7 @@ const MOODS = [
     { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Guía › Precios." }
   ] },
   { id: "aventura", name: "Aventura", plans: [
-    { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil." },
+    { t: "JetSki el domingo, en lugar de San Marcos", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar." },
     { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla." },
     { t: "Amanecer en el Rostro Maya (Nariz del Indio)", n: "Tour de 4 am que recoge en la casa, Q100–200 por persona con transporte (inicio de 2026).", safe: "Solo con tour y guía local con gafete: ha habido asaltos en senderos. Nunca subir por su cuenta de noche." },
     { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Pase de día Q50 según una guía sin fecha: confirmar.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde." },
@@ -221,6 +221,7 @@ const MOODS = [
   ] },
   { id: "pueblos", name: "Pueblos y cultura", plans: [
     { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía." },
+    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana y con efectivo." },
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía." },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto de mañana.", safe: "Ir y volver de día; tuk-tuk o lancha acordando el precio antes." },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz." },
@@ -260,7 +261,7 @@ const SHOPS = {
 const PLACES = {
   "panajachel":   { name: "Panajachel",        x: 292, y: 58,  side: "r", kind: "base",  desc: "Base práctica: más hoteles, restaurantes, cajeros y la salida de lanchas." },
   "santa-cruz":   { name: "Santa Cruz La Laguna", x: 200, y: 50, side: "r", kind: "visit", desc: "Pequeño, en la ladera; vistas y comida en los hoteles del muelle. Hay kayak y buceo en el lago." },
-  "san-marcos":   { name: "San Marcos La Laguna", x: 88, y: 102, side: "r", kind: "visit", desc: "Ambiente yoga y relajado. Reserva Cerro Tzankujil: senderito y plataforma para tirarse al lago (entrada: Dato no disponible)." },
+  "san-marcos":   { name: "San Marcos La Laguna", x: 88, y: 102, side: "r", kind: "visit", desc: "Ambiente yoga y relajado. Reserva Cerro Tzankujil: senderito y plataforma para tirarse al lago (entrada: unos Q20–25 en efectivo, por confirmar)." },
   "san-juan":     { name: "San Juan La Laguna", x: 74, y: 178,  side: "r", kind: "visit", desc: "Tejidos con tintes naturales, chocolate, café y murales. Tranquilo y bonito para fotos. Abajo del Rostro Maya." },
   "san-pedro":    { name: "San Pedro La Laguna", x: 96, y: 214, side: "r", kind: "visit", desc: "El pueblo con más fiesta del lago; de día está bien, de noche el regreso es en lancha privada. Lleven DUI original." },
   "santiago":     { name: "Santiago Atitlán",   x: 236, y: 262, side: "r", kind: "visit", desc: "El pueblo más grande; capital tz'utujil, mercado y Maximón (visitarlo con guía local, se deja una ofrenda o propina)." },
@@ -330,6 +331,8 @@ const PRICES = [
   { what: "Pase de día La Casa del Mundo (Jaibalito)", price: "Q50", note: "Según una guía sin fecha; confirmar con el hotel." },
   { what: "Tour San Juan + Santiago (6 h, guía local)", price: "US$30", note: "Más entrada de Q15. Fuente: livinginguatemala.com, oct 2026." },
   { what: "Shuttle a Chichicastenango (ida y vuelta)", price: "US$30", note: "Solo días de mercado. Nosotros vamos en carro." },
+  { what: "Entrada a Cerro Tzankujil (San Marcos)", price: "Q20–25", note: "Las fuentes no coinciden y no hay tarifa oficial en línea: confirmar en la entrada. Solo efectivo." },
+  { what: "Taller de tejido en San Juan (cooperativa MayAchik')", price: "Q65", note: "1 hora. El recorrido de 20 min es gratis. Fuente: livinginguatemala.com, consultado dic 2026." },
   { what: "Entradas en los pueblos", price: null, note: "" }
 ];
 
@@ -389,7 +392,8 @@ const CHECK = {
 
 /* Votaciones: ideas para que cada quien marque. id único. */
 const VOTES = [
-  { id: "jetski", t: "JetSki el domingo en la mañana" },
+  { id: "jetski", t: "JetSki el domingo en la mañana, en lugar de San Marcos" },
+  { id: "sanmarcos", t: "San Marcos La Laguna el domingo: desayuno y paseo sin prisa" },
   { id: "bailar-pana", t: "Salir a bailar el sábado en Panajachel" },
   { id: "sanjuan", t: "San Juan La Laguna el sábado, después del Rostro Maya" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
@@ -412,6 +416,9 @@ const SOURCES = [
   ["Expedia: tour de amanecer al Rostro Maya (precios de referencia)", "https://www.expedia.com/things-to-do/rostro-maya-sunrise-experience.a52260045.activity-details"],
   ["Thatch: La Casa del Mundo, pase de día (sin fecha)", "https://thatch.co/places/36002/la-casa-del-mundo"],
   ["Audley Travel: La Casa del Mundo, a 20 min en lancha de Panajachel", "https://www.audleytravel.com/us/guatemala/accommodation/casa-del-mundo"],
+  ["livinginguatemala.com: Cerro Tzankujil, San Marcos", "https://livinginguatemala.com/activities/cerro-tzankujil-san-marcos/"],
+  ["livinginguatemala.com: lancha de Panajachel a San Marcos", "https://livinginguatemala.com/transport/panajachel-to-san-marcos/"],
+  ["livinginguatemala.com: tejidos en San Juan La Laguna", "https://livinginguatemala.com/activities/san-juan-la-laguna-textile-tour/"],
   ["Indie Traveller: qué hacer en cada pueblo del lago", "https://www.indietraveller.co/lake-atitlan-travel-guide/"],
   ["La Hora: de Ciudad de Guatemala a la frontera San Cristóbal (~170 km, ~4.5 h)", "https://lahora.gt/?p=754090"],
   ["livinginguatemala.com: shuttles entre el aeropuerto y el lago (sep 2026)", "https://livinginguatemala.com/transport/guatemala-airport-to-lake-atitlan/"],
