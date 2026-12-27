@@ -180,11 +180,13 @@ const DAYS = [
       "Papeles: descarguen la reserva del hospedaje con la dirección, porque la pueden pedir en la frontera. Y la autorización del dueño del carro, en original.",
       "Frontera: no cambien dinero ni entreguen papeles a gente en la calle. Solo ventanillas oficiales.",
       "Policías falsos: si los paran y algo no cuadra, pidan ir a la estación más cercana. No los sigan a una calle apartada.",
+      "Carretera (Reino Unido, 18 dic): ha habido asaltos armados en casi todas las rutas turísticas. Aconseja vías principales, no viajar de noche cerca de fronteras y no resistirse. Si pueden, salgan antes de las 2.",
       "Gasolineras y cajeros: son puntos de robo. Carguen gasolina en Santa Tecla y saquen dinero solo dentro de un banco."
     ],
     obras: [
       "Los Chorros (salida de Santa Tecla): obras hasta 2028. Los cierres totales de 2026 se avisaron con pocos días. Alternas oficiales: Comasagua–Jayaque, o Quezaltepeque–Opico.",
       "CA-8, entre la frontera y El Molino: trabajos en Jalpatagua y Oratorio. Horarios de paso: Dato no disponible. Alterna: frontera San Cristóbal, más larga.",
+      "Hoyos cerca del km 50 de la ruta a El Salvador: los mostró un motociclista en TikTok el 25 de octubre. Ahí bajen la velocidad; a esa altura ya irían de noche.",
       "Entrada a la capital: se forma cola en Carretera a El Salvador, más o menos del km 22 al 7. De 4 a 8 pm a veces ponen un carril reversible hacia afuera en el km 12.",
       "Tráfico: en diciembre de 2026 una salvadoreña contó en TikTok que tardó unas 4 h de la frontera a Antigua. Si les pasa igual, llegarían después de las 8 pm: avisen al anfitrión.",
       "El 15 de enero es la fiesta del Cristo Negro de Esquipulas: puede haber más gente en las fronteras el jueves."
@@ -206,14 +208,16 @@ const DAYS = [
     ojo: [
       "Aeropuerto: no acepten ayuda con maletas ni taxis de la calle. Hay reportes de secuestros exprés que empiezan en un taxi parado en la calle. Ariel sale solo con Jaime, aunque alguien sepa su nombre.",
       "Carretera: no tomen Godínez–Patzún ni Cocales–San Lucas Tolimán, aunque Waze las sugiera. Son las que tienen más avisos de asaltos.",
+      "Panamericana (CA-1 Occidente): fue la ruta con más accidentes de 2026, con 510 hasta el 13 de diciembre. Sin prisa y sin rebasar en curva.",
       "Calle Santander de noche y el muelle: carteristas. Celular y billetera adelante.",
+      "Panajachel: el 12 de noviembre robaron en un negocio. Sin denuncia formal, la policía no pudo detener a nadie. Si les pasa algo, denuncien con la policía de turismo (DISETUR).",
       "Restaurantes para turistas: desconfíen si los jalan desde la acera, el menú está en dólares o cobran recargo por tarjeta.",
       "Fiesta: no dejen bebidas solas ni acepten invitaciones a fiestas privadas de desconocidos. Si ven una pelea o algo raro, salgan los seis juntos."
     ],
     obras: [
       "Libramiento de Chimaltenango (km 61): reparaciones desde el 9 de diciembre. Si hay cola, la alterna es cruzar Chimaltenango por el centro, que también se llena. Hora pico: 7 a 9 am.",
       "Los Encuentros (km 125–129): hubo bloqueos el 31 de agosto y el 10 de diciembre. No hay alterna segura: si está cerrado, esperen en un restaurante de Tecpán.",
-      "Antes de salir, revisen @ProvialOficial en X."
+      "Antes de salir, revisen @ProvialOficial en X o llamen a Provial al 1520, a cualquier hora."
     ],
     eat: "Desayuno en el hospedaje, almuerzo en Tecpán y cena cerca de la casa, antes de bailar.",
     ev: [
@@ -225,15 +229,16 @@ const DAYS = [
       ["~3:00 pm", "Check-in en Panajachel", "Casi todas las opciones del lago reciben desde las 3 pm. Si llegan antes, pregunten si pueden dejar las maletas.", ["tbd"], "La bajada de Sololá es empinada: marcha baja."],
       ["3:15–6:00 pm", "Siesta larga", "Jaime y Ariel vienen desvelados. Sin esta siesta, la fiesta no rinde.", ["rest"]],
       ["6:45 pm", "Cena y previa", "Cenen bien antes de tomar.", [], "Ir y volver en grupo por calles iluminadas."],
-      ["8:30 pm", "Salir a bailar en Panajachel", "Primero Tipzy Goat: el viernes es su noche de reggaetón, con happy hour hasta las 10 y cierre a la 1 am. Si no les gusta, Lena's Atlantis. Confirmen esa semana que hay evento.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha ni carro. Si alguien ya no da, vuelve acompañado."],
+      ["8:30 pm", "Salir a bailar en Panajachel", "Primero Tipzy Goat: el viernes es su noche de reggaetón, con cierre a la 1 am. Lleguen antes de las 9: su Instagram (7 dic) pone el happy hour de 6 a 9. Si no les gusta, Lena's Atlantis. Confirmen esa semana que hay evento.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha ni carro. Si alguien ya no da, vuelve acompañado."],
       ["1:00 am", "A dormir, sin alarma", "El sábado no hay nada antes de las 10 am.", ["rest"]]
     ]
   },
   {
     date: "2027-01-16", dow: "Sáb", title: "Dormir tarde y Casa del Mundo",
     places: ["panajachel", "jaibalito", "panajachel"],
-    ask: "¿La Casa del Mundo recibe visitas de día y cuánto cuesta?",
+    ask: "¿Cómo reservo almuerzo para seis en La Casa del Mundo?",
     ojo: [
+      "Lago: el 25 de diciembre un negocio de Panajachel avisó de vientos muy fuertes. El 17 hallaron muerto a un turista que había salido en kayak; la causa se investiga. Si hay viento, no naveguen ni naden.",
       "Muelle: hay carteristas y cobran de más a turistas. Lleven billetes de Q5, Q10 y Q20 para pagar exacto, al llegar y no al subir.",
       "No caminen entre pueblos por la orilla del lago: esos senderos tienen avisos de asaltos. Siempre en lancha.",
       "Compras en Calle Santander: pregunten el precio antes y paguen en efectivo."
@@ -242,8 +247,8 @@ const DAYS = [
     ev: [
       ["Hasta las 10:00", "Dormir sin alarma", "Después de la fiesta, primero descansar.", ["rest"]],
       ["10:00 am", "Desayuno tarde", "En la casa o en un café con vista.", []],
-      ["11:15 am", "Lancha a Jaibalito: La Casa del Mundo", "Unos 20 min. Hotel en un risco al que solo se llega en lancha. Una guía sin fecha dice que dan pase de día por Q50, con restaurante y zona para nadar: confirmen antes.", ["tbd", "res"], "Chaleco puesto. Si el lago está picado, no vayan. Pregunten a qué hora pasan las lanchas de regreso."],
-      ["11:45 am", "Almorzar y nadar", "Una sola parada, sin correr. Si prefieren San Marcos, cambien una por la otra: las dos el mismo día cansan.", [], "El agua es fría y honda. Con resaca o alcohol, no salten. Los demás, de a uno y con alguien mirando."],
+      ["11:15 am", "Lancha a Jaibalito: La Casa del Mundo", "Unos 20 min. Hotel en un risco al que solo se llega en lancha. Reserven antes: según TikTok (oct a dic 2026), ya no entran sin reserva de desayuno o almuerzo. Son Q100 por persona, que se descuentan de la cuenta. Lleven efectivo.", ["tbd", "res"], "Chaleco puesto. Si el lago está picado, no vayan. Pregunten a qué hora pasan las lanchas de regreso."],
+      ["11:45 am", "Almorzar y nadar", "Una sola parada, sin correr. La vista gusta mucho; a un visitante no le gustaron la comida ni el servicio (TikTok, 13 dic). Si prefieren San Marcos, cambien una por la otra: las dos el mismo día cansan.", [], "El agua es fría y honda. Con resaca o alcohol, no salten. Los demás, de a uno y con alguien mirando."],
       ["2:00 pm", "Regreso a Panajachel", "En la tarde sube el viento. Si ven el lago picándose, vuelvan antes.", ["warn"], "Chaleco puesto todo el viaje."],
       ["3:00–5:30 pm", "Descanso", "En la casa o de compras por Calle Santander, con calma.", ["rest"]],
       ["6:00 pm", "Atardecer y cena temprana", "Cena ligera cerca de la casa. Dejen listas la linterna, la chumpa y el efectivo del tour.", [], "Vuelvan en grupo por calles iluminadas. Esta noche, sin alcohol: el domingo suben al Rostro Maya."],
@@ -256,6 +261,7 @@ const DAYS = [
     ask: "¿Qué tour al Rostro Maya recoge en Panajachel y cuánto cobra?",
     ojo: [
       "Rostro Maya: es de los puntos con más reportes de asaltos, sobre todo antes de amanecer. Solo con tour y guía con gafete.",
+      "Lancha: antes de subir, vean que haya chaleco para los seis y que no vaya sobrecargada. Lo recomendaron en prensa el 17 y el 18 de diciembre, por el viento.",
       "Lanchas: la tarifa es Q25, pero a turistas les piden hasta Q50. Pregunten el precio antes de subir, paguen al llegar y solo ese trayecto. No crean lo de «es la última».",
       "Compras en Calle Santander: pregunten el precio antes y paguen en efectivo."
     ],
@@ -281,11 +287,13 @@ const DAYS = [
     ojo: [
       "Camioneta con maletas: no la dejen sola en la parada de Tecpán. Uno se queda, o parqueen donde la vean.",
       "Aeropuerto: Ariel espera adentro, con sus maletas a la vista. Nada de cajeros ni taxis afuera.",
+      "Carretera (Reino Unido, 18 dic): eviten viajar de noche cerca de la frontera. Salgan de La Aurora a las 2:15, sin alargar la despedida.",
       "Frontera: nada de cambistas ni tramitadores en la calle."
     ],
     obras: [
       "Los Encuentros y el libramiento de Chimaltenango: los mismos puntos del viernes. Tengan una hora de margen.",
       "Salida de la capital por Carretera a El Salvador: se llena en la tarde, sobre todo desde las 4. La ruta por Muxbal también se carga.",
+      "Hoyos cerca del km 50 de la ruta a El Salvador (TikTok, 25 oct): bajen la velocidad.",
       "CA-8: trabajos en Oratorio y Jalpatagua. Si hay cierre, la alterna es San Cristóbal, pero llegarían bastante más tarde.",
       "Los Chorros: antes de cruzar, revisen si hay cierre. De noche, mejor la alterna por Opico y Quezaltepeque que la de Jayaque, que es de montaña."
     ],
@@ -316,12 +324,12 @@ const MOODS = [
   ] },
   { id: "aventura", name: "Aventura", plans: [
     { t: "Amanecer en el Rostro Maya (Nariz del Indio)", n: "Tour de 4 am que recoge en la casa, Q100–200 por persona con transporte (inicio de 2026).", safe: "Solo con tour y guía local con gafete: ha habido asaltos en senderos. Nunca subir por su cuenta de noche.", on: { 17: "4:00 am. Es el plan del día. Si está nublado, ya no hay otro día." } },
-    { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Pase de día Q50 según una guía sin fecha: confirmar.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde.", on: { 16: "11:45 am. Es el plan del día. Con resaca, no salten." } },
+    { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Con reserva de almuerzo: Q100 por persona, que se descuentan de la cuenta.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde.", on: { 16: "11:45 am. Es el plan del día. Con resaca, no salten." } },
     { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago. Horario: Dato no disponible.", safe: "De día, en grupo, chaleco en la lancha.", on: { 16: "Al mediodía, solo si cambian Casa del Mundo por San Marcos." } },
     { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar.", on: { 17: "En la mañana, solo si no van al Rostro Maya." } },
     { t: "Tirolesas en la Reserva Natural Atitlán", n: "En Panajachel, sin lancha. Q375 o Q490 con entrada. Detalles en Tips › Planes turísticos.", safe: "Confirmen el límite de peso al reservar.", on: { 16: "Salida de 11 am o 1 pm, en lugar de Casa del Mundo.", 17: "Solo si no van al Rostro Maya: salida de 9 u 11 am." } },
     { t: "Parapente", n: "Q650–900 por persona. Reserven al menos un día antes.", safe: "Pidan la certificación del piloto. Con viento, no.", on: { 17: "Entre 8 y 11 am, solo si no van al Rostro Maya." } },
-    { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla.", on: { 17: "Temprano, solo si no van al Rostro Maya." } }
+    { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla. Con viento, no: el 17 de diciembre hallaron muerto a un turista que había salido en kayak.", on: { 17: "Temprano, solo si no van al Rostro Maya." } }
   ] },
   { id: "fiesta", name: "Fiesta", plans: [
     { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 15: "En la noche, antes de salir a bailar." } },
@@ -420,7 +428,7 @@ const BORDER = {
 /* Comida. on = { día: qué comida }: solo sale en esos días. try = qué pedir, según guías y reseñas (null = Dato no disponible). price = nivel ($, $$, $$$) según livinginguatemala.com (dic 2026). Sin precios de menú publicados. */
 const FOOD = [
   { name: "Restaurante Chichoy", town: "Tecpán · km 78 de la Interamericana", what: "Comida guatemalteca, para parar en el camino", try: null, price: null, note: "Bien calificado en Tripadvisor. Horario: Dato no disponible, confirmen antes de ir.", on: { 15: "Almuerzo", 18: "Almuerzo temprano" } },
-  { name: "La Casa del Mundo", town: "Jaibalito · solo en lancha", what: "Restaurante del hotel, con vista al lago", try: null, price: null, note: "Confirmen que reciben visitas de día.", on: { 16: "Almuerzo" } },
+  { name: "La Casa del Mundo", town: "Jaibalito · solo en lancha", what: "Restaurante del hotel, con vista al lago", try: null, price: null, note: "Solo con reserva: Q100 por persona, que se descuentan de la cuenta. Pagan en efectivo (TikTok, nov 2026).", on: { 16: "Almuerzo" } },
   { name: "Puestos del Mercado Municipal", town: "Panajachel", what: "Pepián, jocón, rellenitos", try: "pepián, jocón o hilachas, y rellenitos de postre.", price: "$", note: "Lo más auténtico y barato.", on: { 17: "Almuerzo" } },
   { name: "La Cocina de Sara", town: "Panajachel", what: "Comida casera guatemalteca", try: "el pepián con pollo.", price: "$", note: "", on: { 17: "Almuerzo" } },
   { name: "Posada de Don Rodrigo", town: "Panajachel", what: "Pepián, kak'ik, comida típica", try: "el kak'ik o el pepián.", price: "$$", note: "Buena para probar platos típicos.", on: { 16: "Cena", 17: "Cena" } },
@@ -467,15 +475,15 @@ const TOURS = [
   { name: "Ruinas mayas de Iximché", price: "Q50 por extranjero", what: "Sitio kaqchikel, a unos 90 min de Panajachel. Ocupa de 5 a 7 h en total.", when: "solo si cambian todo el domingo. Es más carretera: lo dejaríamos para otro viaje.", safe: "Salgan temprano y regresen con luz." }
 ];
 
-/* Vestimenta y precios para salir. Solo Tipzy Goat publica precios; nadie publica cover ni código (27 dic 2026) */
+/* Vestimenta y precios para salir. Solo Tipzy Goat publica precios; nadie publica el cover normal ni el código (27 dic 2026) */
 const PARTY_INFO = {
-  price: "Tipzy Goat (su web, 27 dic 2026): cerveza Q20–35, mixtos Q30, cocteles Q40–45. En happy hour: cuba libre o gin tonic Q15, 2 Gallo o Corona por Q40, cubetazo Q80. De los demás: Dato no disponible. El cover no lo publica ninguno: antes de sentarse, pregunten por el cover, el consumo mínimo y si la propina va incluida.",
+  price: "Tipzy Goat (su web, 27 dic 2026): cerveza Q20–35, mixtos Q30, cocteles Q40–45. En happy hour: cuba libre o gin tonic Q15, 2 Gallo o Corona por Q40, cubetazo Q80. De los demás: Dato no disponible. Tipzy Goat cobró Q30 a Q50 en un evento especial del 28 de noviembre; cover de un viernes normal: Dato no disponible. Antes de sentarse, pregunten por el cover, el consumo mínimo y si la propina va incluida.",
   wear: "Código de vestimenta: Dato no disponible. Nuestra sugerencia: casual arreglado, con jeans o pantalón y tenis limpios o zapato cómodo, porque hay calles empedradas. Eviten sandalias, traje de baño y joyas. Lleven chumpa: de noche baja a unos 12 °C."
 };
 
 /* Fiesta. Fuentes: TikTok y web de Tipzy Goat (27 dic 2026), Google Maps, SalsaVida. Sócrates y Chapiteau se quitaron: sin publicaciones recientes en TikTok. Horarios cambian: confirmar. */
 const PARTY = [
-  { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Nuestra primera opción: el viernes es su noche de reggaetón. Confirmen esa semana que hay evento. Abre hasta la 1 am, con happy hour de 6 a 10 pm." },
+  { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Nuestra primera opción: el viernes es su noche de reggaetón. Confirmen esa semana que hay evento. Abre hasta la 1 am, con happy hour de 6 a 9 pm según su Instagram (7 dic); su web dice hasta las 10." },
   { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y discoteca de noche, con DJ", cover: null, note: "Plan B del viernes: un DJ publicó ahí un video de mayo de 2026 con las etiquetas perreo y reguetón antiguo. Pregunten qué ponen ese viernes. Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am: confirmen." },
   { name: "El Aleph", town: "Panajachel · zona viva", what: "Discoteca con DJ y mezclas en vivo", cover: null, note: "Sigue activa: el 24 dic 2026 anunció en TikTok su fiesta de fin de año. Tipo de música y horario de enero: Dato no disponible." },
   { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Hay videos de fiestas de oct 2026. Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." },
@@ -489,7 +497,7 @@ const PRICES = [
   { what: "Lancha Panajachel → San Pedro o Santiago", price: "Q25–50", note: "Varía; confirmar con el lanchero. Solo efectivo." },
   { what: "Lancha privada (toda la lancha)", price: "Q100–250", note: "De noche puede pasar de Q700." },
   { what: "Tour amanecer Rostro Maya (Nariz del Indio) con guía", price: "Q100–200", note: "Con transporte, tour local (livinginguatemala, inicio de 2026). En páginas en línea: $35–88." },
-  { what: "Pase de día La Casa del Mundo (Jaibalito)", price: "Q50", note: "Según una guía sin fecha; confirmar con el hotel." },
+  { what: "La Casa del Mundo (Jaibalito): reserva para almorzar", price: "Q100", note: "Se descuentan de la cuenta. Según tres videos de TikTok (oct a dic 2026). Solo efectivo." },
   { what: "Tour San Juan + Santiago (6 h, guía local)", price: "US$30", note: "Más entrada de Q15. Fuente: livinginguatemala.com, oct 2026." },
   { what: "Shuttle a Chichicastenango (ida y vuelta)", price: "US$30", note: "Solo días de mercado. Nosotros vamos en carro." },
   { what: "Entrada a Cerro Tzankujil (San Marcos)", price: "Q20–25", note: "Las fuentes no coinciden y no hay tarifa oficial en línea: confirmar en la entrada. Solo efectivo." },
@@ -536,6 +544,7 @@ const EMERGENCY = [
   { name: "ASISTUR (asistencia al turista, INGUAT)", num: "1500", tel: "1500", note: "Desde número guatemalteco. Antes se llamaba PROATUR." },
   { name: "ASISTUR desde celular extranjero", num: "+502 2290-2810", tel: "+50222902810", note: "" },
   { name: "ASISTUR WhatsApp", num: "+502 5188-1819", tel: null, wa: "50251881819", note: "Fuente no oficial; confirmar." },
+  { name: "Provial (carretera, 24 horas)", num: "1520", tel: "1520", note: "Auxilio y estado de las rutas. Desde número guatemalteco." },
   { name: "Policía Nacional Civil", num: "110", tel: "110", note: "" },
   { name: "Bomberos Voluntarios", num: "122", tel: "122", note: "" },
   { name: "Consulado de El Salvador en Guatemala", num: null, tel: null, note: "Teléfono: Dato no disponible. Confirmar en rree.gob.sv." }
@@ -566,6 +575,17 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["TikTok: cómo visitar La Casa del Mundo (1 oct 2026)", "https://www.tiktok.com/@mundocondo/video/7691804487253576981"],
+  ["TikTok: almuerzo en La Casa del Mundo (14 nov 2026)", "https://www.tiktok.com/@mariofoodblog/video/7708104826177064213"],
+  ["TikTok: opinión de La Casa del Mundo (13 dic 2026)", "https://www.tiktok.com/@soyturista0730/video/7718804338579082509"],
+  ["TikTok: aviso de viento en el lago (25 dic 2026)", "https://www.tiktok.com/@diegolikeatitlan/video/7723246888761330965"],
+  ["TikTok: robo en un negocio de Panajachel (13 nov 2026)", "https://www.tiktok.com/@periodista.como.gt/video/7707536019104615701"],
+  ["TikTok: hoyos en la ruta a El Salvador (25 oct 2026)", "https://www.tiktok.com/@yhzbiker/video/7700707844412165394"],
+  ["Instagram: especiales y happy hour de Tipzy Goat (7 dic 2026)", "https://www.instagram.com/p/Dgq28GAEcZs/"],
+  ["Prensa Libre: riesgos de navegar en Atitlán (17 dic 2026)", "https://www.prensalibre.com/guatemala/sucesos/muerte-de-turista-estadounidense-en-atitlan-cuales-son-los-riesgos-de-navegar-en-el-lago/"],
+  ["elsalvador.com: Panajachel desde El Salvador (18 dic 2026)", "https://www.elsalvador.com/turismo/rutas-y-aventuras/navidad-panajachel-turismo-lago-atitlan/1309622/2026/"],
+  ["Infobae: accidentes y controles en carretera (20 dic 2026)", "https://www.infobae.com/guatemala/2026/12/20/el-gobierno-de-guatemala-intensifica-operativos-de-seguridad-vial-antes-de-navidad-y-el-aumento-del-152-en-accidentes-de-transito-durante-2026/"],
+  ["Infobae: Provial atiende en el 1520 las 24 horas (6 dic 2026)", "https://www.infobae.com/guatemala/2026/12/06/gobierno-de-guatemala-lanza-una-campana-vial-para-las-fiestas-de-fin-de-ano-y-equipa-a-provial-con-camaras-corporales/"],
   ["Revista E&N: alerta por posibles ataques a bares en la capital (7 dic 2026)", "https://www.revistaeyn.com/centroamericaymundo/ciudad-de-guatemala-refuerza-seguridad-tras-alerta-por-posibles-ataques-a-bares-y-discotecas-KM32857418"],
   ["TikTok: estafas en las lanchas del lago (ene 2026)", "https://www.tiktok.com/@ceviajes/video/7596129646463241483"],
   ["TikTok: papeles para entrar en carro a Guatemala (sep 2026)", "https://www.tiktok.com/@mamaderuta1/video/7681476798391012616"],
@@ -584,7 +604,7 @@ const SOURCES = [
   ["Hoteles en Panajachel: Pana Rock, reseñas (may 2022)", "https://www.hotelespanajachel.com/pana-rock/"],
   ["Tripadvisor: Pana Rock, reseñas", "https://www.tripadvisor.com/Restaurant_Review-g292008-d4546719-Reviews-Pana_Rock-Panajachel_Lake_Atitlan_Solola_Department_Western_Highlands.html"],
   ["Culture Trip: platos típicos de Guatemala", "https://theculturetrip.com/central-america/guatemala/articles/14-delicious-dishes-you-cant-leave-guatemala-without-trying"],
-  ["Gobierno del Reino Unido: seguridad en Guatemala (consultado el 27 dic 2026)", "https://www.gov.uk/foreign-travel-advice/guatemala/safety-and-security"],
+  ["Gobierno del Reino Unido: seguridad en Guatemala (actualizado el 18 dic 2026)", "https://www.gov.uk/foreign-travel-advice/guatemala/safety-and-security"],
   ["Atitlán Vida: robos y estafas en el lago (may 2026)", "https://atitlanvida.com/plan/safety/"],
   ["CRN: reparación del libramiento de Chimaltenango (dic 2026)", "https://crnnoticias.com/reparacion-libramiento-chimaltenango-conasa-diciembre-2026/"],
   ["La Hora: tráfico y carril reversible en Carretera a El Salvador (23 dic 2026)", "https://lahora.gt/nacionales/ralvarado/2026/12/23/autoridades-de-transito-reportan-alta-carga-vehicular-en-la-aguilar-batres-la-roosevelt-y-en-caes-now/"],
@@ -607,7 +627,6 @@ const SOURCES = [
   ["Selina Atitlán: alquiler de JetSki por hora", "https://selinaatitlan.rezdy.com/545274/jet-skis"],
   ["livinginguatemala.com: Nariz del Indio / Rostro Maya (actualizado nov 2026)", "https://livinginguatemala.com/hiking/indian-nose/"],
   ["Expedia: tour de amanecer al Rostro Maya (precios de referencia)", "https://www.expedia.com/things-to-do/rostro-maya-sunrise-experience.a52260045.activity-details"],
-  ["Thatch: La Casa del Mundo, pase de día (sin fecha)", "https://thatch.co/places/36002/la-casa-del-mundo"],
   ["Audley Travel: La Casa del Mundo, a 20 min en lancha de Panajachel", "https://www.audleytravel.com/us/guatemala/accommodation/casa-del-mundo"],
   ["livinginguatemala.com: Cerro Tzankujil, San Marcos", "https://livinginguatemala.com/activities/cerro-tzankujil-san-marcos/"],
   ["livinginguatemala.com: lancha de Panajachel a San Marcos", "https://livinginguatemala.com/transport/panajachel-to-san-marcos/"],
