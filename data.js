@@ -176,6 +176,8 @@ const DAYS = [
     places: [],
     ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
     ojo: [
+      "Capital: el 5 de diciembre la Embajada de EE. UU. alertó de posibles ataques de la MS-13 en bares y discotecas de las zonas 4, 9, 10 y 16. No sabemos si sigue vigente: esa noche no salgan.",
+      "Papeles: descarguen la reserva del hospedaje con la dirección, porque la pueden pedir en la frontera. Y la autorización del dueño del carro, en original.",
       "Frontera: no cambien dinero ni entreguen papeles a gente en la calle. Solo ventanillas oficiales.",
       "Policías falsos: si los paran y algo no cuadra, pidan ir a la estación más cercana. No los sigan a una calle apartada.",
       "Gasolineras y cajeros: son puntos de robo. Carguen gasolina en Santa Tecla y saquen dinero solo dentro de un banco."
@@ -184,6 +186,7 @@ const DAYS = [
       "Los Chorros (salida de Santa Tecla): obras hasta 2028. Los cierres totales de 2026 se avisaron con pocos días. Alternas oficiales: Comasagua–Jayaque, o Quezaltepeque–Opico.",
       "CA-8, entre la frontera y El Molino: trabajos en Jalpatagua y Oratorio. Horarios de paso: Dato no disponible. Alterna: frontera San Cristóbal, más larga.",
       "Entrada a la capital: se forma cola en Carretera a El Salvador, más o menos del km 22 al 7. De 4 a 8 pm a veces ponen un carril reversible hacia afuera en el km 12.",
+      "Tráfico: en diciembre de 2026 una salvadoreña contó en TikTok que tardó unas 4 h de la frontera a Antigua. Si les pasa igual, llegarían después de las 8 pm: avisen al anfitrión.",
       "El 15 de enero es la fiesta del Cristo Negro de Esquipulas: puede haber más gente en las fronteras el jueves."
     ],
     eat: "Almuercen antes de salir. En la noche, cenen en el hospedaje: lleven algo o pidan a domicilio.",
@@ -199,11 +202,13 @@ const DAYS = [
     date: "2027-01-15", dow: "Vie", title: "Recoger a Ariel y al lago",
     places: ["panajachel"],
     road: { label: "Desde Sololá · CA-1", dir: "in" },
+    alt: "¿Y si la fiesta es el viernes? Es la noche de reggaetón de Tipzy Goat. Tendrían que pasar el Rostro Maya y San Juan al domingo, y Casa del Mundo al sábado, sin madrugar. Lo malo: Ariel y Jaime llegarían a la fiesta desvelados.",
     ask: "¿Dónde desayunamos de camino del aeropuerto La Aurora a Panajachel?",
     ojo: [
-      "Aeropuerto: no acepten ayuda con maletas ni taxis de la calle. Hay reportes de secuestros exprés que empiezan en un taxi parado en la calle.",
+      "Aeropuerto: no acepten ayuda con maletas ni taxis de la calle. Hay reportes de secuestros exprés que empiezan en un taxi parado en la calle. Ariel sale solo con Jaime, aunque alguien sepa su nombre.",
       "Carretera: no tomen Godínez–Patzún ni Cocales–San Lucas Tolimán, aunque Waze las sugiera. Son las que tienen más avisos de asaltos.",
-      "Calle Santander de noche y el muelle: carteristas. Celular y billetera adelante."
+      "Calle Santander de noche y el muelle: carteristas. Celular y billetera adelante.",
+      "Restaurantes para turistas: desconfíen si los jalan desde la acera, el menú está en dólares o cobran recargo por tarjeta."
     ],
     obras: [
       "Libramiento de Chimaltenango (km 61): reparaciones desde el 9 de diciembre. Si hay cola, la alterna es cruzar Chimaltenango por el centro, que también se llena. Hora pico: 7 a 9 am.",
@@ -230,8 +235,8 @@ const DAYS = [
     alt: "¿Y si bailamos en San Pedro? Desde Panajachel es difícil: la última lancha pública de regreso sale cerca de las 5 pm. De noche solo queda una privada, que pasa de Q700, y no la recomendamos. Solo conviene si duermen esa noche en San Pedro. Ya estarían al lado, en San Juan: van en tuk-tuk, hacen la siesta allá y vuelven el domingo en lancha, de día. Habría que pagar 3 cuartos más.",
     ojo: [
       "Rostro Maya: es de los puntos con más reportes de asaltos, sobre todo antes de amanecer. Solo con tour y guía con gafete.",
-      "Lanchas: la tarifa es Q25, pero a turistas les piden hasta Q50. Pregunten antes de subir y no crean lo de «es la última».",
-      "Fiesta: no dejen bebidas solas ni acepten invitaciones a fiestas privadas de desconocidos."
+      "Lanchas: la tarifa es Q25, pero a turistas les piden hasta Q50. Pregunten el precio antes de subir, paguen al llegar y solo ese trayecto. No crean lo de «es la última».",
+      "Fiesta: no dejen bebidas solas ni acepten invitaciones a fiestas privadas de desconocidos. Si ven una pelea o algo raro, salgan los seis juntos."
     ],
     eat: "Desayuno en San Juan: no encontramos un lugar con datos confiables, pidan sugerencia al guía. Almuerzo y cena, en Panajachel.",
     ev: [
@@ -243,7 +248,7 @@ const DAYS = [
       ["12:30 pm", "Almuerzo en Panajachel", "Algo cerca de la casa, para llegar pronto a la siesta.", []],
       ["1:30–5:30 pm", "Siesta larga", "Se levantaron a las 3:30 am. Sin esta siesta, la fiesta no rinde.", ["rest"]],
       ["7:00 pm", "Cena y previa", "Cenen bien antes de tomar.", []],
-      ["9:00 pm", "Salir a bailar en Panajachel", "Empiecen en Tipzy Goat: sábado de DJ desde las 8 pm, happy hour hasta las 10 y cierra a la 1 am. Otras: El Aleph, Lena's Atlantis o Pana Rock Café.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha de noche."],
+      ["9:00 pm", "Salir a bailar en Panajachel", "Para reggaetón, primero Lena's Atlantis. Tipzy Goat tiene happy hour hasta las 10, pero su noche de reggaetón es el viernes: escríbanles esa semana para saber qué ponen el sábado. Otra opción: El Aleph.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha de noche."],
       ["1:00 am", "A dormir, sin alarma", "El domingo no hay nada antes de las 10 am.", ["rest"]]
     ]
   },
@@ -252,7 +257,7 @@ const DAYS = [
     places: ["panajachel", "jaibalito", "panajachel"],
     ask: "¿La Casa del Mundo recibe visitas de día y cuánto cuesta?",
     ojo: [
-      "Muelle: hay carteristas y cobran de más a turistas. Lleven billetes de Q5, Q10 y Q20 para pagar exacto.",
+      "Muelle: hay carteristas y cobran de más a turistas. Lleven billetes de Q5, Q10 y Q20 para pagar exacto, al llegar y no al subir.",
       "No caminen entre pueblos por la orilla del lago: esos senderos tienen avisos de asaltos. Siempre en lancha.",
       "Compras en Calle Santander: pregunten el precio antes y paguen en efectivo."
     ],
@@ -321,7 +326,7 @@ const MOODS = [
   { id: "fiesta", name: "Fiesta", plans: [
     { t: "Brindis de bienvenida en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 15: "En la noche, cortito: el sábado salen a las 4 am al Rostro Maya." } },
     { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 16: "En la noche, antes de salir a bailar." } },
-    { t: "Bailar en Panajachel", n: "Tipzy Goat (DJ los sábados), El Aleph, Lena's Atlantis o Pana Rock Café.", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 16: "En la noche. Es la noche de fiesta del viaje." } },
+    { t: "Bailar en Panajachel", n: "Reggaetón: Lena's Atlantis, Tipzy Goat (pregunten qué ponen el sábado) o El Aleph.", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 16: "En la noche. Es la noche de fiesta del viaje." } },
     { t: "Bailar en San Pedro, durmiendo allá", n: "Más ambiente que Panajachel, pero hay que pagar cuartos esa noche.", safe: "No vuelvan en lancha de noche. Lleven DUI original.", on: { 16: "Solo si duermen en San Pedro. De San Juan se van directo para allá." } },
     { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel y Jaime manejan el lunes: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 9 am." } }
   ] },
@@ -428,6 +433,10 @@ const FOOD = [
   { name: "Sky Café", town: "Panajachel", what: "Café en azotea con vista al volcán", try: null, price: "$$", note: "Va bien para desayunar.", on: { 17: "Desayuno tarde", 18: "Desayuno" } },
   { name: "Crossroads Café", town: "Panajachel", what: "Café de especialidad, brunch", try: "el burrito de desayuno o el bowl de açaí. En reseñas también alaban el pastel de zanahoria.", price: "$", note: "Cerrado los domingos; lunes a sábado, 9 am–6 pm (Google Maps, oct 2026).", on: { 16: "Café de la tarde" } },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar, música en vivo", try: "la pizza (es grande, para compartir) o los ravioles.", price: "$$", note: "Todos los días, mediodía a medianoche (Google Maps, oct 2026).", on: { 16: "Cena, antes de bailar" } },
+  { name: "Carnívoros Pana", town: "Panajachel · cerca de Calle Rancho Grande", what: "Carnes a la parrilla, negocio familiar", try: "un corte de carne; viene con papa al horno, pan con ajo y ensalada.", price: "$$", note: "Entradas desde Q40 y carnes desde Q90 (TikTok, oct 2026). Viernes y sábado, cena de 6 a 9 pm según una guía: confirmen.", on: { 15: "Cena", 16: "Cena, antes de bailar" } },
+  { name: "7 Caldos", town: "Panajachel · Calle Monte Rey", what: "Caldos y comida guatemalteca", try: "el pepián, que es lo más elogiado en reseñas. Los caldos tienen opiniones divididas.", price: "$$", note: "Recomendado en TikTok (feb 2026). Abre a las 8 am; cierra a las 9 pm, y a las 10 pm viernes y sábado (Apple Maps).", on: { 15: "Cena", 16: "Almuerzo" } },
+  { name: "Humaya", town: "Panajachel · dentro de Casa Cakchiquel", what: "Cocina guatemalteca creativa", try: "la Fiesta Crocante y el tiramisú de mole.", price: "$$$", note: "Recomendado en TikTok (jun 2026). De 12 a 9 pm, cierra los lunes (Apple Maps).", on: { 17: "Cena especial" } },
+  { name: "Hotel Jardines del Lago", town: "Panajachel · orilla del lago", what: "Desayuno con vista al lago", try: null, price: null, note: "Recomendado en TikTok (ago 2026) por la vista. Confirmen que reciben a quienes no se hospedan.", on: { 17: "Desayuno tarde", 18: "Desayuno" } },
   { name: "Hotel Atitlán (restaurante)", town: "Panajachel · extremo norte", what: "Cena elegante junto al lago", try: null, price: "$$$", note: "Si quieren una noche especial. Tiene brunch de fin de semana (OpenTable).", on: { 17: "Cena especial" } }
 ];
 const PRICE_LEVELS = { "$": "Económico", "$$": "Gama media", "$$$": "Alta gama" };
@@ -468,13 +477,12 @@ const PARTY_INFO = {
 
 /* Fiesta. Fuentes: TikTok y web de Tipzy Goat (27 dic 2026), Google Maps, SalsaVida. Sócrates y Chapiteau se quitaron: sin publicaciones recientes en TikTok. Horarios cambian: confirmar. */
 const PARTY = [
-  { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Nuestra primera opción para el sábado: noche de DJ desde las 8 pm; el viernes es de reggaetón. Abre hasta la 1 am. Happy hour de 6 a 10 pm. Activo en TikTok (nov 2026)." },
-  { name: "El Aleph", town: "Panajachel · zona viva", what: "Discoteca con DJ y mezclas en vivo", cover: null, note: "Sigue activa: el 24 dic 2026 anunció en TikTok su fiesta de fin de año. Horario de enero: Dato no disponible." },
-  { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y fiesta de noche, con cocteles", cover: null, note: "Activo en TikTok (nov 2026). Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am, pero los horarios no coinciden: confirmen." },
-  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Martes a domingo hasta la 1 am (Google Maps, oct 2026). Anunció banda en TikTok en nov 2026. Una reseña se queja del consumo mínimo por mesa." },
-  { name: "Azul Rosa", town: "Panajachel · Calle del Embarcadero", what: "Club de música electrónica junto al lago", cover: null, note: "Solo si les gusta el techno o el house. En TikTok dice que abre de miércoles a domingo (2026); la hora de cierre no coincide entre fuentes." },
+  { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y discoteca de noche, con DJ", cover: null, note: "Nuestra primera opción para el sábado: un DJ publicó ahí un video de mayo de 2026 con las etiquetas perreo y reguetón antiguo. Pregunten qué ponen ese sábado. Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am: confirmen." },
+  { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Su noche de reggaetón es el viernes. El sábado hay DJ invitado desde las 8 pm y puede ser techno, como en nov 2025: pregúntenles antes. Abre hasta la 1 am, con happy hour de 6 a 10 pm." },
+  { name: "El Aleph", town: "Panajachel · zona viva", what: "Discoteca con DJ y mezclas en vivo", cover: null, note: "Sigue activa: el 24 dic 2026 anunció en TikTok su fiesta de fin de año. Tipo de música y horario de enero: Dato no disponible." },
+  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Hay videos de fiestas de oct 2026. Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar y música en vivo el fin de semana", cover: null, note: "Abre hasta medianoche (Google Maps, oct 2026). Bueno para empezar la noche." },
-  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Hay videos de fiestas de oct 2026. Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." }
+  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Es de rock, no de reggaetón. Martes a domingo hasta la 1 am (Google Maps, oct 2026). Anunció banda en TikTok en nov 2026. Una reseña se queja del consumo mínimo por mesa." }
 ];
 
 /* Precios útiles (por persona). Fuentes y fechas en note. */
@@ -510,7 +518,7 @@ const LOOKS = [
 /* Seguridad. Fuente: livinginguatemala.com (dic 2026) con avisos de EE. UU., Reino Unido y Canadá. */
 const SAFETY = [
   "Dormir las 3 noches en el mismo lugar, en Panajachel o cerca: menos maletas en el carro y menos carretera.",
-  "Ciudad de Guatemala: solo el aeropuerto (zona 13). No paseen ni se detengan en otras zonas.",
+  "Ciudad de Guatemala: solo el aeropuerto (zona 13). No paseen, no salgan de noche ni se detengan en otras zonas. Hay una alerta de la Embajada de EE. UU. (5 dic 2026) por posibles ataques en bares de las zonas 4, 9, 10 y 16. No menciona Panajachel. Revísenla antes de salir.",
   "Salir a bailar solo en Panajachel, cerca de la casa, y volver los seis juntos. Nada de lancha ni carretera de noche.",
   "Camioneta: nada a la vista dentro, y parquear en lugar cerrado o vigilado.",
   "Moverse en lancha entre pueblos y llegar a todo antes de que oscurezca.",
@@ -561,6 +569,15 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["Revista E&N: alerta por posibles ataques a bares en la capital (7 dic 2026)", "https://www.revistaeyn.com/centroamericaymundo/ciudad-de-guatemala-refuerza-seguridad-tras-alerta-por-posibles-ataques-a-bares-y-discotecas-KM32857418"],
+  ["TikTok: estafas en las lanchas del lago (ene 2026)", "https://www.tiktok.com/@ceviajes/video/7596129646463241483"],
+  ["TikTok: papeles para entrar en carro a Guatemala (sep 2026)", "https://www.tiktok.com/@mamaderuta1/video/7681476798391012616"],
+  ["TikTok: de El Salvador a Guatemala en carro (dic 2026)", "https://www.tiktok.com/@zelditaa/video/7720845358808550708"],
+  ["TikTok: reguetón en Atlantis, Panajachel (may 2026)", "https://www.tiktok.com/@djruflexgt/video/7643982734330793237"],
+  ["TikTok: Carnívoros Pana (oct 2026)", "https://www.tiktok.com/@pimela.cute/video/7696613608696089877"],
+  ["TikTok: Humaya (jun 2026)", "https://www.tiktok.com/@pimela.cute/video/7648809049110367496"],
+  ["TikTok: 7 Caldos (feb 2026)", "https://www.tiktok.com/@roamingbee_/video/7610229486306479391"],
+  ["TikTok: desayuno en Hotel Jardines del Lago (ago 2026)", "https://www.tiktok.com/@benaventurasgt/video/7670538208035441940"],
   ["Tipzy Goat: bebidas y eventos (27 dic 2026)", "https://tipzygoat.com/daily-events/"],
   ["TikTok: Tipzy Goat", "https://www.tiktok.com/@tipzygoat"],
   ["TikTok: El Aleph (24 dic 2026)", "https://www.tiktok.com/@elaleph.panajache"],
