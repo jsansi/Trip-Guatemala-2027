@@ -48,7 +48,7 @@ const PENDING = [
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: true, sec: "frontera" },
   { t: "Jueves 14: Jenny y Milton salen de Chalatenango a las 12:00 del mediodía; a las 2:00 pm salen los cinco de Santa Tecla", done: true, sec: "grupo" },
   { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
-  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para recoger a Ariel a las 5:50 am", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
+  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para que Jaime recoja a Ariel a las 5:50 am y regresen a descansar", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
   { t: "¿Bailamos en Panajachel o en San Pedro? San Pedro solo conviene si duermen allá el sábado", done: false, go: "#s-planes", cta: "Votar", sec: "grupo" },
   { t: "Antigua: no van. Del aeropuerto, directo al lago", done: true, sec: "grupo" },
@@ -60,13 +60,14 @@ const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y ent
 
 /* Hospedaje: lo que buscamos y opciones para votar.
    stay = "jue" (jueves 14, 1 noche cerca de La Aurora) o "lago" (15–18 ene, 3 noches).
+   io = horas de entrada (in) y salida (out) del anuncio, vistas el 27 dic 2026.
    air = tiempo en carro hasta la terminal de La Aurora, sin tráfico (OSRM con la ubicación aproximada del anuncio, 23 dic 2026).
    total = precio total que mostraba el sitio el 27 dic 2026 para nuestras fechas. per = total ÷ 3 cuartos. */
 const LODGING = {
   status: "Aún sin reservar. Son dos reservas distintas: voten en las dos.",
   checked: "Precios y disponibilidad vistos en Airbnb y Booking el 27 dic 2026 (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
   stays: {
-    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Es solo una parada para recoger a Ariel a las 5:50 am: que sea barato, con parqueo y cerca. Van a llegar de noche: confirmen la hora de entrada antes de reservar. Los tiempos al aeropuerto son en carro y sin tráfico, con la ubicación aproximada de cada anuncio." },
+    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Jaime recoge a Ariel a las 5:50 am y vuelven a descansar hasta el check-out: pregunten si aceptan que llegue ella, la sexta. Van a llegar de noche: confirmen la hora de entrada antes de reservar. Los tiempos al aeropuerto son en carro y sin tráfico, con la ubicación aproximada de cada anuncio." },
     lago: { tab: "15 al 18", place: "Lago", title: "Tres noches en el lago", sub: "Del viernes 15 al lunes 18, los 6. Presupuesto: hasta unos $300 por pareja en total; más caro, solo si vale la pena." }
   },
   wants: [
@@ -79,82 +80,82 @@ const LODGING = {
     "Cancelación gratuita, por si cambia algo."
   ],
   options: [
-    { id: "zona-12", stay: "jue", air: { min: 11, km: 6.3 }, name: "Apartamento acogedor en zona 12", town: "Ciudad de Guatemala · zona 12", site: "Airbnb",
+    { id: "zona-12", io: { in: "3 a 10 pm", out: "12 pm" }, stay: "jue", air: { min: 11, km: 6.3 }, name: "Apartamento acogedor en zona 12", town: "Ciudad de Guatemala · zona 12", site: "Airbnb",
       total: 56, per: 19, avail: "si", rating: "4.97 · 346 reseñas",
       url: "https://www.airbnb.com/rooms/50655286",
       pros: ["La más barata y con muchas reseñas muy buenas.", "3 cuartos: king, matrimonial y uno con 2 individuales.", "Parqueo techado gratis.", "El personal del edificio entrega el apartamento: no dependen del anfitrión.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
-      cons: ["Una de las parejas duerme en cama matrimonial, más pequeña que una queen.", "Máximo 5 personas: justo los que duermen el jueves."] },
-    { id: "luna", stay: "jue", air: { min: 5, km: 2.5 }, name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
+      cons: ["Máximo 5 personas: con Ariel el viernes serían 6. Pregunten antes si la aceptan.", "Una de las parejas duerme en cama matrimonial, más pequeña que una queen."] },
+    { id: "luna", io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 5, km: 2.5 }, name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
       total: 72, per: 24, avail: "si", rating: "4.88 · 130 reseñas",
       url: "https://www.airbnb.com/rooms/1529058886521605891",
       pros: ["La más barata con cama grande en los 3 cuartos: queen, queen y king.", "Parqueo en el edificio.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión; cancelación gratis antes del 9 ene."],
       cons: ["Zona exacta: Dato no disponible. Revisen el mapa antes de reservar."] },
-    { id: "booking-aurora", stay: "jue", air: { min: 4, km: 1.5 }, name: "Apartamento Aeropuerto La Aurora", town: "Ciudad de Guatemala · zona 13", site: "Booking",
+    { id: "booking-aurora", io: { in: "3 a 7 pm", out: "11 am" }, stay: "jue", air: { min: 4, km: 1.5 }, name: "Apartamento Aeropuerto La Aurora", town: "Ciudad de Guatemala · zona 13", site: "Booking",
       total: 79, per: 40, avail: "si", rating: "9.2 en Booking · 95 reseñas",
       url: "https://www.booking.com/hotel/gt/apartamento-aeropuerto-la-aurora-guatemala.es.html",
       pros: ["El más cerca del aeropuerto.", "4 camas queen y un sofá cama, 2 baños.", "Parqueo privado gratis.", "Se paga al llegar; cancelación gratis antes del 13 ene.", "El precio ya incluye impuestos ($65 + $14)."],
-      cons: ["Solo 2 cuartos: alguien comparte cuarto o usa el sofá cama.", "Hora límite para llegar de noche: Dato no disponible. Avisen al anfitrión."] },
-    { id: "confort-z13", stay: "jue", air: { min: 5, km: 2.4 }, name: "Apartamento a 5 min del aeropuerto", town: "Ciudad de Guatemala", site: "Airbnb",
+      cons: ["Reciben solo hasta las 7 pm y ustedes llegan entre 7 y 8: no reserven sin que confirmen que los esperan.", "Solo 2 cuartos: alguien comparte cuarto o usa el sofá cama."] },
+    { id: "confort-z13", io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 5, km: 2.4 }, name: "Apartamento a 5 min del aeropuerto", town: "Ciudad de Guatemala", site: "Airbnb",
       total: 80, per: 27, avail: "si", rating: "4.98 · 209 reseñas",
       url: "https://www.airbnb.com/rooms/1498256991580791363",
       pros: ["Muy cerca del aeropuerto y con reseñas casi perfectas.", "3 cuartos: queen, matrimonial y matrimonial. También sofá cama.", "2 parqueos en el sótano del edificio y cámaras exteriores.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Dos camas son matrimoniales, más pequeñas que una queen.", "El edificio pide datos de los huéspedes antes de llegar."] },
-    { id: "pamplona-z13", stay: "jue", air: { min: 5, km: 2.3 }, name: "Apartamento en Torre Pamplona", town: "Ciudad de Guatemala · zona 13", site: "Airbnb",
+    { id: "pamplona-z13", io: { in: "3 pm a 12 am", out: "11 am" }, stay: "jue", air: { min: 5, km: 2.3 }, name: "Apartamento en Torre Pamplona", town: "Ciudad de Guatemala · zona 13", site: "Airbnb",
       total: 82, per: 27, avail: "si", rating: "4.93 · 175 reseñas",
       url: "https://www.airbnb.com/rooms/1521236537003235060",
       pros: ["En la misma zona del aeropuerto.", "3 cuartos, 3 camas y 2 baños.", "2 parqueos privados y cámaras exteriores.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión."],
       cons: ["Tamaño de las camas: Dato no disponible. Pregunten antes de reservar.", "Cancelación gratis solo antes del 9 ene."] },
-    { id: "obelisco", stay: "jue", air: { min: 8, km: 4.5 }, name: "Apartamento cerca del Obelisco", town: "Ciudad de Guatemala · cerca del Obelisco", site: "Airbnb",
+    { id: "obelisco", io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 8, km: 4.5 }, name: "Apartamento cerca del Obelisco", town: "Ciudad de Guatemala · cerca del Obelisco", site: "Airbnb",
       total: 89, per: 30, avail: "si", rating: "4.86 · 587 reseñas",
       url: "https://www.airbnb.com/rooms/52238812",
       pros: ["El que tiene más reseñas: muchos lo usan para ir al aeropuerto.", "3 cuartos: king, matrimonial y matrimonial. 2 baños.", "2 parqueos gratis en el edificio.", "Llegada autónoma con teclado: sirve si llegan de noche.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Dos camas son matrimoniales, más pequeñas que una queen."] },
-    { id: "aero-z14", stay: "jue", air: { min: 9, km: 5.9 }, name: "Apartamento amplio cerca del aeropuerto", town: "Ciudad de Guatemala · zona 14", site: "Airbnb",
+    { id: "aero-z14", io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 9, km: 5.9 }, name: "Apartamento amplio cerca del aeropuerto", town: "Ciudad de Guatemala · zona 14", site: "Airbnb",
       total: 96, per: 32, avail: "si", rating: "4.74 · 97 reseñas",
       url: "https://www.airbnb.com/rooms/1535926065949596380",
       pros: ["3 cuartos con cama queen.", "Zona 14, cerca del aeropuerto.", "Parqueo en el edificio.", "Llegada autónoma; cancelación gratuita."],
       cons: ["Calificación un poco más baja que las otras."] },
-    { id: "terraza-imperial", stay: "jue", air: { min: 8, km: 4.5 }, name: "Suites Terraza Imperial (hotel)", town: "Ciudad de Guatemala", site: "Booking",
+    { id: "terraza-imperial", io: { in: "3 a 10 pm", out: "1 pm" }, stay: "jue", air: { min: 8, km: 4.5 }, name: "Suites Terraza Imperial (hotel)", town: "Ciudad de Guatemala", site: "Booking",
       total: 251, per: 84, avail: "si", rating: "9.0 en Booking",
       url: "https://www.booking.com/hotel/gt/suites-terraza-imperial.es.html",
       pros: ["Hotel: 3 habitaciones, cada una con cama extragrande.", "Parqueo privado gratis.", "Cancelación gratis antes del 9 ene.", "El precio ya incluye impuestos ($206 + $45)."],
-      cons: ["Más del doble que los apartamentos.", "Sin desayuno (de todos modos salen antes de las 5:30 am)."] },
-    { id: "posada-volcanes", stay: "lago", name: "Posada de los Volcanes (hotel)", town: "Panajachel · a 1.1 km del centro", site: "Booking",
+      cons: ["Más del doble que los apartamentos.", "Sin desayuno."] },
+    { id: "posada-volcanes", io: { in: "2 a 11:30 pm", out: "1 pm" }, stay: "lago", name: "Posada de los Volcanes (hotel)", town: "Panajachel · a 1.1 km del centro", site: "Booking",
       total: 613, per: 204, avail: "si", rating: "8.7 en Booking · 167 reseñas",
       url: "https://www.booking.com/hotel/gt/posada-de-los-volcanes.es.html",
       pros: ["La más barata que cumple las camas: 3 habitaciones con cama queen y baño privado.", "Parqueo gratis.", "Desayuno por $5.", "El precio ya incluye impuestos ($502 + $111)."],
       cons: ["Esa tarifa no es reembolsable: si cambia algo, se pierde el dinero.", "Sin piscina, cocina ni sala propia: es hotel."] },
-    { id: "casa-santander", stay: "lago", name: "Casa a una cuadra de la Calle Santander", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+    { id: "casa-santander", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Casa a una cuadra de la Calle Santander", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
       total: 774, per: 258, avail: "si", rating: "4.68 · 336 reseñas",
       url: "https://www.airbnb.com/rooms/504208747559095364",
       pros: ["La casa más barata que cumple las camas: queen, queen y king.", "Parqueo dentro de la propiedad.", "A una cuadra de la Calle Santander: se camina a todo, también de noche."],
       cons: ["Sin piscina ni jacuzzi.", "Es casa adosada y está en zona movida: puede haber ruido. Lean las reseñas.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
-    { id: "perla-maya", stay: "lago", name: "Perla Maya Hotel (con piscina)", town: "Panajachel · a 1.1 km del centro", site: "Booking",
+    { id: "perla-maya", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Perla Maya Hotel (con piscina)", town: "Panajachel · a 1.1 km del centro", site: "Booking",
       total: 804, per: 268, avail: "si", rating: "8.0 en Booking · 392 reseñas",
       url: "https://www.booking.com/hotel/gt/perla-maya-panajachel.es.html",
       pros: ["Piscina y dentro del presupuesto.", "3 habitaciones, cada una con cama queen (una tiene además una individual).", "Desayuno incluido.", "Parqueo privado gratis.", "Cancelación gratis antes del 12 ene.", "El precio ya incluye impuestos ($659 + $145)."],
       cons: ["Es hotel: sin cocina ni sala propia para estar los seis.", "Calificación más baja que las casas."] },
-    { id: "villa-serena-4", stay: "lago", name: "Villa Serena 4", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+    { id: "villa-serena-4", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Villa Serena 4", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
       total: 893, per: 298, avail: "si", rating: "4.89 · 143 reseñas",
       url: "https://www.airbnb.com/rooms/1017883343358089569",
       pros: ["Cumple las camas: king, queen y un cuarto con 2 queen.", "Parqueo dentro de la propiedad y cámaras exteriores.", "Jardín y barbacoa.", "Dentro del presupuesto."],
       cons: ["Sin piscina. Jacuzzi inflable por $50 extra, si está disponible: preguntar antes.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
-    { id: "villa-serena-1", stay: "lago", name: "Villa Serena 1", town: "A 5 min a pie del lago · Airbnb la ubica en Santa Catarina Palopó", site: "Airbnb",
+    { id: "villa-serena-1", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Villa Serena 1", town: "A 5 min a pie del lago · Airbnb la ubica en Santa Catarina Palopó", site: "Airbnb",
       total: 893, per: 298, avail: "si", rating: "4.85 · 101 reseñas",
       url: "https://www.airbnb.com/rooms/1062289513425008322",
       pros: ["4 cuartos: uno king y tres queen (sobra uno).", "Dentro del presupuesto.", "2 parqueos dentro de la propiedad.", "Jardín y barbacoa. Superanfitrión."],
       cons: ["Sin piscina. Jacuzzi inflable por $50 extra, si está disponible: preguntar antes.", "Pregunten la ubicación exacta: sus otras villas están en Panajachel.", "Un huésped cuenta que los carros se bloquean en el parqueo: avisen que el lunes salen a las 9 am.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
-    { id: "san-pedro-lago", stay: "lago", name: "Casa frente al lago en San Pedro", town: "San Pedro La Laguna · al otro lado del lago", site: "Airbnb",
+    { id: "san-pedro-lago", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Casa frente al lago en San Pedro", town: "San Pedro La Laguna · al otro lado del lago", site: "Airbnb",
       total: 929, per: 310, avail: "si", rating: "4.78 · 130 reseñas",
       url: "https://www.airbnb.com/rooms/1147064426136921107",
       pros: ["4 cuartos: tres king y uno con 2 queen.", "Frente al lago, con aire acondicionado y azotea con billar.", "Superanfitrión."],
       cons: ["El plan está armado en Panajachel (JetSki, salir a bailar, lanchas): desde San Pedro se va en lancha y no se regresa de noche.", "Parqueo: Dato no disponible.", "Un poco arriba del presupuesto."] },
-    { id: "oasis-pana", stay: "lago", name: "Oasis frente al lago (con piscina)", town: "Panajachel · frente al lago", site: "Airbnb",
+    { id: "oasis-pana", io: { in: "3 a 9 pm", out: "11 am" }, stay: "lago", name: "Oasis frente al lago (con piscina)", town: "Panajachel · frente al lago", site: "Airbnb",
       total: 1340, per: 447, avail: "si", rating: "4.88 · 125 reseñas",
       url: "https://www.airbnb.com/rooms/31878193",
       pros: ["Piscina privada al aire libre (con horario).", "Cumple las camas: 3 cuartos con cama queen (más una individual cada uno) y un cuarto extra con 2 individuales.", "Parqueo gratis dentro de la propiedad.", "En Panajachel, cerca de las lanchas."],
       cons: ["Unos $147 por pareja arriba del presupuesto.", "La piscina tiene horario: preguntar cuál.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
-    { id: "villa-sap", stay: "lago", name: "Villa con vista al lago (con piscina)", town: "San Antonio Palopó · a unos 20 min en carro de Panajachel", site: "Airbnb",
+    { id: "villa-sap", io: { in: "11 am a 7 pm", out: "3 pm" }, stay: "lago", name: "Villa con vista al lago (con piscina)", town: "San Antonio Palopó · a unos 20 min en carro de Panajachel", site: "Airbnb",
       total: 1443, per: 481, avail: "si", rating: "4.79 · 269 reseñas",
       url: "https://www.airbnb.com/rooms/22261883",
       pros: ["Piscina privada.", "6 cuartos, cuatro con queen o king: sobra espacio.", "Parqueo gratis dentro de la propiedad.", "Superanfitrión."],
@@ -209,12 +210,15 @@ const DAYS = [
       "Los Encuentros (km 125–129): hubo bloqueos el 31 de agosto y el 10 de diciembre. No hay alterna segura: si está cerrado, esperen en un restaurante de Tecpán.",
       "Antes de salir, revisen @ProvialOficial en X."
     ],
-    eat: "Desayuno en Tecpán, almuerzo al llegar y cena temprana cerca de la casa.",
+    eat: "Desayuno en el hospedaje, almuerzo en Tecpán y cena temprana cerca de la casa.",
     ev: [
-      ["5:50 am", "Ariel aterriza en La Aurora (Avianca AV655)", "Sale de Washington D.C. a las 2:30 am, vuelo directo de 4 h 20 min. Estar en el aeropuerto antes de que aterrice; después pasa migración y recoge maletas.", [], "Espérenla en el área de llegadas o en el parqueo oficial. Solo el aeropuerto (zona 13): no paseen por Ciudad de Guatemala."],
-      ["~7:00 am", "Salida al lago, con desayuno en Tecpán", "Panamericana (CA-1) → Tecpán → Los Encuentros → Sololá → Panajachel. Son 3 a 4 h, más la parada.", ["warn"], "Paren solo en restaurantes con parqueo vigilado. La bajada de Sololá es empinada: marcha baja."],
-      ["Mediodía", "Llegar a Panajachel y almorzar", "Pregunten al anfitrión si pueden entrar antes. Si no, dejen las maletas y almuercen cerca.", ["tbd"], "No dejen maletas a la vista en la camioneta."],
-      ["2:00–5:00 pm", "Siesta", "Durmieron poco el jueves y el sábado madrugan. Es la siesta más importante del viaje.", ["rest"]],
+      ["5:15 am", "Jaime sale solo al aeropuerto", "Los demás siguen durmiendo. El vuelo de Ariel (Avianca AV655) aterriza a las 5:50 am; después pasa migración y recoge maletas.", [], "A esa hora está oscuro: directo, con seguros puestos y Waze. Entren al parqueo oficial del aeropuerto, no esperen en la calle."],
+      ["~7:00 am", "Jaime y Ariel regresan al hospedaje", "La hora depende de migración y maletas. Descansan un rato: los dos vienen desvelados.", ["rest"], "Avisen antes al anfitrión que llega una sexta persona. Directo, sin paradas en la ciudad."],
+      ["9:00 am", "Desayuno en el hospedaje y maletas", "Compren algo el jueves antes de salir o pidan a domicilio.", []],
+      ["10:00 am", "Check-out y salida al lago", "Casi todas las opciones piden salir antes de las 11 am. Panamericana (CA-1) → Tecpán → Los Encuentros → Sololá → Panajachel: 3 a 4 h, ya sin la hora pico de Chimaltenango.", ["warn"], "Que empiece manejando Angel, para que Jaime descanse."],
+      ["~12:00 pm", "Almuerzo en Tecpán", "Unos 45 min.", [], "Restaurante con parqueo vigilado. No dejen maletas a la vista."],
+      ["~3:00 pm", "Check-in en Panajachel", "Casi todas las opciones del lago reciben desde las 3 pm. Si llegan antes, pregunten si pueden dejar las maletas.", ["tbd"], "La bajada de Sololá es empinada: marcha baja."],
+      ["3:15–5:00 pm", "Siesta", "Durmieron poco el jueves y el sábado madrugan.", ["rest"]],
       ["5:15 pm", "Atardecer y cena temprana", "Muelle de Panajachel y cena cerca de la casa.", [], "Ir y volver en grupo por calles iluminadas."],
       ["8:30 pm", "A dormir", "El sábado los recogen a las 4 am: así duermen unas 7 horas.", ["rest"]]
     ]
@@ -299,9 +303,9 @@ const DAYS = [
    Un ánimo sin planes ese día no se muestra. safe = nota de seguridad para ese plan */
 const MOODS = [
   { id: "tranqui", name: "Tranquilos", plans: [
-    { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: el viernes hay que estar en el aeropuerto antes de las 5:50 am.", 15: "8:30 pm: el sábado los recogen a las 4 am.", 17: "9:30 pm: el lunes es día de carretera." } },
+    { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: Jaime sale al aeropuerto a las 5:15 am y todos viajan al lago a las 10.", 15: "8:30 pm: el sábado los recogen a las 4 am.", 17: "9:30 pm: el lunes es día de carretera." } },
     { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 16: "En la mañana, si deciden no ir al Rostro Maya.", 17: "10:00 am, después de la fiesta. Es el plan del día." } },
-    { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "2:00 a 5:00 pm. Es el plan del día.", 16: "1:30 a 5:30 pm, antes de la fiesta. Es el plan del día.", 17: "3:00 a 5:30 pm, y dejan las maletas hechas." } },
+    { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "3:15 a 5:00 pm. Es el plan del día.", 16: "1:30 a 5:30 pm, antes de la fiesta. Es el plan del día.", 17: "3:00 a 5:30 pm, y dejan las maletas hechas." } },
     { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Tips › Precios útiles.", on: { 15: "Después de la siesta, antes de cenar.", 16: "5:30 pm, después de la siesta.", 17: "En la tarde: última oportunidad para los recuerdos." } },
     { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie. En enero oscurece cerca de las 6 pm.", safe: "Volver a la casa apenas oscurezca, en grupo.", on: { 15: "Antes de las 6 pm, si ya llegaron.", 16: "Antes de las 6 pm, después de la siesta.", 17: "Antes de las 6 pm, para despedirse del lago." } }
   ] },
@@ -331,16 +335,16 @@ const MOODS = [
   { id: "comida", name: "Con hambre", plans: [
     { t: "Almorzar antes de salir", n: "Así no hay que parar en la carretera.", on: { 14: "Antes de las 2:00 pm: Jenny y Milton en Chalatenango, los demás en Santa Tecla." } },
     { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, al llegar (7:00–8:00 pm)." } },
-    { t: "Desayuno en la carretera", n: "Restaurante Chichoy, en Tecpán (km 78).", safe: "Restaurantes con parqueo vigilado sobre la CA-1.", on: { 15: "En la mañana, después de recoger a Ariel." } },
+    { t: "Desayuno en el hospedaje", n: "Algo sencillo, comprado el jueves o a domicilio.", on: { 15: "9:00 am, antes del check-out." } },
     { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en abajo, en «Dónde comer».", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
     { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: abajo, en «Dónde comer».", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
     { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Tips › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
     { t: "Desayuno sin prisa antes de salir", n: "En la casa, para acabar lo que quede del súper, o en un café.", on: { 18: "7:30 am." } },
-    { t: "Almuerzo en el camino", n: "Restaurante Chichoy, en Tecpán (km 78).", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 18: "Cerca de las 11 am, antes de dejar a Ariel." } }
+    { t: "Almuerzo en el camino", n: "Restaurante Chichoy, en Tecpán (km 78).", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 15: "Cerca del mediodía, camino al lago.", 18: "Cerca de las 11 am, antes de dejar a Ariel." } }
   ] },
   { id: "frio", name: "Frío o lluvia", plans: [
     { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana.", on: { 16: "En la mañana, aunque cancelen el Rostro Maya por nubes." } },
-    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel.", on: { 15: "Al llegar, si todavía es hora de almuerzo.", 16: "Al mediodía, de vuelta de San Juan.", 17: "Al mediodía, si no salen en lancha." } },
+    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel.", on: { 15: "En la cena.", 16: "Al mediodía, de vuelta de San Juan.", 17: "Al mediodía, si no salen en lancha." } },
     { t: "Juegos y película en la casa", n: "Lleven cartas o un juego de mesa.", on: { 15: "En la noche.", 16: "En la tarde o en la noche, si no salen a bailar.", 17: "En la tarde o en la noche, con las maletas ya hechas." } }
   ] }
 ];
@@ -382,7 +386,7 @@ const PLACES = {
 const ROUTE = [
   { id: "santa-tecla", name: "1. Santa Tecla: punto de salida", note: "Jenny y Milton salen de Chalatenango a las 12:00 y llegan entre 1:30 y 2:00 pm (90 km). A las 2:00 pm salen los cinco en la Kia. De Santa Tecla a la frontera, por Ahuachapán: 106 km, cerca de 1 h 40 sin tráfico." },
   { id: "las-chinamas", name: "2. Frontera Las Chinamas–Valle Nuevo", note: "La ruta más corta en Guatemala: 121 km y 2 h 30 a la capital, contra 165 km y 3 h por San Cristóbal (tiempos oficiales de 2020, sin tráfico). Migración atiende 24 horas; la aduana salvadoreña, de 5 am a medianoche." },
-  { id: "aurora", name: "3. Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. El jueves duermen cerca. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 a las 2:00 pm, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
+  { id: "aurora", name: "3. Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. El jueves duermen cerca. Jaime va solo por Ariel el vie 15 a las 5:50 am (AV655) y vuelven al hospedaje y dejarla el lun 18 a las 2:00 pm, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
   { id: "lago", name: "4. Al lago", note: "Panamericana (CA-1): Chimaltenango → Los Encuentros → Sololá → Panajachel. A veces hay bloqueos en Los Encuentros (hubo uno el 10 dic 2026): revisen @ProvialOficial antes de salir." },
   { id: "regreso", name: "5. Regreso", note: "Lago → La Aurora → Valle Nuevo–Las Chinamas → Santa Tecla. Llegan cerca de las 8 pm. Jenny y Milton siguen esa misma noche a Chalatenango y llegan cerca de las 10 pm." },
   { id: "san-cristobal", name: "Plan B: frontera San Cristóbal", note: "Si hay cierre o mucho atraso en la CA-8. Es más larga: a La Hora le tomó unas 4 h y media en octubre de 2024, con la carretera en mal estado. La SAT no publica ahí permiso de turista para carros: confirmen antes." }
@@ -412,10 +416,10 @@ const BORDER = {
 
 /* Comida. on = { día: qué comida }: solo sale en esos días. try = qué pedir, según guías y reseñas (null = Dato no disponible). price = nivel ($, $$, $$$) según livinginguatemala.com (dic 2026). Sin precios de menú publicados. */
 const FOOD = [
-  { name: "Restaurante Chichoy", town: "Tecpán · km 78 de la Interamericana", what: "Comida guatemalteca, para parar en el camino", try: null, price: null, note: "Bien calificado en Tripadvisor. Horario: Dato no disponible, confirmen que abra temprano.", on: { 15: "Desayuno", 18: "Almuerzo temprano" } },
+  { name: "Restaurante Chichoy", town: "Tecpán · km 78 de la Interamericana", what: "Comida guatemalteca, para parar en el camino", try: null, price: null, note: "Bien calificado en Tripadvisor. Horario: Dato no disponible, confirmen antes de ir.", on: { 15: "Almuerzo", 18: "Almuerzo temprano" } },
   { name: "La Casa del Mundo", town: "Jaibalito · solo en lancha", what: "Restaurante del hotel, con vista al lago", try: null, price: null, note: "Confirmen que reciben visitas de día.", on: { 17: "Almuerzo" } },
-  { name: "Puestos del Mercado Municipal", town: "Panajachel", what: "Pepián, jocón, rellenitos", try: "pepián, jocón o hilachas, y rellenitos de postre.", price: "$", note: "Lo más auténtico y barato.", on: { 15: "Almuerzo" } },
-  { name: "La Cocina de Sara", town: "Panajachel", what: "Comida casera guatemalteca", try: "el pepián con pollo.", price: "$", note: "", on: { 15: "Almuerzo", 16: "Almuerzo" } },
+  { name: "Puestos del Mercado Municipal", town: "Panajachel", what: "Pepián, jocón, rellenitos", try: "pepián, jocón o hilachas, y rellenitos de postre.", price: "$", note: "Lo más auténtico y barato.", on: { 16: "Almuerzo" } },
+  { name: "La Cocina de Sara", town: "Panajachel", what: "Comida casera guatemalteca", try: "el pepián con pollo.", price: "$", note: "", on: { 16: "Almuerzo" } },
   { name: "Posada de Don Rodrigo", town: "Panajachel", what: "Pepián, kak'ik, comida típica", try: "el kak'ik o el pepián.", price: "$$", note: "Buena para probar platos típicos.", on: { 15: "Cena", 17: "Cena" } },
   { name: "El Patio", town: "Panajachel", what: "Guatemalteca e internacional, menú del día", try: "el pepián.", price: "$$", note: "Clásico de locales para pepián.", on: { 16: "Almuerzo" } },
   { name: "Guajimbo's", town: "Panajachel · Calle Santander", what: "Parrilla, carnes", try: "la parrillada, con pan de ajo y salsa de hongos (se cobra aparte).", price: "$$", note: "A veces con música en vivo.", on: { 16: "Cena, antes de bailar" } },
