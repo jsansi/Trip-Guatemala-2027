@@ -343,7 +343,7 @@ const MOODS = [
   ] },
   { id: "pueblos", name: "Pueblos y cultura", plans: [
     { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía.", on: { 17: "8:30 a 11:30 am, al bajar del Rostro Maya. Es el plan del día." } },
-    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana y con efectivo.", on: { 16: "A las 11 am, en lugar de Casa del Mundo." } },
+    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana, volver a la 1 pm y llevar efectivo.", on: { 16: "A las 10:45 am, en lugar de Casa del Mundo." } },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto.", safe: "Ir y volver de día; acuerden el precio antes: en diciembre a un turista le pidieron Q125 por el tuk-tuk.", on: { 16: "A las 11 am, en lugar de Casa del Mundo.", 17: "En la mañana, solo si no van al Rostro Maya ni a San Juan." } },
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía. En noviembre circuló el caso de una turista a la que dos vendedoras siguieron hasta la lancha pidiéndole dinero. Una fuente reporta protestas en julio de 2026: pregunten cómo está antes de ir.", on: { 16: "A las 11 am, en lugar de Casa del Mundo." } },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar del Rostro Maya y San Juan." } }
@@ -464,6 +464,13 @@ const DISHES = [
   ["Atol de elote", "Bebida caliente, dulce y espesa, de maíz tierno. Cae bien en las noches frías."],
   ["Café de Atitlán", "Se cultiva en las laderas del lago. En San Juan hay cooperativas que lo tuestan."],
   ["Pollo Campero", "Pollo frito de la cadena que nació en Guatemala. Para comparar con el de El Salvador."]
+];
+
+/* Los 3 pueblos que más le llaman la atención al grupo (27 dic 2026). day = estado en el itinerario */
+const TOP_TOWNS = [
+  { name: "San Juan La Laguna", day: "Domingo 17, de 8:30 a 11:30 am", what: "Murales, tejidos con tintes naturales, chocolate y café. Lancha pública desde Panajachel: Q25.", todo: "Escojan una o dos cosas: ver el tejido en una cooperativa, probar chocolate o caminar entre los murales.", safe: "Vuelvan antes del mediodía. Pregunten el precio antes de comprar." },
+  { name: "San Marcos La Laguna", day: "Por decidir: sábado 16, en lugar de La Casa del Mundo", what: "Cafés, callecitas a pie y ambiente relajado. Lancha pública desde Panajachel: Q25, 20–25 min.", todo: "Cerro Tzankujil: sendero corto y plataforma para tirarse al lago. Entrada de unos Q20–25, por confirmar.", safe: "Vuelvan a la 1 pm, antes del oleaje. Al lago, solo quien nade bien y sin alcohol." },
+  { name: "Panajachel", day: "Del viernes 15 al lunes 18: aquí dormimos", what: "Restaurantes, cajeros, tiendas y la salida de las lanchas. Se recorre a pie.", todo: "Compras en Calle Santander, atardecer a la orilla del lago y bailar el viernes.", safe: "Celular y billetera adelante en Calle Santander y en el muelle. De noche, los seis juntos." }
 ];
 
 /* Planes turísticos fuera del itinerario, en orden de recomendación.
