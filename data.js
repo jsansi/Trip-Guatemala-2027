@@ -41,7 +41,7 @@ const CARS = [
 const PENDING = [
   { t: "Ariel aterriza en La Aurora el viernes 15 a las 5:50 am", done: true, sec: "grupo" },
   { t: "Vuelo de Ariel: Avianca AV655 llega el vie 15 a las 5:50 am; regreso Avianca AV654 sale el lun 18 a las 8:00 pm", done: true, sec: "grupo" },
-  { t: "Lunes 18: salen del lago a las 9 am, dejan a Ariel a las 2 pm y llegan a Santa Tecla cerca de las 8 pm", done: true, sec: "grupo" },
+  { t: "Lunes 18: salen del lago a las 9 am, dejan a Ariel a las 2 pm y llegan a Santa Tecla cerca de las 8 pm. Jenny y Milton siguen a Chalatenango esa noche", done: true, sec: "grupo" },
   { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
@@ -260,7 +260,7 @@ const DAYS = [
       ["11:45 am", "Almorzar y nadar", "Una sola parada, sin correr. Si prefieren San Marcos, cambien una por la otra: las dos el mismo día cansan.", [], "El agua es fría y honda. Con resaca o alcohol, no salten. Los demás, de a uno y con alguien mirando."],
       ["2:00 pm", "Regreso a Panajachel", "En la tarde sube el viento. Si ven el lago picándose, vuelvan antes.", ["warn"], "Chaleco puesto todo el viaje."],
       ["3:00–5:30 pm", "Descanso y maletas", "Dejen las maletas hechas.", ["rest"]],
-      ["6:30 pm", "Última cena juntos en Panajachel", "Temprano, para dormir bien.", [], "Vuelvan caminando en grupo. Angel y Jaime manejan el lunes: sin alcohol."],
+      ["6:30 pm", "Última cena juntos en Panajachel", "Temprano, para dormir bien.", [], "Vuelvan caminando en grupo. Los que manejan el lunes, incluido quien vaya a Chalatenango: sin alcohol."],
       ["9:30 pm", "A dormir", "El lunes son unas 11 horas entre carretera y paradas.", ["rest"]]
     ]
   },
@@ -289,7 +289,7 @@ const DAYS = [
       ["2:15 pm", "Salida a la frontera Valle Nuevo–Las Chinamas", "121 km, unas 2 h y media sin tráfico, por Barberena y Jalpatagua. Salir antes de las 3 ayuda a evitar la cola de la tarde.", ["warn"], "Paren solo en gasolineras grandes. No se detengan si alguien les hace señas."],
       ["~5:00 pm", "Cruzar la frontera", "Lleven hecho el prechequeo migratorio. Tiempo en la fila: Dato no disponible.", ["warn"], "Documentos a mano y dinero guardado."],
       ["~8:00 pm", "Llegar a Santa Tecla", "106 km desde la frontera, cerca de 1 h 40 sin tráfico. Oscurece cerca de las 6: casi todo este tramo es de noche.", ["warn"], "Directo y sin paradas, con Waze y ubicación en vivo. Si a las 3 pm no han salido de la capital, llegarán después de las 8:30."],
-      ["Noche", "Jenny y Milton duermen en Santa Tecla", "Siguen a Chalatenango el martes temprano. Falta definir dónde duermen.", ["tbd", "rest"], "No sigan esa noche: serían 90 km más, de noche y cansados."]
+      ["~8:15 pm", "Jenny y Milton siguen a Chalatenango", "90 km, cerca de 1 h y media sin tráfico: llegan cerca de las 10 pm. Pasen las maletas a su carro y salgan de una vez.", ["warn"], "El que maneje a Chalatenango descansa en la Kia desde la frontera y no toma alcohol el domingo. Tanque lleno desde el jueves, para no parar. Ubicación en vivo y aviso en el grupo al llegar. Si hay sueño, no salgan."]
     ]
   }
 ];
@@ -384,7 +384,7 @@ const ROUTE = [
   { id: "las-chinamas", name: "2. Frontera Las Chinamas–Valle Nuevo", note: "La ruta más corta en Guatemala: 121 km y 2 h 30 a la capital, contra 165 km y 3 h por San Cristóbal (tiempos oficiales de 2020, sin tráfico). Migración atiende 24 horas; la aduana salvadoreña, de 5 am a medianoche." },
   { id: "aurora", name: "3. Aeropuerto La Aurora", note: "Zona 13, Ciudad de Guatemala. El jueves duermen cerca. Recoger a Ariel el vie 15 a las 5:50 am (AV655) y dejarla el lun 18 a las 2:00 pm, de camino a la frontera (su vuelo AV654 sale a las 8:00 pm)." },
   { id: "lago", name: "4. Al lago", note: "Panamericana (CA-1): Chimaltenango → Los Encuentros → Sololá → Panajachel. A veces hay bloqueos en Los Encuentros (hubo uno el 10 dic 2026): revisen @ProvialOficial antes de salir." },
-  { id: "regreso", name: "5. Regreso", note: "Lago → La Aurora → Valle Nuevo–Las Chinamas → Santa Tecla. Llegan cerca de las 8 pm: Jenny y Milton duermen en Santa Tecla y siguen el martes." },
+  { id: "regreso", name: "5. Regreso", note: "Lago → La Aurora → Valle Nuevo–Las Chinamas → Santa Tecla. Llegan cerca de las 8 pm. Jenny y Milton siguen esa misma noche a Chalatenango y llegan cerca de las 10 pm." },
   { id: "san-cristobal", name: "Plan B: frontera San Cristóbal", note: "Si hay cierre o mucho atraso en la CA-8. Es más larga: a La Hora le tomó unas 4 h y media en octubre de 2024, con la carretera en mal estado. La SAT no publica ahí permiso de turista para carros: confirmen antes." }
 ];
 
@@ -404,7 +404,7 @@ const BORDER = {
     "Antes de salir, comparen en Waze Las Chinamas y San Cristóbal: hay obras en la CA-8 (Guatemala) y en Los Chorros (Santa Tecla).",
     "Lleven efectivo en dólares y quetzales para posibles cobros en frontera (montos: Dato no disponible).",
     "Ruta al lago: Panamericana (CA-1) hacia Sololá. Eviten la ruta Godínez–Patzún y la de Cocales–San Lucas Tolimán.",
-    "En enero oscurece cerca de las 6 pm. El jueves el último tramo a Ciudad de Guatemala será de noche: vayan directo y sin paradas. El lunes también será de noche el tramo de la frontera a Santa Tecla. El resto del viaje, nada de carretera de noche.",
+    "En enero oscurece cerca de las 6 pm. El jueves el último tramo a Ciudad de Guatemala será de noche: vayan directo y sin paradas. El lunes también será de noche el tramo de la frontera a Santa Tecla, y el de Jenny y Milton a Chalatenango. El resto del viaje, nada de carretera de noche.",
     "Camioneta: revisar frenos, llantas y refacción antes del viaje; la bajada de Sololá a Panajachel es empinada."
   ],
   note: "Permiso de Guatemala para carros extranjeros de turismo: Q160, según livinginguatemala.com (dic 2026). No está claro si aplica a placas salvadoreñas: confirmen con SAT Guatemala o en la frontera."
@@ -487,7 +487,7 @@ const SAFETY = [
   "Salir a bailar solo en Panajachel, cerca de la casa, y volver los seis juntos. Nada de lancha ni carretera de noche.",
   "Camioneta: nada a la vista dentro, y parquear en lugar cerrado o vigilado.",
   "Moverse en lancha entre pueblos y llegar a todo antes de que oscurezca.",
-  "Nada de carretera de noche, salvo dos tramos: el final del jueves y el lunes de la frontera a Santa Tecla. Los dos, directo y sin paradas. A Guatemala por Las Chinamas y al lago por la Panamericana (Sololá).",
+  "Nada de carretera de noche, salvo el final del jueves y el lunes desde la frontera (a Santa Tecla, y Jenny y Milton a Chalatenango). Directo y sin paradas. A Guatemala por Las Chinamas y al lago por la Panamericana (Sololá).",
   "En lancha: chaleco puesto todo el trayecto, cruzar temprano antes del viento xocomil y no subir a lanchas sobrecargadas.",
   "Senderos y volcanes solo con guía local con gafete. Ha habido asaltos en algunos senderos: al Rostro Maya vayan solo con tour que los recoja en la casa, nunca por su cuenta de noche.",
   "Saltos al lago (Casa del Mundo, Cerro Tzankujil): solo quien nade bien, sin alcohol, de a uno y con alguien mirando. El agua es fría y honda.",
