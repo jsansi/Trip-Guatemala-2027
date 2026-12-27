@@ -19,10 +19,10 @@ Viajeros (grupo final): Jaime, Ariel, Angel, Nicole, Jenny, Milton. Jenny y Milt
 - Antes de cada push, buscar en los archivos términos sensibles.
 
 ## Dónde está cada cosa
-- `data.js`: **todo el contenido** (TRIP, PEOPLE, CARS, PENDING, DAYS, PLACES, ROUTE, BORDER, FOOD, PARTY, PRICES, CLIMA, LOOKS, SAFETY, EMERGENCY, CHECK, VOTES, SOURCES). Casi todo cambio se hace aquí.
+- `data.js`: **todo el contenido** (TRIP, PEOPLE, CARS, PENDING, DAYS, PLACES, ROUTE, BORDER, FOOD, TOURS, PARTY, PRICES, CLIMA, LOOKS, SAFETY, EMERGENCY, CHECK, VOTES, SOURCES). Casi todo cambio se hace aquí.
 - `app.js`: lógica (etapas, secciones plegables con pastillas de estado, mapa SVG del lago, clima en tiempo real con Open-Meteo, conversor con tasa de open.er-api.com y respaldo, pagos y cómo dividirlos, votos, checklist).
 - `styles.css`: diseño «Camioneta pintada» (rótulo negro, franjas de colores, Anton + Work Sans). Tokens en `:root`.
-- `index.html`: tres pestañas: **Antes del viaje** (pendientes, hospedaje, votos, camioneta, frontera, maleta, clima y ropa), **Durante el viaje** (clima en vivo, día a día, guía, emergencias) y **Dinero** (conversor y pagos). Hojas: conversor e importar pagos. Sin botón de IA (Jaime lo quitó).
+- `index.html`: cuatro pestañas: **Antes del viaje** (pendientes, hospedaje, votos, camioneta, frontera, maleta, clima y ropa), **Durante el viaje** (solo lo que cambia con el día elegido, más clima en vivo y emergencias), **Tips** (recomendaciones fijas: dónde comer y qué pedir, planes turísticos, bailar, súper, pueblos, precios, seguridad) y **Dinero** (conversor y pagos). Hojas: conversor e importar pagos. Sin botón de IA (Jaime lo quitó).
 - `sw.js`: funciona sin internet. **Subir `VERSION`** cada vez que se publiquen cambios.
 - `PRODUCT.md`, `.impeccable/`: contexto de diseño (skill Impeccable). Para cambios visuales usar Impeccable, no Taste.
 

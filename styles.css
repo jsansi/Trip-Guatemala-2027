@@ -302,6 +302,7 @@ button { cursor: pointer; }
 .list-lvl li:first-child { border-top: 0; padding-top: 0; }
 .list-lvl small { display: block; color: var(--ink-2); font-size: .85rem; }
 .list-lvl p { font-size: .9rem; color: var(--ink-2); margin-top: 2px; }
+.list-lvl .try { color: var(--ink); margin-top: var(--s1); }
 .lvl { flex: none; text-align: right; font: 400 1.2rem/1.1 var(--display); color: var(--green); letter-spacing: .04em; }
 .lvl small { font: 400 .75rem var(--body); color: var(--ink-2); letter-spacing: 0; }
 .pills-l { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -371,7 +372,7 @@ button { cursor: pointer; }
 .settle .btn-done { justify-self: start; }
 
 /* ---------- Barra de etapas ---------- */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); padding: 0 max(0px, calc((100% - 640px) / 2)) env(safe-area-inset-bottom); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ink); padding: 0 max(0px, calc((100% - 640px) / 2)) env(safe-area-inset-bottom); }
 .tabbar::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; background: linear-gradient(90deg, var(--red) 0 25%, var(--yellow) 25% 50%, var(--green) 50% 75%, var(--blue) 75%); }
 .tabbar a { min-height: var(--bar-h); display: grid; place-items: center; align-content: center; gap: 2px; color: #CFCDC6; text-decoration: none; }
 .tabbar a span { font: 400 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; }

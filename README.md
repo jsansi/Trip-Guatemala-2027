@@ -6,7 +6,7 @@ App del viaje grupal al Lago Atitlán, Guatemala. Se abre en el celular y funcio
 - **Plan:** cuenta regresiva, los 4 días con horarios y la ruta de cada día dibujada sobre el mapa del lago. Lista de lo que falta decidir.
 - **Lago:** pueblos, ruta en carro, autos y quién va en cada uno, requisitos de frontera y consejos de manejo.
 - **Dinero:** conversor de quetzales a dólares (tasa del día) y gastos compartidos que calculan quién le debe a quién.
-- **Guía:** dónde comer (niveles de precio), platos típicos, dónde bailar, precios útiles, clima, qué ponerse y seguridad, con fuentes.
+- **Tips:** dónde comer y qué pedir, planes turísticos, platos típicos, dónde bailar, precios útiles, clima, qué ponerse y seguridad, con fuentes.
 - **Grupo:** viajeros, votaciones, maleta y números de emergencia.
 - **Preguntar a la IA:** abre ChatGPT, Claude o Gemini con el itinerario ya escrito. Gratis.
 

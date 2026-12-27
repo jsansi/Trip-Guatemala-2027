@@ -204,7 +204,7 @@ const DAYS = [
       ["9:30", "Pasear San Juan sin prisa", "Lo pidió Ariel. Escojan una o dos cosas, no todo: ver cómo tiñen y tejen el algodón en una cooperativa (en MayAchik' el recorrido de 20 min es gratis, según livinginguatemala), probar chocolate o café, y caminar entre los murales.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
       ["11:30", "Lancha pública de regreso a Panajachel", "Q25 por persona; pregunten el precio antes de subir.", ["warn"], "Chaleco puesto todo el viaje y no suban a lanchas sobrecargadas. Vuelvan antes del mediodía, cuando el lago se pone picado."],
       ["Tarde", "Siesta", "Madrugaron. Descansen para la noche.", ["rest"]],
-      ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Guía › Dónde bailar; confirmen que sigan abiertos).", ["warn"], "Ir y volver los seis juntos caminando por la Calle Santander. No dejen bebidas solas, lleven poco efectivo y una sola tarjeta. Nada de lancha de noche."]
+      ["Noche", "Salir a bailar", "En Panajachel, cerca de la casa: Sócrates, El Aleph o Chapiteau (Tips › Dónde bailar; confirmen que sigan abiertos).", ["warn"], "Ir y volver los seis juntos caminando por la Calle Santander. No dejen bebidas solas, lleven poco efectivo y una sola tarjeta. Nada de lancha de noche."]
     ]
   },
   {
@@ -245,7 +245,7 @@ const MOODS = [
     { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: el viernes hay que estar en el aeropuerto antes de las 5:50 am." } },
     { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 16: "En la mañana, si deciden no ir al Rostro Maya.", 17: "En la mañana, en lugar de San Marcos o antes de tomar una lancha más tarde." } },
     { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "En la tarde, al llegar de la carretera.", 16: "En la tarde, después de madrugar.", 17: "En la tarde, y dejan las maletas hechas." } },
-    { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Guía › Precios.", on: { 15: "En la tarde, si llegan con tiempo.", 16: "En la tarde, después de la siesta.", 17: "En la tarde: última oportunidad para los recuerdos." } },
+    { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Tips › Precios útiles.", on: { 15: "En la tarde, si llegan con tiempo.", 16: "En la tarde, después de la siesta.", 17: "En la tarde: última oportunidad para los recuerdos." } },
     { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie. En enero oscurece cerca de las 6 pm.", safe: "Volver a la casa apenas oscurezca, en grupo.", on: { 15: "Antes de las 6 pm, si ya llegaron.", 16: "Antes de las 6 pm, después de la siesta.", 17: "Antes de las 6 pm, para despedirse del lago." } }
   ] },
   { id: "aventura", name: "Aventura", plans: [
@@ -253,6 +253,8 @@ const MOODS = [
     { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Pase de día Q50 según una guía sin fecha: confirmar.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde.", on: { 17: "11:30 am, después de San Marcos. Es el plan del día." } },
     { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago. Horario del domingo: Dato no disponible.", safe: "De día, en grupo, chaleco en la lancha.", on: { 17: "En la mañana, durante el paseo por San Marcos." } },
     { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar.", on: { 17: "En la mañana, en lugar de San Marcos." } },
+    { t: "Tirolesas en la Reserva Natural Atitlán", n: "En Panajachel, sin lancha. Q375 o Q490 con entrada. Detalles en Tips › Planes turísticos.", safe: "Confirmen el límite de peso al reservar.", on: { 16: "Solo si no van al Rostro Maya: salida de 9 u 11 am.", 17: "Salida de 9 u 11 am, en lugar de San Marcos." } },
+    { t: "Parapente", n: "Q650–900 por persona. Reserven al menos un día antes.", safe: "Pidan la certificación del piloto. Con viento, no.", on: { 17: "Entre 8 y 11 am, en lugar de San Marcos." } },
     { t: "Kayak en el lago", n: "Mejor temprano, con el lago calmado.", safe: "Chaleco puesto y cerca de la orilla.", on: { 16: "Temprano, solo si no van al Rostro Maya.", 17: "Temprano, en lugar de San Marcos." } }
   ] },
   { id: "fiesta", name: "Fiesta", plans: [
@@ -272,9 +274,9 @@ const MOODS = [
     { t: "Almorzar antes de salir", n: "Así no hay que parar en la carretera.", on: { 14: "Antes de las 2:00 pm: Jenny y Milton en Chalatenango, los demás en Santa Tecla." } },
     { t: "Cenar en el hospedaje", n: "Lleven algo de comer desde El Salvador o pidan a domicilio.", safe: "No salgan a caminar de noche por la ciudad.", on: { 14: "En la noche, al llegar (7:00–8:00 pm)." } },
     { t: "Desayuno en la carretera", n: "Lugar por definir.", safe: "Restaurantes con parqueo vigilado sobre la CA-1.", on: { 15: "En la mañana, después de recoger a Ariel." } },
-    { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Guía › Dónde comer.", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
-    { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Guía › Platos.", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
-    { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Guía › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
+    { t: "Restaurantes de Calle Santander", n: "Lista con niveles de precio en Tips › Dónde comer.", on: { 15: "En la noche, cena tranquila.", 16: "En la noche, antes de bailar.", 17: "En la noche: última cena juntos." } },
+    { t: "Probar comida típica", n: "Pepián, kak'ik, caldo de res, tamales: Tips › Dónde comer.", on: { 15: "En la cena.", 16: "Al almuerzo, de vuelta de San Juan.", 17: "Al almuerzo o en la última cena." } },
+    { t: "Cocinar todos en la casa", n: "Más barato. Súper y mercado en Tips › Supermercados.", on: { 15: "En la noche, si no quieren salir.", 16: "Al almuerzo, antes de la siesta.", 17: "En la noche, para acabar lo que quede del súper." } },
     { t: "Desayuno para llevar", n: "Déjenlo listo el domingo en la noche.", on: { 18: "6:00 am, al salir del lago." } },
     { t: "Almuerzo en el camino", n: "Lugar por definir.", safe: "Solo restaurantes grandes o gasolineras con parqueo.", on: { 18: "Al mediodía, después de dejar a Ariel en el aeropuerto." } }
   ] },
@@ -350,23 +352,34 @@ const BORDER = {
   note: "Permiso de Guatemala para carros extranjeros de turismo: Q160, según livinginguatemala.com (dic 2026). No está claro si aplica a placas salvadoreñas: confirmen con SAT Guatemala o en la frontera."
 };
 
-/* Comida. price = nivel ($, $$, $$$) según livinginguatemala.com (dic 2026). Sin precios de menú publicados. */
+/* Comida. try = qué pedir, según guías y reseñas (null = Dato no disponible). price = nivel ($, $$, $$$) según livinginguatemala.com (dic 2026). Sin precios de menú publicados. */
 const FOOD = [
-  { name: "Puestos del Mercado Municipal", town: "Panajachel", what: "Pepián, jocón, rellenitos", price: "$", note: "Lo más auténtico y barato." },
-  { name: "La Cocina de Sara", town: "Panajachel", what: "Comida casera guatemalteca", price: "$", note: "" },
-  { name: "Posada de Don Rodrigo", town: "Panajachel", what: "Pepián, kak'ik, comida típica", price: "$$", note: "Buena para probar platos típicos." },
-  { name: "El Patio", town: "Panajachel", what: "Guatemalteca e internacional, menú del día", price: "$$", note: "Clásico de locales para pepián." },
-  { name: "Guajimbo's", town: "Panajachel · Calle Santander", what: "Parrilla, carnes", price: "$$", note: "A veces con música en vivo." },
-  { name: "Hana", town: "Panajachel · Calle Santander", what: "Japonés: sushi y ramen", price: "$$", note: "" },
-  { name: "Sunset Café", town: "Panajachel · orilla del lago", what: "Cena casual con vista", price: "$$", note: "Para el atardecer." },
-  { name: "Sky Café", town: "Panajachel", what: "Café en azotea con vista al volcán", price: "$$", note: "" },
-  { name: "Crossroads Café", town: "Panajachel", what: "Café de especialidad, brunch", price: "$", note: "" },
-  { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar, música en vivo", price: "$$", note: "" },
-  { name: "Hotel Atitlán (restaurante)", town: "Panajachel · extremo norte", what: "Cena elegante junto al lago", price: "$$$", note: "Si quieren una noche especial." }
+  { name: "Puestos del Mercado Municipal", town: "Panajachel", what: "Pepián, jocón, rellenitos", try: "pepián, jocón o hilachas, y rellenitos de postre.", price: "$", note: "Lo más auténtico y barato." },
+  { name: "La Cocina de Sara", town: "Panajachel", what: "Comida casera guatemalteca", try: "el pepián con pollo.", price: "$", note: "" },
+  { name: "Posada de Don Rodrigo", town: "Panajachel", what: "Pepián, kak'ik, comida típica", try: "el kak'ik o el pepián.", price: "$$", note: "Buena para probar platos típicos." },
+  { name: "El Patio", town: "Panajachel", what: "Guatemalteca e internacional, menú del día", try: "el pepián.", price: "$$", note: "Clásico de locales para pepián." },
+  { name: "Guajimbo's", town: "Panajachel · Calle Santander", what: "Parrilla, carnes", try: "la parrillada, con pan de ajo y salsa de hongos (se cobra aparte).", price: "$$", note: "A veces con música en vivo." },
+  { name: "Hana", town: "Panajachel · Calle Santander", what: "Japonés: sushi y ramen", try: "gyozas, tempura de camarón y tonkotsu don. El sushi tiene reseñas divididas.", price: "$$", note: "Abre a las 12 pm (Google Maps, nov 2026)." },
+  { name: "Sunset Café", town: "Panajachel · orilla del lago", what: "Cena casual con vista", try: "la comida mexicana, que es su fuerte según Fodor's. Plato exacto: Dato no disponible.", price: "$$", note: "Para el atardecer. Lleguen unos 90 min antes para alcanzar mesa en la terraza." },
+  { name: "Sky Café", town: "Panajachel", what: "Café en azotea con vista al volcán", try: null, price: "$$", note: "Va bien para desayunar." },
+  { name: "Crossroads Café", town: "Panajachel", what: "Café de especialidad, brunch", try: "el burrito de desayuno o el bowl de açaí. En reseñas también alaban el pastel de zanahoria.", price: "$", note: "Cerrado los domingos; lunes a sábado, 9 am–6 pm (Google Maps, oct 2026)." },
+  { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar, música en vivo", try: "la pizza (es grande, para compartir) o los ravioles.", price: "$$", note: "Todos los días, mediodía a medianoche (Google Maps, oct 2026)." },
+  { name: "Hotel Atitlán (restaurante)", town: "Panajachel · extremo norte", what: "Cena elegante junto al lago", try: null, price: "$$$", note: "Si quieren una noche especial. Tiene brunch de fin de semana (OpenTable)." }
 ];
 const PRICE_LEVELS = { "$": "Económico", "$$": "Gama media", "$$$": "Alta gama" };
 
 const DISHES = ["Pepián", "Kak'ik", "Jocón", "Rellenitos", "Chuchitos", "Tamales", "Mojarra frita del lago", "Atol de elote", "Café de Atitlán", "Pollo Campero (sí, también)"];
+
+/* Planes turísticos fuera del itinerario, en orden de recomendación.
+   Fuente principal: livinginguatemala.com (dic 2026). when = en qué día del viaje cabe */
+const TOURS = [
+  { name: "Tirolesas en la Reserva Natural Atitlán", price: "Q375 (X-Tremos) o Q490 (Ultra X-Tremos), con entrada incluida", what: "En Panajachel: no hace falta lancha. 8 cables en 1 h 30, o 7 cables en casi 2 h. Salidas a las 9, 11, 1 y 3; lleguen 30 min antes. Precios del 3 dic 2026.", when: "domingo en la mañana, en lugar de San Marcos.", safe: "Hay límite de peso y la información no coincide (220 o 250 lb): confirmen al reservar." },
+  { name: "Senderos de la Reserva Natural Atitlán", price: "Q90 por adulto", what: "Caminatas de 20 min a 1 h, para ir con calma. Abre todos los días de 8 am a 5 pm. Precio de nov 2026.", when: "domingo en la mañana, o el sábado si no van al Rostro Maya.", safe: "Vayan de día y en grupo." },
+  { name: "Tour de café en San Juan (cooperativa La Voz)", price: "Cerca de Q175 por persona", what: "Dura de 60 a 90 min. El precio viene de un viajero en 2024: pregunten antes.", when: "sábado, durante el paseo por San Juan. Escojan esto o los tejidos, para no correr.", safe: "Regresen en lancha antes del mediodía." },
+  { name: "Tejidos en San Juan", price: "Recorrido de 20 min gratis; talleres de Q65 a Q275", what: "Ven cómo tiñen y tejen el algodón. El taller corto dura 1 h.", when: "sábado, durante el paseo por San Juan." },
+  { name: "Parapente sobre el lago", price: "Q650–900 por persona", what: "Vuelo de 15 a 35 min con piloto. Mejor entre 8 y 11 am. Reserven al menos un día antes.", when: "domingo en la mañana, en lugar de San Marcos.", safe: "En Guatemala no hay una regulación formal: pidan la certificación del piloto y pregunten por el seguro. Si hay viento, no vuelen." },
+  { name: "Ruinas mayas de Iximché", price: "Q50 por extranjero", what: "Sitio kaqchikel, a unos 90 min de Panajachel. Ocupa de 5 a 7 h en total.", when: "solo si cambian todo el domingo. Es más carretera: lo dejaríamos para otro viaje.", safe: "Salgan temprano y regresen con luz." }
+];
 
 /* Fiesta. Fuentes: Lonely Planet, Fodor's, SalsaVida (2026). Horarios cambian: confirmar. */
 const PARTY = [
@@ -458,6 +471,12 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["livinginguatemala.com: qué hacer en Panajachel (21 dic 2026)", "https://livinginguatemala.com/es/panajachel/que-hacer/"],
+  ["livinginguatemala.com: Reserva Natural Atitlán y tirolesas (3 dic 2026)", "https://livinginguatemala.com/es/actividades/reserva-natural-atitlan/"],
+  ["livinginguatemala.com: parapente en Atitlán", "https://livinginguatemala.com/activities/lake-atitlan-paragliding/"],
+  ["Wanderlog: restaurantes de Panajachel, platos y reseñas (sep 2026)", "https://wanderlog.com/list/geoCategory/205355/"],
+  ["Fodor's: Sunset Café", "https://www.fodors.com/world/mexico-and-central-america/guatemala/the-highlands/things-to-do/nightlife/reviews/sunset-cafe-158192"],
+  ["OpenTable: restaurante del Hotel Atitlán", "https://www.opentable.com/r/restaurante-hotel-atitlan-panajachel"],
   ["livinginguatemala.com: restaurantes, lanchas, seguridad y transporte (2026)", "https://livinginguatemala.com/es/panajachel/restaurantes/"],
   ["livinginguatemala.com: rutas de lancha", "https://livinginguatemala.com/es/transporte/rutas-lancha-atitlan/"],
   ["livinginguatemala.com: ¿Es seguro el lago Atitlán?", "https://livinginguatemala.com/guides/is-lake-atitlan-safe/"],

@@ -250,7 +250,7 @@ Pequeñas (0.74rem, 700) sobre tinte claro con el color pleno como texto: descan
 Campos de 48px con borde de línea de 2px y 8px de radio; al enfocar, borde tinta y contorno azul claro de 3px. El conversor usa un campo grande de 60px con borde tinta, moneda en Anton gris, entrada en Anton 1.9rem y resultado en Anton 2.6rem verde; atajos en pastillas con borde de línea que se oscurece al pasar.
 
 ### Barra de etapas
-Barra inferior fija en tinta con la tira de librea de 8px encima. Tres destinos (ANTES, DURANTE, DINERO) con ícono de trazo y etiqueta Anton 1rem; activo en amarillo con trazo más grueso, inactivo en #CFCDC6.
+Barra inferior fija en tinta con la tira de librea de 8px encima. Cuatro destinos (ANTES, DURANTE, TIPS, DINERO) con ícono de trazo y etiqueta Anton 1rem; activo en amarillo con trazo más grueso, inactivo en #CFCDC6.
 
 ### Marco de emergencias
 La única caja del sistema: borde rojo de 2px, 12px de radio, título Anton rojo. Siempre visible al final de Durante.

@@ -13,10 +13,10 @@
   const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const dots = (ps) => ps.map((p) => `<span class="dot" style="--c:${p.color}">${esc(p.name)}</span>`).join("");
 
-  /* ---------- Etapas: Antes, Durante y Dinero ---------- */
-  const VIEWS = ["antes", "durante", "dinero"];
+  /* ---------- Etapas: Antes, Durante, Tips y Dinero ---------- */
+  const VIEWS = ["antes", "durante", "tips", "dinero"];
   // Links viejos que ya circulan en WhatsApp → vista o sección nueva
-  const OLD = { inicio: "antes", plan: "durante", guia: "durante", votar: "s-hospedaje", grupo: "s-hospedaje", hospedaje: "s-hospedaje",
+  const OLD = { inicio: "antes", plan: "durante", guia: "tips", votar: "s-hospedaje", grupo: "s-hospedaje", hospedaje: "s-hospedaje",
     lago: "g-pueblos", "g-maleta": "s-maleta", "g-carretera": "s-frontera", "g-clima": "s-clima-ropa" };
   const now = () => Date.now();
   const tripStart = new Date(TRIP.start).getTime(), tripEnd = new Date(TRIP.end).getTime();
@@ -319,7 +319,7 @@
     $$(".lake").forEach((el) => {
       el.innerHTML = lakeSVG(d.places, d.road);
       $$(".pt", el).forEach((g) => {
-        const go = () => { show("g-pueblos"); placeInfo(g.dataset.id); };
+        const go = () => { history.pushState(null, "", "#g-pueblos"); show("g-pueblos"); placeInfo(g.dataset.id); };
         g.addEventListener("click", go);
         g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
       });
@@ -336,7 +336,8 @@
     $("#shop-distance").textContent = SHOPS.distance;
     $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
     $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
-    $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
+    $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p><p class="try"><b>Prueben:</b> ${f.try ? esc(f.try) : `<span class="na">${NA}</span>`}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
+    $("#tours").innerHTML = TOURS.map((t) => `<li><b>${esc(t.name)}</b><span class="when">${nd(t.price)}</span><span>${esc(t.what)}</span><span><b>Cuándo:</b> ${esc(t.when)}</span>${t.safe ? `<span class="safe">${icon("shield")}${esc(t.safe)}</span>` : ""}</li>`).join("");
     $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
     $("#party").innerHTML = PARTY.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}. ${esc(f.note)}</p></div><span class="lvl">${f.cover ? esc(f.cover) : ""}<small>${f.cover ? "cover" : "Cover: " + NA}</small></span></li>`).join("");
     $("#prices").innerHTML = PRICES.map((p) => `<tr><th scope="row">${esc(p.what)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</th><td>${nd(p.price)}</td></tr>`).join("");
