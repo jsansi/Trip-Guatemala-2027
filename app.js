@@ -352,7 +352,8 @@
     $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
     $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
     $("#tours").innerHTML = TOURS.map((t) => `<li><b>${esc(t.name)}</b><span class="when">${nd(t.price)}</span><span>${esc(t.what)}</span><span><b>Cuándo:</b> ${esc(t.when)}</span>${t.safe ? `<span class="safe">${icon("shield")}${esc(t.safe)}</span>` : ""}</li>`).join("");
-    $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
+    $("#dishes").innerHTML = DISHES.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join("");
+    $("#party-price").textContent = PARTY_INFO.price; $("#party-wear").textContent = PARTY_INFO.wear;
     $("#party").innerHTML = PARTY.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}. ${esc(f.note)}</p></div><span class="lvl">${f.cover ? esc(f.cover) : ""}<small>${f.cover ? "cover" : "Cover: " + NA}</small></span></li>`).join("");
     $("#prices").innerHTML = PRICES.map((p) => `<tr><th scope="row">${esc(p.what)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</th><td>${nd(p.price)}</td></tr>`).join("");
     $("#clima").innerHTML = CLIMA.map((c) => `<li><b>${esc(c.temp)}</b><span>${esc(c.where)}</span><small>${esc(c.note)}</small></li>`).join("");

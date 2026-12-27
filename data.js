@@ -432,7 +432,19 @@ const FOOD = [
 ];
 const PRICE_LEVELS = { "$": "Económico", "$$": "Gama media", "$$$": "Alta gama" };
 
-const DISHES = ["Pepián", "Kak'ik", "Jocón", "Rellenitos", "Chuchitos", "Tamales", "Mojarra frita del lago", "Atol de elote", "Café de Atitlán", "Pollo Campero (sí, también)"];
+/* [plato, descripción corta] */
+const DISHES = [
+  ["Pepián", "Guiso espeso de pollo o res en salsa de semillas tostadas, tomate y chiles. El más famoso del país."],
+  ["Kak'ik", "Caldo rojo de chompipe (pavo) con tomate, chile y especias."],
+  ["Jocón", "Guiso verde, casi siempre de pollo, con miltomate, cilantro y ajonjolí."],
+  ["Rellenitos", "Bolitas fritas de plátano maduro, rellenas de frijol dulce. Van de postre."],
+  ["Chuchitos", "Tamalitos de maíz con carne y salsa de tomate, con queso seco encima. Buenos para picar."],
+  ["Tamales", "Masa suave con carne y recado (salsa), envuelta en hoja."],
+  ["Mojarra frita", "Pescado entero frito. Pregunten si es del lago y si está fresco ese día."],
+  ["Atol de elote", "Bebida caliente, dulce y espesa, de maíz tierno. Cae bien en las noches frías."],
+  ["Café de Atitlán", "Se cultiva en las laderas del lago. En San Juan hay cooperativas que lo tuestan."],
+  ["Pollo Campero", "Pollo frito de la cadena que nació en Guatemala. Para comparar con el de El Salvador."]
+];
 
 /* Planes turísticos fuera del itinerario, en orden de recomendación.
    Fuente principal: livinginguatemala.com (dic 2026). when = en qué día del viaje cabe */
@@ -445,9 +457,15 @@ const TOURS = [
   { name: "Ruinas mayas de Iximché", price: "Q50 por extranjero", what: "Sitio kaqchikel, a unos 90 min de Panajachel. Ocupa de 5 a 7 h en total.", when: "solo si cambian todo el domingo. Es más carretera: lo dejaríamos para otro viaje.", safe: "Salgan temprano y regresen con luz." }
 ];
 
+/* Vestimenta y precios para salir. Ningún lugar publica cover ni código (buscado el 27 dic 2026) */
+const PARTY_INFO = {
+  price: "Ninguno publica cover ni precios de bebidas: Dato no disponible. Antes de sentarse, pregunten por el cover, el consumo mínimo y si la propina va incluida.",
+  wear: "Código de vestimenta: Dato no disponible. Nuestra sugerencia: casual arreglado, con jeans o pantalón y tenis limpios o zapato cómodo, porque hay calles empedradas. Eviten sandalias, traje de baño y joyas. Lleven chumpa: de noche baja a unos 12 °C."
+};
+
 /* Fiesta. Fuentes: Lonely Planet, Fodor's, SalsaVida (2026). Horarios cambian: confirmar. */
 const PARTY = [
-  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Martes a domingo hasta la 1 am (Google Maps, oct 2026). Es el que tiene horario más reciente." },
+  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Martes a domingo hasta la 1 am (Google Maps, oct 2026). Es el que tiene horario más reciente. En reseñas dicen que las bebidas tienen buen precio, pero una se queja del consumo mínimo por mesa." },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar y música en vivo el fin de semana", cover: null, note: "Abre hasta medianoche (Google Maps, oct 2026). Bueno para empezar la noche." },
   { name: "Sócrates Disco / El Aleph / Chapiteau", town: "Panajachel", what: "Discotecas para bailar hasta tarde", cover: null, note: "La opción del plan: cerca de la casa y se vuelve caminando en grupo. Info de Fodor's, puede estar desactualizada: confirmen que sigan abiertas." },
   { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." },
@@ -538,6 +556,9 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["Hoteles en Panajachel: Pana Rock, reseñas (may 2022)", "https://www.hotelespanajachel.com/pana-rock/"],
+  ["Tripadvisor: Pana Rock, reseñas", "https://www.tripadvisor.com/Restaurant_Review-g292008-d4546719-Reviews-Pana_Rock-Panajachel_Lake_Atitlan_Solola_Department_Western_Highlands.html"],
+  ["Culture Trip: platos típicos de Guatemala", "https://theculturetrip.com/central-america/guatemala/articles/14-delicious-dishes-you-cant-leave-guatemala-without-trying"],
   ["Gobierno del Reino Unido: seguridad en Guatemala (consultado el 27 dic 2026)", "https://www.gov.uk/foreign-travel-advice/guatemala/safety-and-security"],
   ["Atitlán Vida: robos y estafas en el lago (may 2026)", "https://atitlanvida.com/plan/safety/"],
   ["CRN: reparación del libramiento de Chimaltenango (dic 2026)", "https://crnnoticias.com/reparacion-libramiento-chimaltenango-conasa-diciembre-2026/"],
