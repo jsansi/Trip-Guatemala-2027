@@ -27,9 +27,10 @@ Viajeros (grupo final): Jaime, Ariel, Angel, Nicole, Jenny, Milton. Jenny y Milt
 - `PRODUCT.md`, `.impeccable/`: contexto de diseño (skill Impeccable). Para cambios visuales usar Impeccable, no Taste.
 
 ## Sin servidor
-- Gastos, votos y checklist se guardan en cada celular (localStorage). Se comparten por WhatsApp; el link de gastos (`#g=...`) permite cargar la misma lista en otro celular.
+- Gastos, votos y checklist se guardan en cada celular (localStorage). Se comparten por WhatsApp; el link de gastos (`#g=2....`) junta los pagos con los del otro celular (por `id`, gana la versión más nueva; no reemplaza la lista).
 - Clima (Open-Meteo) y tasa de cambio (open.er-api.com) son gratis y sin clave; se guardan en el celular para verlos sin señal.
-- Pagos: modo «una sola tarjeta» (todo lo paga una persona y cada pareja le transfiere) o «cada quien paga algo».
+- Pagos: por defecto «cada quien paga algo» (cada pago lleva día, quién pagó y entre quiénes se divide); también «una sola tarjeta». El link guarda índices de PEOPLE, EXPENSE_CATS y EXP_DAYS: no cambies su orden durante el viaje.
+- En itinerario y recomendaciones no se menciona quién pidió un lugar: solo el lugar.
 
 ## Flujo de publicación
 1. Editar → `node --check app.js data.js sw.js`.

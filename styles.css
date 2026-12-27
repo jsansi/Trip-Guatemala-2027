@@ -359,8 +359,17 @@ button { cursor: pointer; }
 .cats { display: flex; flex-wrap: wrap; gap: 6px; }
 .cats li { display: flex; gap: 6px; padding: 4px 12px; border-radius: var(--pill); background: var(--ground); font-size: .86rem; }
 .cats b { font-variant-numeric: tabular-nums; }
-.exp-list li { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.exp-list li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-top: 1px solid var(--line); }
 .exp-list li:first-child { border-top: 0; }
+.exp-list .exp-day { grid-template-columns: 1fr auto; padding: var(--s4) 0 var(--s2); border-top: 0; font-variant-numeric: tabular-nums; }
+.exp-list .exp-day b { font: 400 1.1rem/1.2 var(--display); text-transform: uppercase; }
+.field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.sum li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s3); align-items: center; padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.sum li:first-child { border-top: 0; padding-top: 0; }
+.sum small { grid-column: 1 / -1; color: var(--ink-2); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.sum-b { font-variant-numeric: tabular-nums; }
+.sum-b.pos { color: var(--green); }
+.sum-b.neg { color: var(--red); }
 .exp-list li.empty { display: block; }
 .exp-d small { display: block; color: var(--ink-2); font-size: .82rem; }
 .exp-a { font-weight: 700; font-variant-numeric: tabular-nums; }

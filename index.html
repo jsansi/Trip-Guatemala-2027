@@ -214,7 +214,7 @@
 
       <div class="secs">
         <details class="sec" id="g-top" open>
-          <summary><span class="sec-t"><b>Los 3 pueblos que más queremos visitar</b><small>San Juan, San Marcos y Panajachel</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <summary><span class="sec-t"><b>Los 3 pueblos del viaje</b><small>San Juan, San Marcos y Panajachel</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
           <div class="sec-b"><ul class="mood-list" id="top-towns"></ul></div>
         </details>
         <details class="sec" id="g-platos">
@@ -293,43 +293,50 @@
         <div class="row-h"><h3>Gastos del grupo</h3><div class="total"><b id="exp-total">$0.00</b><small id="exp-total-q"></small></div></div>
         <h3 class="sub">¿Cómo van a pagar?</h3>
         <div class="seg seg-wide" id="pay-mode" role="group" aria-label="Cómo van a pagar">
-          <button type="button" data-pm="una">Una sola tarjeta</button><button type="button" data-pm="varias">Cada quien paga algo</button>
+          <button type="button" data-pm="varias">Cada quien paga algo</button><button type="button" data-pm="una">Una sola tarjeta</button>
         </div>
         <div class="pm-una" id="pm-una">
           <label class="field"><span>¿De quién es la tarjeta?</span><select id="card-owner"></select></label>
           <p class="hint" id="pm-una-hint"></p>
         </div>
-        <p class="hint pm-varias" id="pm-varias-hint">Cada vez que alguien paga, lo anota abajo. Al final, la app dice quién le transfiere a quién para que todos queden a mano.</p>
+        <p class="hint pm-varias" id="pm-varias-hint">Una persona paga el almuerzo, otra la gasolina: anoten cada pago con quién lo hizo y entre quiénes se divide. La app saca cuánto le toca a cada quien y quién le transfiere a quién.</p>
       </article>
 
       <article class="block">
-        <h3>Anotar un pago</h3>
+        <h3 id="exp-h">Anotar un pago</h3>
         <form id="exp-form" class="form" novalidate>
-          <label class="field"><span>Qué se pagó</span><input id="exp-desc" type="text" placeholder="Ej. casa 3 noches" autocomplete="off"></label>
+          <label class="field"><span>Qué se pagó</span><input id="exp-desc" type="text" placeholder="Ej. almuerzo en Tecpán" autocomplete="off"></label>
           <div class="field-row">
             <label class="field"><span>Monto</span><input id="exp-amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
             <label class="field field-s"><span>Moneda</span><select id="exp-cur"><option value="gtq">Q</option><option value="usd">$</option></select></label>
           </div>
           <label class="field" id="payer-w"><span>¿Quién pagó?</span><select id="exp-payer"></select></label>
-          <label class="field"><span>Tipo de gasto</span><select id="exp-cat"></select></label>
+          <div class="field-2">
+            <label class="field"><span>Día</span><select id="exp-day"></select></label>
+            <label class="field"><span>Tipo de gasto</span><select id="exp-cat"></select></label>
+          </div>
           <fieldset class="field"><legend>¿Entre quiénes se divide?</legend>
             <div class="pills-btn" id="exp-quick"></div>
             <div class="chips" id="exp-split"></div>
+            <p class="hint" id="exp-each" aria-live="polite"></p>
           </fieldset>
           <p class="err" id="exp-err" role="alert"></p>
-          <button class="btn btn-primary" type="submit">Agregar pago</button>
+          <button class="btn btn-primary" type="submit" id="exp-go">Agregar pago</button>
+          <div class="row-btn" id="exp-edit-b" hidden><button class="btn btn-ghost" type="button" id="exp-cancel">Cancelar</button><button class="btn btn-ghost" type="button" id="exp-del">Borrar este pago</button></div>
         </form>
       </article>
 
       <article class="block">
-        <div class="row-h"><h3>Para quedar a mano</h3>
+        <div class="row-h"><h3>Cuentas</h3>
           <div class="seg seg-s" id="exp-mode" role="group" aria-label="Cuadrar cuentas">
             <button type="button" data-m="pareja">Por pareja</button><button type="button" data-m="persona">Por persona</button>
           </div>
         </div>
+        <ul class="sum" id="exp-sum"></ul>
+        <h3 class="sub" id="exp-settle-h">Para quedar a mano</h3>
         <ul class="settle" id="exp-settle"></ul>
         <button class="btn btn-ghost" type="button" id="exp-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar cuentas al grupo por WhatsApp</button>
-        <p class="note">Conviene que una sola persona lleve la lista. Los pagos en Q se pasan a $ con la tasa del día en que se anotaron. El link de WhatsApp carga la misma lista en otro celular.</p>
+        <p class="note">Los pagos se guardan solo en este celular. Cada noche, quien anotó algo manda el link por WhatsApp; al abrirlo, los pagos se juntan con los que ya tenían, sin repetirse. Los pagos en Q se pasan a $ con la tasa del día en que se anotaron.</p>
       </article>
 
       <details class="sec" id="s-lista">
@@ -367,9 +374,9 @@
 </dialog>
 <!-- Hoja: importar gastos -->
 <dialog id="import-sheet" class="sheet" aria-labelledby="imp-h">
-  <h2 id="imp-h">¿Cargar la lista de pagos?</h2>
-  <p>Este link trae <b id="import-n">0</b> pagos. Si aceptas, reemplazan los que tienes en este celular.</p>
-  <div class="row-btn"><button class="btn btn-primary" id="import-yes" type="button">Cargar lista</button><button class="btn btn-ghost" id="import-no" type="button">Dejar la mía</button></div>
+  <h2 id="imp-h">¿Juntar los pagos de este link?</h2>
+  <p><b id="import-n"></b> Se juntan con los pagos de este celular y no se borra lo que ya anotaste. Si alguien corrigió un pago, queda la versión más nueva.</p>
+  <div class="row-btn"><button class="btn btn-primary" id="import-yes" type="button">Juntar pagos</button><button class="btn btn-ghost" id="import-no" type="button">Ahora no</button></div>
 </dialog>
 <script src="data.js"></script>
 <script src="app.js"></script>

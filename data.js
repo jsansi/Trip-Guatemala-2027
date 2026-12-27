@@ -252,7 +252,7 @@ const DAYS = [
       ["Hasta las 10:00", "Dormir sin alarma", "Después de la fiesta, primero descansar.", ["rest"]],
       ["10:00 am", "Desayuno ligero", "En la casa y algo rápido: el almuerzo ya va reservado.", []],
       ["10:45 am", "Lancha a Jaibalito: La Casa del Mundo", "Unos 20 min; lancha pública, Q25. Hotel en un risco al que solo se llega en lancha. Reserven antes: según TikTok (oct a dic 2026), ya no entran sin reserva de desayuno o almuerzo. Son Q100 por persona, que se descuentan de la cuenta. Lleven efectivo.", ["tbd", "res"], "Chaleco puesto. Si el lago está picado, no vayan. Pregunten a qué hora pasan las lanchas de regreso."],
-      ["11:15 am", "Nadar y almorzar", "Una sola parada, sin correr. Al reservar, pregunten desde qué hora sirven almuerzo. La vista gusta mucho; a un visitante no le gustaron la comida ni el servicio (TikTok, 13 dic). Si prefieren San Marcos, cambien una por la otra: las dos el mismo día cansan.", [], "El agua es fría y honda. Con resaca o alcohol, no salten. Los demás, de a uno y con alguien mirando."],
+      ["11:15 am", "Nadar y almorzar", "Una sola parada, sin correr. Al reservar, pregunten desde qué hora sirven almuerzo. La vista gusta mucho; a un visitante no le gustaron la comida ni el servicio (TikTok, 13 dic). San Marcos queda para el domingo.", [], "El agua es fría y honda. Con resaca o alcohol, no salten. Los demás, de a uno y con alguien mirando."],
       ["1:00 pm", "Regreso a Panajachel", "Antes de las 2, cuando el lago suele estar más picado. Si ven el lago picándose, vuelvan antes.", ["warn"], "Chaleco puesto todo el viaje."],
       ["1:30–5:30 pm", "Descanso", "En la casa o de compras por Calle Santander, con calma.", ["rest"]],
       ["6:00 pm", "Atardecer y cena temprana", "Cena ligera cerca de la casa. Dejen listas la linterna, la chumpa y el efectivo del tour.", [], "Vuelvan en grupo por calles iluminadas. Esta noche, sin alcohol: el domingo suben al Rostro Maya."],
@@ -260,8 +260,8 @@ const DAYS = [
     ]
   },
   {
-    date: "2027-01-17", dow: "Dom", title: "Rostro Maya y San Juan",
-    places: ["panajachel", "rostro-maya", "san-juan", "panajachel"],
+    date: "2027-01-17", dow: "Dom", title: "Rostro Maya, San Juan y San Marcos",
+    places: ["panajachel", "rostro-maya", "san-juan", "san-marcos", "panajachel"],
     ask: "¿Qué tour al Rostro Maya recoge en Panajachel y cuánto cobra?",
     ojo: [
       "Rostro Maya: es de los puntos con más reportes de asaltos, sobre todo antes de amanecer. Solo con tour y guía con gafete.",
@@ -274,10 +274,12 @@ const DAYS = [
       ["4:00 am", "Tour al Rostro Maya (Nariz del Indio)", "Con tour que los recoja en la casa en carro: a esa hora no hay lanchas públicas (la primera sale a las 7 am). Subida corta pero empinada, 30–45 min desde Santa Clara La Laguna. Tours locales con transporte Q100–200 por persona (livinginguatemala, 2026); en páginas como Expedia, $35–88. Una viajera pagó Q85 en noviembre, saliendo de San Pedro y San Juan, no de Panajachel. Lleven linterna, chumpa y efectivo para la entrada (precio: Dato no disponible).", ["res", "warn"], "Reserven con un operador con buenas reseñas y guía local con gafete, y confirmen quién los recoge. Nunca suban por su cuenta de noche: ha habido asaltos en senderos. Un operador no lo recomienda a personas con asma."],
       ["Amanecer", "Ver salir el sol sobre el lago y los volcanes", "Si el pronóstico de la noche anterior dice nublado, cancelen, duerman y vayan a San Juan en lancha: con nubes no se ve nada y el lunes ya no hay tiempo.", ["tbd"], "Quédense con el guía y lejos de la orilla del barranco para las fotos."],
       ["8:30", "Bajar a San Juan La Laguna y desayunar", "El cerro queda arriba de San Juan. Pidan al tour que los deje ahí en vez de volver a Panajachel.", [], "Bajen por el camino que indique el guía, todos juntos."],
-      ["9:30", "Pasear San Juan sin prisa", "Lo pidió Ariel. Escojan una o dos cosas, no todo: ver cómo tiñen y tejen el algodón en una cooperativa (en MayAchik' el recorrido de 20 min es gratis, según livinginguatemala), probar chocolate o café, y caminar entre los murales. Es domingo: pregunten antes qué cooperativas abren.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
-      ["11:30", "Lancha pública de regreso a Panajachel", "Q25 por persona; pregunten el precio antes de subir.", ["warn"], "Chaleco puesto todo el viaje y no suban a lanchas sobrecargadas. Vuelvan antes del mediodía, cuando el lago se pone picado."],
-      ["12:30 pm", "Almuerzo en Panajachel", "Algo cerca de la casa, para llegar pronto a la siesta.", []],
-      ["1:30–4:30 pm", "Siesta larga", "Se levantaron a las 3:30 am y el lunes hay que manejar.", ["rest"]],
+      ["9:15", "Pasear San Juan", "Escojan una o dos cosas, no todo: ver cómo tiñen y tejen el algodón en una cooperativa (en MayAchik' el recorrido de 20 min es gratis, según livinginguatemala), probar chocolate o café, y caminar entre los murales. Es domingo: pregunten antes qué cooperativas abren.", [], "Celular y billetera en bolsa de adelante. Pregunten el precio antes de comprar o subirse a un tuk-tuk."],
+      ["10:30", "Lancha a San Marcos La Laguna", "Queda de paso hacia Panajachel. Desde San Pedro cuesta Q10 y tarda unos 15 min (livinginguatemala); desde San Juan queda más cerca, pero confirmen el precio en el muelle.", ["tbd"], "Si hay viento o ya están cansados, sáltense San Marcos y vuelvan directo a Panajachel."],
+      ["10:45", "Paseo corto por San Marcos", "Un café y las callecitas a pie. El Cerro Tzankujil, para tirarse al lago, cuesta unos Q20–25: solo si les alcanza el tiempo.", ["tbd"], "Al lago, solo quien nade bien. Celular y billetera adelante."],
+      ["12:00 pm", "Lancha pública de regreso a Panajachel", "Q25 por persona, 20–25 min. Pregunten el precio antes de subir y no la dejen para más tarde: el lago se pica más cerca de las 2.", ["warn"], "Chaleco puesto todo el viaje y no suban a lanchas sobrecargadas."],
+      ["12:45 pm", "Almuerzo en Panajachel", "Algo cerca de la casa, para llegar pronto a la siesta.", []],
+      ["1:45–4:30 pm", "Siesta larga", "Se levantaron a las 3:30 am y el lunes hay que manejar.", ["rest"]],
       ["4:30 pm", "Últimas compras y maletas", "Dejen las maletas hechas antes de cenar.", []],
       ["6:00 pm", "Última cena juntos en Panajachel", "Temprano, para dormir bien.", [], "Vuelvan caminando en grupo. Los que manejan el lunes, incluido quien vaya a Chalatenango: sin alcohol."],
       ["8:30 pm", "A dormir", "El lunes son unas 11 horas entre carretera y paradas.", ["rest"]]
@@ -330,7 +332,7 @@ const MOODS = [
   { id: "aventura", name: "Aventura", plans: [
     { t: "Amanecer en el Rostro Maya (Nariz del Indio)", n: "Tour de 4 am que recoge en la casa, Q100–200 por persona con transporte (inicio de 2026).", safe: "Solo con tour y guía local con gafete: ha habido asaltos en senderos. Nunca subir por su cuenta de noche.", on: { 17: "4:00 am. Es el plan del día. Si está nublado, ya no hay otro día." } },
     { t: "Tirarse al lago en La Casa del Mundo", n: "Jaibalito, solo en lancha (~20 min). Con reserva de almuerzo: Q100 por persona, que se descuentan de la cuenta.", safe: "Solo los que nadan bien, sin alcohol, y volver antes del viento de la tarde.", on: { 16: "11:15 am. Es el plan del día. Con resaca, no salten." } },
-    { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago. Horario: Dato no disponible.", safe: "De día, en grupo, chaleco en la lancha.", on: { 16: "Al mediodía, solo si cambian Casa del Mundo por San Marcos." } },
+    { t: "Plataforma de Cerro Tzankujil", n: "San Marcos La Laguna: senderito y salto al lago. Horario: Dato no disponible.", safe: "De día, en grupo, chaleco en la lancha.", on: { 16: "Al mediodía, solo si cambian Casa del Mundo por San Marcos.", 17: "Cerca de las 11 am, durante el paseo por San Marcos, si alcanza el tiempo." } },
     { t: "JetSki", n: "Selina Atitlán (Panajachel) alquila por hora. Precio: Dato no disponible.", safe: "Solo en la mañana: en la tarde sopla el xocomil. Chaleco siempre, nada de alcohol y lejos de lanchas y nadadores. Revisen el equipo y pregunten qué cubre el depósito antes de firmar.", on: { 17: "En la mañana, solo si no van al Rostro Maya." } },
     { t: "Tirolesas en la Reserva Natural Atitlán", n: "En Panajachel, sin lancha. Q375 o Q490 con entrada. Detalles en Tips › Planes turísticos.", safe: "Confirmen el límite de peso al reservar.", on: { 16: "Salida de 11 am o 1 pm, en lugar de Casa del Mundo.", 17: "Solo si no van al Rostro Maya: salida de 9 u 11 am." } },
     { t: "Parapente", n: "Q650–900 por persona. Reserven al menos un día antes.", safe: "Pidan la certificación del piloto. Con viento, no.", on: { 17: "Entre 8 y 11 am, solo si no van al Rostro Maya." } },
@@ -342,8 +344,8 @@ const MOODS = [
     { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel y Jaime manejan el lunes: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 9 am." } }
   ] },
   { id: "pueblos", name: "Pueblos y cultura", plans: [
-    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del mediodía.", on: { 17: "8:30 a 11:30 am, al bajar del Rostro Maya. Es el plan del día." } },
-    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana, volver a la 1 pm y llevar efectivo.", on: { 16: "A las 10:45 am, en lugar de Casa del Mundo." } },
+    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del viento de la tarde.", on: { 17: "8:30 a 10:30 am, al bajar del Rostro Maya. Es el plan del día." } },
+    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana, volver antes de la 1 pm y llevar efectivo.", on: { 16: "A las 10:45 am, solo si cancelan La Casa del Mundo.", 17: "10:45 am a 12 pm, después de San Juan. Es el plan del día." } },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto.", safe: "Ir y volver de día; acuerden el precio antes: en diciembre a un turista le pidieron Q125 por el tuk-tuk.", on: { 16: "A las 11 am, en lugar de Casa del Mundo.", 17: "En la mañana, solo si no van al Rostro Maya ni a San Juan." } },
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía. En noviembre circuló el caso de una turista a la que dos vendedoras siguieron hasta la lancha pidiéndole dinero. Una fuente reporta protestas en julio de 2026: pregunten cómo está antes de ir.", on: { 16: "A las 11 am, en lugar de Casa del Mundo." } },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar del Rostro Maya y San Juan." } }
@@ -441,13 +443,15 @@ const FOOD = [
   { name: "Guajimbo's", town: "Panajachel · Calle Santander", what: "Parrilla, carnes", try: "la parrillada, con pan de ajo y salsa de hongos (se cobra aparte).", price: "$$", note: "A veces con música en vivo.", on: { 15: "Cena, antes de bailar" } },
   { name: "Hana", town: "Panajachel · Calle Santander", what: "Japonés: sushi y ramen", try: "gyozas, tempura de camarón y tonkotsu don. El sushi tiene reseñas divididas.", price: "$$", note: "Abre a las 12 pm (Google Maps, nov 2026).", on: { 16: "Cena", 17: "Cena" } },
   { name: "Sunset Café", town: "Panajachel · orilla del lago", what: "Cena casual con vista", try: "la comida mexicana, que es su fuerte según Fodor's. Plato exacto: Dato no disponible.", price: "$$", note: "Para el atardecer. Lleguen unos 90 min antes para alcanzar mesa en la terraza.", on: { 16: "Atardecer" } },
-  { name: "Sky Café", town: "Panajachel", what: "Café en azotea con vista al volcán", try: null, price: "$$", note: "Va bien para desayunar.", on: { 16: "Desayuno tarde", 18: "Desayuno" } },
-  { name: "Crossroads Café", town: "Panajachel", what: "Café de especialidad, brunch", try: "el burrito de desayuno o el bowl de açaí. En reseñas también alaban el pastel de zanahoria.", price: "$", note: "Cerrado los domingos; lunes a sábado, 9 am–6 pm (Google Maps, oct 2026).", on: { 16: "Desayuno tarde" } },
+  { name: "Sky Café", town: "Panajachel", what: "Café en azotea con vista al volcán", try: null, price: "$$", note: "Va bien para desayunar.", on: { 16: "Desayuno ligero", 18: "Desayuno" } },
+  { name: "Crossroads Café", town: "Panajachel", what: "Café de especialidad, brunch", try: "el burrito de desayuno o el bowl de açaí. En reseñas también alaban el pastel de zanahoria.", price: "$", note: "Cerrado los domingos; lunes a sábado, 9 am–6 pm (Google Maps, oct 2026).", on: { 16: "Desayuno ligero" } },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar, música en vivo", try: "la pizza (es grande, para compartir) o los ravioles.", price: "$$", note: "Todos los días, mediodía a medianoche (Google Maps, oct 2026).", on: { 15: "Cena, antes de bailar" } },
   { name: "Carnívoros Pana", town: "Panajachel · cerca de Calle Rancho Grande", what: "Carnes a la parrilla, negocio familiar", try: "un corte de carne; viene con papa al horno, pan con ajo y ensalada.", price: "$$", note: "Entradas desde Q40 y carnes desde Q90 (TikTok, oct 2026). Viernes y sábado, cena de 6 a 9 pm según una guía: confirmen.", on: { 15: "Cena, antes de bailar", 16: "Cena" } },
-  { name: "7 Caldos", town: "Panajachel · Calle Monte Rey", what: "Caldos y comida guatemalteca", try: "el pepián, que es lo más elogiado en reseñas. Los caldos tienen opiniones divididas.", price: "$$", note: "Recomendado en TikTok (feb 2026). Abre a las 8 am; cierra a las 9 pm, y a las 10 pm viernes y sábado (Apple Maps).", on: { 16: "Cena", 17: "Almuerzo" } },
-  { name: "Humaya", town: "Panajachel · dentro de Casa Cakchiquel", what: "Cocina guatemalteca creativa", try: "la Fiesta Crocante y el tiramisú de mole.", price: "$$$", note: "Recomendado en TikTok (jun 2026). De 12 a 9 pm, cierra los lunes (Apple Maps).", on: { 17: "Cena especial" } },
-  { name: "Hotel Jardines del Lago", town: "Panajachel · orilla del lago", what: "Desayuno con vista al lago", try: null, price: null, note: "Recomendado en TikTok (ago 2026) por la vista. Confirmen que reciben a quienes no se hospedan.", on: { 16: "Desayuno tarde", 18: "Desayuno" } },
+  { name: "7 Caldos", town: "Panajachel · Calle Monte Rey", what: "Caldos y comida guatemalteca", try: "el pepián, que es lo más elogiado en reseñas. Los caldos tienen opiniones divididas.", price: "$$", note: "Un viajero comió pepián y antojitos por unos $20 (TikTok, 23 oct 2026). Abre a las 8 am; cierra a las 9 pm, y a las 10 pm viernes y sábado (Apple Maps).", on: { 16: "Cena", 17: "Almuerzo" } },
+  { name: "Humaya", town: "Panajachel · dentro de Casa Cakchiquel", what: "Cocina guatemalteca creativa", try: "la Fiesta Crocante y el tiramisú de mole.", price: "$$$", note: "No encontramos reseñas de los últimos 3 meses; la última es de jun 2026. De 12 a 9 pm, cierra los lunes (Apple Maps).", on: { 17: "Cena especial" } },
+  { name: "Deli Jasmín", town: "Panajachel", what: "Desayunos en un patio con jardín", try: null, price: null, note: "Sale en un video de desayunos del 19 dic 2026. Solo efectivo.", on: { 16: "Desayuno ligero", 18: "Desayuno" } },
+  { name: "Flor de Café", town: "Panajachel", what: "Desayuno con vista al lago", try: null, price: null, note: "Una viajera lo recomienda por la comida y la vista (TikTok, 17 nov 2026).", on: { 16: "Desayuno ligero", 18: "Desayuno" } },
+  { name: "Limoncello", town: "Panajachel", what: "Restaurante para almorzar", try: null, price: null, note: "Lo recomienda alguien que va seguido (TikTok, 28 oct 2026).", on: { 17: "Almuerzo" } },
   { name: "Hotel Atitlán (restaurante)", town: "Panajachel · extremo norte", what: "Cena elegante junto al lago", try: null, price: "$$$", note: "Si quieren una noche especial. Tiene brunch de fin de semana (OpenTable).", on: { 17: "Cena especial" } }
 ];
 const PRICE_LEVELS = { "$": "Económico", "$$": "Gama media", "$$$": "Alta gama" };
@@ -466,10 +470,10 @@ const DISHES = [
   ["Pollo Campero", "Pollo frito de la cadena que nació en Guatemala. Para comparar con el de El Salvador."]
 ];
 
-/* Los 3 pueblos que más le llaman la atención al grupo (27 dic 2026). day = estado en el itinerario */
+/* Los 3 pueblos del viaje. day = estado en el itinerario */
 const TOP_TOWNS = [
-  { name: "San Juan La Laguna", day: "Domingo 17, de 8:30 a 11:30 am", what: "Murales, tejidos con tintes naturales, chocolate y café. Lancha pública desde Panajachel: Q25.", todo: "Escojan una o dos cosas: ver el tejido en una cooperativa, probar chocolate o caminar entre los murales.", safe: "Vuelvan antes del mediodía. Pregunten el precio antes de comprar." },
-  { name: "San Marcos La Laguna", day: "Por decidir: sábado 16, en lugar de La Casa del Mundo", what: "Cafés, callecitas a pie y ambiente relajado. Lancha pública desde Panajachel: Q25, 20–25 min.", todo: "Cerro Tzankujil: sendero corto y plataforma para tirarse al lago. Entrada de unos Q20–25, por confirmar.", safe: "Vuelvan a la 1 pm, antes del oleaje. Al lago, solo quien nade bien y sin alcohol." },
+  { name: "San Juan La Laguna", day: "Domingo 17, de 8:30 a 10:30 am", what: "Murales, tejidos con tintes naturales, chocolate y café. Lancha pública desde Panajachel: Q25.", todo: "Escojan una o dos cosas: ver el tejido en una cooperativa, probar chocolate o caminar entre los murales.", safe: "Es domingo: confirmen qué cooperativas abren. Pregunten el precio antes de comprar." },
+  { name: "San Marcos La Laguna", day: "Domingo 17, de 10:45 am a 12 pm, de paso hacia Panajachel", what: "Cafés, callecitas a pie y ambiente relajado. Lancha pública desde Panajachel: Q25, 20–25 min.", todo: "Cerro Tzankujil: sendero corto y plataforma para tirarse al lago. Entrada de unos Q20–25, por confirmar.", safe: "Opcional: si hay viento o están cansados, vuelvan directo desde San Juan. Al lago, solo quien nade bien y sin alcohol." },
   { name: "Panajachel", day: "Del viernes 15 al lunes 18: aquí dormimos", what: "Restaurantes, cajeros, tiendas y la salida de las lanchas. Se recorre a pie.", todo: "Compras en Calle Santander, atardecer a la orilla del lago y bailar el viernes.", safe: "Celular y billetera adelante en Calle Santander y en el muelle. De noche, los seis juntos." }
 ];
 
@@ -496,7 +500,7 @@ const PARTY_INFO = {
 /* Fiesta. Fuentes: TikTok y web de Tipzy Goat (27 dic 2026), Google Maps, SalsaVida. Sócrates y Chapiteau se quitaron: sin publicaciones recientes en TikTok. Horarios cambian: confirmar. */
 const PARTY = [
   { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Nuestra primera opción: el viernes es su noche de reggaetón. Confirmen esa semana que hay evento. Abre hasta la 1 am, con happy hour de 6 a 9 pm según su Instagram (7 dic); su web dice hasta las 10." },
-  { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y discoteca de noche, con DJ", cover: null, note: "Plan B del viernes: un DJ publicó ahí un video de mayo de 2026 con las etiquetas perreo y reguetón antiguo. Pregunten qué ponen ese viernes. Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am: confirmen." },
+  { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y discoteca de noche, con DJ", cover: null, note: "Plan B del viernes: el 19 de noviembre anunciaba baile y tragos en su TikTok. El reguetón solo lo vimos en un video de un DJ, de mayo de 2026. Pregunten qué ponen ese viernes. Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am: confirmen." },
   { name: "El Aleph", town: "Panajachel · zona viva", what: "Discoteca con DJ y mezclas en vivo", cover: null, note: "Sigue activa: el 24 dic 2026 anunció en TikTok su fiesta de fin de año. Tipo de música y horario de enero: Dato no disponible." },
   { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Hay videos de fiestas de oct 2026. Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar y música en vivo el fin de semana", cover: null, note: "Abre hasta medianoche (Google Maps, oct 2026). Bueno para empezar la noche." },
@@ -576,7 +580,7 @@ const CHECK = {
 /* Votaciones: ideas para que cada quien marque. id único. */
 const VOTES = [
   { id: "jetski", t: "JetSki el domingo en la mañana, en lugar del Rostro Maya" },
-  { id: "sanmarcos", t: "San Marcos La Laguna el sábado, en lugar de Casa del Mundo" },
+  { id: "sanmarcos", t: "San Marcos La Laguna el domingo, después de San Juan" },
   { id: "bailar-pana", t: "Salir a bailar el viernes en Panajachel" },
   { id: "sanjuan", t: "San Juan La Laguna el domingo, después del Rostro Maya" },
   { id: "chichi", t: "Cambiar el domingo por el mercado de Chichicastenango" },
@@ -616,8 +620,11 @@ const SOURCES = [
   ["TikTok: reguetón en Atlantis, Panajachel (may 2026)", "https://www.tiktok.com/@djruflexgt/video/7643982734330793237"],
   ["TikTok: Carnívoros Pana (oct 2026)", "https://www.tiktok.com/@pimela.cute/video/7696613608696089877"],
   ["TikTok: Humaya (jun 2026)", "https://www.tiktok.com/@pimela.cute/video/7648809049110367496"],
-  ["TikTok: 7 Caldos (feb 2026)", "https://www.tiktok.com/@roamingbee_/video/7610229486306479391"],
-  ["TikTok: desayuno en Hotel Jardines del Lago (ago 2026)", "https://www.tiktok.com/@benaventurasgt/video/7670538208035441940"],
+  ["TikTok: Lena's Atlantis (19 nov 2026)", "https://www.tiktok.com/@lenasatlantis/video/7709738504930053396"],
+  ["TikTok: desayunos en Panajachel, Deli Jasmín (19 dic 2026)", "https://www.tiktok.com/@samanthasg49/video/7721122090094546183"],
+  ["TikTok: desayuno en Flor de Café (17 nov 2026)", "https://www.tiktok.com/@gabrielatravels_/video/7708969263251328287"],
+  ["TikTok: almuerzo en Limoncello (28 oct 2026)", "https://www.tiktok.com/@kaseymeetsworld/video/7701710178588183821"],
+  ["TikTok: 7 Caldos (23 oct 2026)", "https://www.tiktok.com/@jaylonjahmal/video/7699942532465102093"],
   ["Tipzy Goat: bebidas y eventos (27 dic 2026)", "https://tipzygoat.com/daily-events/"],
   ["TikTok: Tipzy Goat", "https://www.tiktok.com/@tipzygoat"],
   ["TikTok: El Aleph (24 dic 2026)", "https://www.tiktok.com/@elaleph.panajache"],
