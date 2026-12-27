@@ -243,7 +243,7 @@ const DAYS = [
       ["12:30 pm", "Almuerzo en Panajachel", "Algo cerca de la casa, para llegar pronto a la siesta.", []],
       ["1:30–5:30 pm", "Siesta larga", "Se levantaron a las 3:30 am. Sin esta siesta, la fiesta no rinde.", ["rest"]],
       ["7:00 pm", "Cena y previa", "Cenen bien antes de tomar.", []],
-      ["9:00 pm", "Salir a bailar en Panajachel", "Pana Rock Café abre hasta la 1 am. Sócrates, El Aleph y Chapiteau: confirmen que sigan abiertos.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por la Calle Santander. Poco efectivo y una sola tarjeta. Nada de lancha de noche."],
+      ["9:00 pm", "Salir a bailar en Panajachel", "Empiecen en Tipzy Goat: sábado de DJ desde las 8 pm, happy hour hasta las 10 y cierra a la 1 am. Otras: El Aleph, Lena's Atlantis o Pana Rock Café.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha de noche."],
       ["1:00 am", "A dormir, sin alarma", "El domingo no hay nada antes de las 10 am.", ["rest"]]
     ]
   },
@@ -321,7 +321,7 @@ const MOODS = [
   { id: "fiesta", name: "Fiesta", plans: [
     { t: "Brindis de bienvenida en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 15: "En la noche, cortito: el sábado salen a las 4 am al Rostro Maya." } },
     { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 16: "En la noche, antes de salir a bailar." } },
-    { t: "Bailar en Panajachel", n: "Pana Rock Café, Sócrates, El Aleph o Chapiteau (confirmen que sigan abiertas).", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 16: "En la noche. Es la noche de fiesta del viaje." } },
+    { t: "Bailar en Panajachel", n: "Tipzy Goat (DJ los sábados), El Aleph, Lena's Atlantis o Pana Rock Café.", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 16: "En la noche. Es la noche de fiesta del viaje." } },
     { t: "Bailar en San Pedro, durmiendo allá", n: "Más ambiente que Panajachel, pero hay que pagar cuartos esa noche.", safe: "No vuelvan en lancha de noche. Lleven DUI original.", on: { 16: "Solo si duermen en San Pedro. De San Juan se van directo para allá." } },
     { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel y Jaime manejan el lunes: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 9 am." } }
   ] },
@@ -453,23 +453,28 @@ const TOURS = [
   { name: "Senderos de la Reserva Natural Atitlán", price: "Q90 por adulto", what: "Caminatas de 20 min a 1 h, para ir con calma. Abre todos los días de 8 am a 5 pm. Precio de nov 2026.", when: "domingo al mediodía, en lugar de Casa del Mundo, o el sábado si no van al Rostro Maya.", safe: "Vayan de día y en grupo." },
   { name: "Tour de café en San Juan (cooperativa La Voz)", price: "Cerca de Q175 por persona", what: "Dura de 60 a 90 min. El precio viene de un viajero en 2024: pregunten antes.", when: "sábado, durante el paseo por San Juan. Escojan esto o los tejidos, para no correr.", safe: "Regresen en lancha antes del mediodía." },
   { name: "Tejidos en San Juan", price: "Recorrido de 20 min gratis; talleres de Q65 a Q275", what: "Ven cómo tiñen y tejen el algodón. El taller corto dura 1 h.", when: "sábado, durante el paseo por San Juan." },
+  { name: "Mirador Kaqasiiwaan, en San Juan", price: "Q30 por persona, según TikTok", what: "Vista del lago desde lo alto del cerro, con subida a pie. Sale en una guía de TikTok de nov 2026. Confirmen el precio.", when: "sábado, durante el paseo por San Juan, si todavía tienen energía. Si no, sáltenlo.", safe: "Suban de día y en grupo, con agua. Lleven efectivo." },
+  { name: "Mirador Jireh Chosiwan, en Santa Clara", price: null, what: "Lugar recreativo en un cerro, con vista al lago. Lo recomienda un video del 14 dic 2026, que lo llama muy barato.", when: "solo como plan B del Rostro Maya: está en el mismo municipio.", safe: "Confirmen precio, horario y acceso antes de ir." },
+  { name: "Day pass en Zoola, San Pedro", price: "Q60 por persona (TikTok, nov 2026)", what: "Hostal con piscina, para pasar el día sin hospedarse.", when: "domingo de día, en lugar de Casa del Mundo.", safe: "Una reseña de marzo de 2026 dice que la piscina estaba sucia: pregunten cómo está. Regresen en lancha antes de las 4 pm." },
   { name: "Parapente sobre el lago", price: "Q650–900 por persona", what: "Vuelo de 15 a 35 min con piloto. Mejor entre 8 y 11 am. Reserven al menos un día antes.", when: "domingo en la mañana, solo si no salieron a bailar el sábado.", safe: "En Guatemala no hay una regulación formal: pidan la certificación del piloto y pregunten por el seguro. Si hay viento, no vuelen." },
   { name: "Ruinas mayas de Iximché", price: "Q50 por extranjero", what: "Sitio kaqchikel, a unos 90 min de Panajachel. Ocupa de 5 a 7 h en total.", when: "solo si cambian todo el domingo. Es más carretera: lo dejaríamos para otro viaje.", safe: "Salgan temprano y regresen con luz." }
 ];
 
-/* Vestimenta y precios para salir. Ningún lugar publica cover ni código (buscado el 27 dic 2026) */
+/* Vestimenta y precios para salir. Solo Tipzy Goat publica precios; nadie publica cover ni código (27 dic 2026) */
 const PARTY_INFO = {
-  price: "Ninguno publica cover ni precios de bebidas: Dato no disponible. Antes de sentarse, pregunten por el cover, el consumo mínimo y si la propina va incluida.",
+  price: "Tipzy Goat (su web, 27 dic 2026): cerveza Q20–35, mixtos Q30, cocteles Q40–45. En happy hour: cuba libre o gin tonic Q15, 2 Gallo o Corona por Q40, cubetazo Q80. De los demás: Dato no disponible. El cover no lo publica ninguno: antes de sentarse, pregunten por el cover, el consumo mínimo y si la propina va incluida.",
   wear: "Código de vestimenta: Dato no disponible. Nuestra sugerencia: casual arreglado, con jeans o pantalón y tenis limpios o zapato cómodo, porque hay calles empedradas. Eviten sandalias, traje de baño y joyas. Lleven chumpa: de noche baja a unos 12 °C."
 };
 
-/* Fiesta. Fuentes: Lonely Planet, Fodor's, SalsaVida (2026). Horarios cambian: confirmar. */
+/* Fiesta. Fuentes: TikTok y web de Tipzy Goat (27 dic 2026), Google Maps, SalsaVida. Sócrates y Chapiteau se quitaron: sin publicaciones recientes en TikTok. Horarios cambian: confirmar. */
 const PARTY = [
-  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Martes a domingo hasta la 1 am (Google Maps, oct 2026). Es el que tiene horario más reciente. En reseñas dicen que las bebidas tienen buen precio, pero una se queja del consumo mínimo por mesa." },
+  { name: "Tipzy Goat", town: "Panajachel · Calle Principal, junto al banco G&T", what: "Bar neón con pista de baile, DJ y juegos (billar, futbolito, beer pong)", cover: null, note: "Nuestra primera opción para el sábado: noche de DJ desde las 8 pm; el viernes es de reggaetón. Abre hasta la 1 am. Happy hour de 6 a 10 pm. Activo en TikTok (nov 2026)." },
+  { name: "El Aleph", town: "Panajachel · zona viva", what: "Discoteca con DJ y mezclas en vivo", cover: null, note: "Sigue activa: el 24 dic 2026 anunció en TikTok su fiesta de fin de año. Horario de enero: Dato no disponible." },
+  { name: "Lena's Atlantis", town: "Panajachel · Calle Principal", what: "Restaurante de día y fiesta de noche, con cocteles", cover: null, note: "Activo en TikTok (nov 2026). Un listado indica DJ de miércoles a sábado, de 9 pm a 1 am, pero los horarios no coinciden: confirmen." },
+  { name: "Pana Rock Café", town: "Panajachel · Calle Santander", what: "Bar con rock latino y bandas en vivo", cover: null, note: "Martes a domingo hasta la 1 am (Google Maps, oct 2026). Anunció banda en TikTok en nov 2026. Una reseña se queja del consumo mínimo por mesa." },
+  { name: "Azul Rosa", town: "Panajachel · Calle del Embarcadero", what: "Club de música electrónica junto al lago", cover: null, note: "Solo si les gusta el techno o el house. En TikTok dice que abre de miércoles a domingo (2026); la hora de cierre no coincide entre fuentes." },
   { name: "Circus Bar", town: "Panajachel", what: "Pizza, bar y música en vivo el fin de semana", cover: null, note: "Abre hasta medianoche (Google Maps, oct 2026). Bueno para empezar la noche." },
-  { name: "Sócrates Disco / El Aleph / Chapiteau", town: "Panajachel", what: "Discotecas para bailar hasta tarde", cover: null, note: "La opción del plan: cerca de la casa y se vuelve caminando en grupo. Info de Fodor's, puede estar desactualizada: confirmen que sigan abiertas." },
-  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." },
-  { name: "Calle Principal de bares", town: "San Pedro La Laguna", what: "Varios bares seguidos", cover: null, note: "Igual: solo si duermen ahí." },
+  { name: "Bar Sublime", town: "San Pedro La Laguna", what: "DJ con bachata, salsa, reggaetón y house", cover: null, note: "Hay videos de fiestas de oct 2026. Solo si duermen en San Pedro esa noche: volver a Panajachel sería en lancha privada, de noche." }
 ];
 
 /* Precios útiles (por persona). Fuentes y fechas en note. */
@@ -556,6 +561,12 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["Tipzy Goat: bebidas y eventos (27 dic 2026)", "https://tipzygoat.com/daily-events/"],
+  ["TikTok: Tipzy Goat", "https://www.tiktok.com/@tipzygoat"],
+  ["TikTok: El Aleph (24 dic 2026)", "https://www.tiktok.com/@elaleph.panajache"],
+  ["TikTok: Lago de Atitlán en 2 días (nov 2026)", "https://www.tiktok.com/@andresoguate/video/7712109058634943765"],
+  ["TikTok: Mirador Jireh Chosiwan (dic 2026)", "https://www.tiktok.com/@angelbuka.gt/video/7719320536517463304"],
+  ["TikTok: day pass en Zoola (nov 2026)", "https://www.tiktok.com/@atitlan_increible/video/7710064421271375105"],
   ["Hoteles en Panajachel: Pana Rock, reseñas (may 2022)", "https://www.hotelespanajachel.com/pana-rock/"],
   ["Tripadvisor: Pana Rock, reseñas", "https://www.tripadvisor.com/Restaurant_Review-g292008-d4546719-Reviews-Pana_Rock-Panajachel_Lake_Atitlan_Solola_Department_Western_Highlands.html"],
   ["Culture Trip: platos típicos de Guatemala", "https://theculturetrip.com/central-america/guatemala/articles/14-delicious-dishes-you-cant-leave-guatemala-without-trying"],
