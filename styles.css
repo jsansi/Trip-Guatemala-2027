@@ -321,6 +321,8 @@ button { cursor: pointer; }
 .sos-w h3 { color: var(--red); margin-bottom: var(--s2); }
 .sos li { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .sos li:first-child { border-top: 0; }
+.sos li > div { min-width: 0; }
+@media (max-width: 360px) { .sos li { flex-wrap: wrap; } }
 .sos small { display: block; color: var(--ink-2); font-size: .82rem; }
 .src { margin-bottom: var(--s4); }
 .sources { display: grid; gap: 6px; font-size: .88rem; margin-bottom: var(--s2); }

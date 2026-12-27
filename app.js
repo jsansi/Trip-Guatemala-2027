@@ -348,7 +348,6 @@
   function renderGuide() {
     const nd = (v) => (v == null ? `<span class="na">${NA}</span>` : esc(v));
     $("#places").innerHTML = Object.entries(PLACES).map(([id, p]) => `<li data-id="${id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></li>`).join("");
-    $("#top-towns").innerHTML = TOP_TOWNS.map((t) => `<li><b>${esc(t.name)}</b><span class="when">${esc(t.day)}</span><span>${esc(t.what)}</span><span><b>Qué hacer:</b> ${esc(t.todo)}</span><span class="safe">${icon("shield")}${esc(t.safe)}</span></li>`).join("");
     $("#shop-distance").textContent = SHOPS.distance;
     $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
     $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
