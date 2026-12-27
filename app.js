@@ -253,15 +253,29 @@
       <h3 class="day-title">${esc(d.title)}</h3>
       <ol class="timeline">${d.ev.map(([t, x, n, tags, safe]) => `
         <li><time>${esc(t)}</time><div><p class="ev-t">${esc(x)}${(tags || []).map((g) => ` <span class="tag tag-${g}">${TAGS[g]}</span>`).join("")}</p>${n ? `<p class="ev-n">${esc(n)}</p>` : ""}${safe ? `<p class="ev-safe"><b>Seguridad</b> ${esc(safe)}</p>` : ""}</div></li>`).join("")}
-      </ol>`;
+      </ol>${d.alt ? `<p class="ev-safe"><b>Plan alterno</b> ${esc(d.alt)}</p>` : ""}`;
     $$("#day-tabs button").forEach((b) => b.addEventListener("click", () => { curDay = +b.dataset.i; renderPlan(); renderMoods(); drawLake(); }));
     $("#map-w").hidden = !d.places.length;
+    renderDayInfo(d);
   }
+  // Avisos, obras y restaurantes del día elegido. Sin datos ese día, la sección no sale
+  function renderDayInfo(d) {
+    const n = +d.date.slice(8), li = (xs) => (xs || []).map((x) => `<li>${esc(x)}</li>`).join("");
+    $("#day-ojo").innerHTML = li(d.ojo); $("#s-ojo").hidden = !(d.ojo || []).length;
+    $("#day-obras").innerHTML = li(d.obras); $("#s-obras").hidden = !(d.obras || []).length;
+    const rank = (f) => ["Desayuno", "Almuerzo", "Café", "Atardecer", "Cena"].findIndex((m) => f.on[n].startsWith(m));
+    const eat = FOOD.filter((f) => f.on[n]).sort((a, b) => rank(a) - rank(b));
+    $("#food-title").textContent = `Dónde comer el ${dayName(d)}`;
+    $("#day-eat").textContent = d.eat || "";
+    $("#food").innerHTML = eat.map((f) => `<li><div><b>${esc(f.name)}</b><p class="try"><b>${esc(f.on[n])}</b></p><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p><p class="try"><b>Prueben:</b> ${f.try ? esc(f.try) : `<span class="na">${NA}</span>`}</p></div>${f.price ? `<span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span>` : `<span class="lvl"><small>Precio: ${NA}</small></span>`}</li>`).join("");
+    $("#food").hidden = $("#food-note").hidden = !eat.length;
+  }
+  const dayName = (d) => new Date(d.date + "T12:00:00").toLocaleDateString("es-SV", { weekday: "long" });
   let mood = store.get("mood", MOODS[0].id);
   // Solo muestra los ánimos y planes que caben en el día elegido arriba
   function renderMoods() {
     const d = DAYS[curDay], n = +d.date.slice(8);
-    const name = new Date(d.date + "T12:00:00").toLocaleDateString("es-SV", { weekday: "long" });
+    const name = dayName(d);
     const avail = MOODS.map((m) => ({ ...m, plans: m.plans.filter((p) => p.on[n]) })).filter((m) => m.plans.length);
     const m = avail.find((x) => x.id === mood) || avail[0];
     $("#s-mood").hidden = !m;
@@ -336,7 +350,6 @@
     $("#shop-distance").textContent = SHOPS.distance;
     $("#shops").innerHTML = SHOPS.stores.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.where)}. ${esc(x.what)}</span></li>`).join("");
     $("#shop-safety").innerHTML = SHOPS.safety.map((x) => `<li>${esc(x)}</li>`).join("");
-    $("#food").innerHTML = FOOD.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}${f.note ? ". " + esc(f.note) : ""}</p><p class="try"><b>Prueben:</b> ${f.try ? esc(f.try) : `<span class="na">${NA}</span>`}</p></div><span class="lvl" title="${PRICE_LEVELS[f.price]}">${f.price}<small>${PRICE_LEVELS[f.price]}</small></span></li>`).join("");
     $("#tours").innerHTML = TOURS.map((t) => `<li><b>${esc(t.name)}</b><span class="when">${nd(t.price)}</span><span>${esc(t.what)}</span><span><b>Cuándo:</b> ${esc(t.when)}</span>${t.safe ? `<span class="safe">${icon("shield")}${esc(t.safe)}</span>` : ""}</li>`).join("");
     $("#dishes").innerHTML = DISHES.map((d) => `<li>${esc(d)}</li>`).join("");
     $("#party").innerHTML = PARTY.map((f) => `<li><div><b>${esc(f.name)}</b><small>${esc(f.town)}</small><p>${esc(f.what)}. ${esc(f.note)}</p></div><span class="lvl">${f.cover ? esc(f.cover) : ""}<small>${f.cover ? "cover" : "Cover: " + NA}</small></span></li>`).join("");

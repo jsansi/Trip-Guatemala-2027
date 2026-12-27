@@ -303,7 +303,7 @@ button { cursor: pointer; }
 .list-lvl small { display: block; color: var(--ink-2); font-size: .85rem; }
 .list-lvl p { font-size: .9rem; color: var(--ink-2); margin-top: 2px; }
 .list-lvl .try { color: var(--ink); margin-top: var(--s1); }
-.lvl { flex: none; text-align: right; font: 400 1.2rem/1.1 var(--display); color: var(--green); letter-spacing: .04em; }
+.lvl { flex: none; max-width: 96px; text-align: right; font: 400 1.2rem/1.1 var(--display); color: var(--green); letter-spacing: .04em; }
 .lvl small { font: 400 .75rem var(--body); color: var(--ink-2); letter-spacing: 0; }
 .pills-l { display: flex; flex-wrap: wrap; gap: 6px; }
 .pills-l li { padding: 4px 12px; border-radius: var(--pill); background: var(--yellow-l); color: var(--yellow-d); font-size: .88rem; font-weight: 600; }

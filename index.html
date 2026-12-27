@@ -148,7 +148,7 @@
       <details class="help" id="help">
         <summary>Cómo funciona esta página</summary>
         <ul class="help-l">
-          <li><b>Abajo:</b> «Antes» para decidir y preparar, «Durante» para el plan de cada día, «Tips» para restaurantes, tours, compras y seguridad, y «Dinero» para el conversor y los gastos.</li>
+          <li><b>Abajo:</b> «Antes» para decidir y preparar, «Durante» para el plan de cada día y dónde comer, «Tips» para tours, compras y seguridad, y «Dinero» para el conversor y los gastos.</li>
           <li><b>Convertir (arriba):</b> convierte quetzales y dólares desde cualquier pantalla.</li>
           <li><b>Etiquetas del plan:</b> <span class="tag tag-rest">Descanso</span> tiempo libre · <span class="tag tag-res">Reservar</span> hay que apartar · <span class="tag tag-warn">Ojo</span> cuidado · <span class="tag tag-tbd">Por confirmar</span> falta un dato.</li>
           <li><b>Votos, gastos y maleta</b> se guardan solo en tu celular. Para que el grupo los vea, usen los botones de WhatsApp.</li>
@@ -172,6 +172,22 @@
       </details>
 
       <div class="secs">
+        <details class="sec" id="s-ojo" open>
+          <summary><span class="sec-t"><b>Ojo con robos y estafas</b><small>Lo que hay que cuidar este día</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="sec-b"><ul class="bul" id="day-ojo"></ul></div>
+        </details>
+        <details class="sec" id="s-obras" open>
+          <summary><span class="sec-t"><b>Obras, tráfico y rutas alternas</b><small>Revisado el 27 dic 2026</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="sec-b"><ul class="bul" id="day-obras"></ul></div>
+        </details>
+        <details class="sec" id="g-comida" open>
+          <summary><span class="sec-t"><b id="food-title">Dónde comer</b><small>Restaurantes y qué pedir en cada uno</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="sec-b">
+            <p class="hint" id="day-eat"></p>
+            <ul class="list-lvl" id="food"></ul>
+            <p class="note" id="food-note">Niveles de precio según livinginguatemala.com (dic 2026). Los platos salen de guías y reseñas: el menú puede haber cambiado.</p>
+          </div>
+        </details>
         <details class="sec" id="s-mood" open>
           <summary><span class="sec-t"><b id="mood-title">¿Qué hacemos?</b><small id="mood-sub">Planes según el ánimo del grupo</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
           <div class="sec-b">
@@ -181,7 +197,7 @@
         </details>
       </div>
 
-      <a class="btn btn-ghost" href="#tips">Ver recomendaciones y tours</a>
+      <a class="btn btn-ghost" href="#tips">Ver tours y recomendaciones</a>
 
       <section class="sos-w" id="g-sos" aria-labelledby="h-sos">
         <h3 id="h-sos">Emergencias</h3>
@@ -197,14 +213,9 @@
       <p class="stage-lede">Sirven para cualquier día del viaje. El plan de cada día está en «Durante».</p>
 
       <div class="secs">
-        <details class="sec" id="g-comida">
-          <summary><span class="sec-t"><b>Dónde comer</b><small>Restaurantes y qué pedir en cada uno</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <div class="sec-b">
-            <p class="note">Niveles de precio según livinginguatemala.com (dic 2026). Los platos salen de guías y reseñas: el menú puede haber cambiado.</p>
-            <ul class="list-lvl" id="food"></ul>
-            <h3 class="sub">Platos que hay que probar</h3>
-            <ul class="pills-l" id="dishes"></ul>
-          </div>
+        <details class="sec" id="g-platos">
+          <summary><span class="sec-t"><b>Platos típicos</b><small>Los que hay que probar</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="sec-b"><ul class="pills-l" id="dishes"></ul></div>
         </details>
         <details class="sec" id="g-tours">
           <summary><span class="sec-t"><b>Planes turísticos</b><small>Tirolesas, parapente, café y más</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
