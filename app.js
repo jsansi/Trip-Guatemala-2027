@@ -422,7 +422,7 @@
   }
 
   /* ---------- Pagos compartidos ----------
-     Pago: {id, u, desc, cat, amt, cur, rate, payer, split[], day}. day = "antes" o la fecha de DAYS.
+     Pago: {id, u, desc, cat, amt, cur, rate, payer, split[], parts?, day}. parts = monto de cada quien si no es en partes iguales. day = "antes" o la fecha de DAYS.
      Transferencia: {id, u, type:"transfer", from, to, usd, d}. d = cuánto cambia la cuenta de cada persona.
      Borrado: {id, u, del:true}: se conserva para que al juntar listas no reaparezca.
      u = última vez que se cambió. Al juntar dos listas gana la versión más nueva de cada id. */
@@ -431,7 +431,7 @@
   let byCouple = store.get("byCouple", true);
   let payMode = store.get("payMode", "varias");
   let cardOwner = store.get("cardOwner", PEOPLE[0].id);
-  let editing = null;
+  let editing = null, splitMode = "igual";
   const saveExp = () => { store.set("exp", exp); renderExp(); };
   const isTransfer = (e) => e.type === "transfer";
   const live = () => exp.filter((e) => !e.del);
@@ -450,7 +450,7 @@
       if (isTransfer(e)) { Object.entries(e.d || { [e.from]: e.usd, [e.to]: -e.usd }).forEach(([id, v]) => { if (L[id]) L[id].tr += v; }); return; }
       const usd = toUSD(e);
       if (L[e.payer]) L[e.payer].puso += usd;
-      e.split.forEach((id) => { if (L[id]) L[id].toca += usd / e.split.length; });
+      e.split.forEach((id) => { if (L[id]) L[id].toca += e.parts ? (usd * (e.parts[id] || 0)) / e.amt : usd / e.split.length; });
     });
     Object.values(L).forEach((x) => (x.bal = x.puso - x.toca + x.tr));
     return L;
@@ -478,11 +478,13 @@
     const L = ledger(), usd = Math.round(m * 100) / 100, delta = {};
     const spread = (u, sign) => { const ids = unitIds(u), tot = ids.reduce((s, id) => s + L[id].bal, 0); ids.forEach((id) => (delta[id] = sign * usd * (Math.abs(tot) > 0.001 ? L[id].bal / tot : 1 / ids.length))); };
     spread(d, 1); spread(c, -1);
-    const from = unitIds(d)[0], to = unitIds(c)[0];
+    pushTransfer(unitIds(d)[0], unitIds(c)[0], usd, delta, byCouple);
+  }
+  function pushTransfer(from, to, usd, delta, pair) {
     // Mismo id si dos celulares marcan la misma transferencia el mismo día: no se cuenta doble al juntar
     let id = `x-${from}-${to}-${Math.round(usd * 100)}-${new Date().toLocaleDateString("en-CA")}`;
     while (live().some((e) => e.id === id)) id += "b";
-    exp = exp.filter((e) => e.id !== id).concat({ id, u: now(), type: "transfer", from, to, usd, d: delta, pair: byCouple });
+    exp = exp.filter((e) => e.id !== id).concat({ id, u: now(), type: "transfer", from, to, usd, d: delta, pair });
     saveExp();
   }
   function splitLabel(split) {
@@ -526,7 +528,7 @@
     const trs = live().filter(isTransfer);
     $("#exp-list").innerHTML = (groups.map(([n, l]) => `<li class="exp-day"><b>${esc(n)}</b><span>${fmt(l.reduce((s, e) => s + toUSD(e), 0), "usd")}</span></li>` + l.map((e) => {
       const p = person(e.payer);
-      return `<li><div class="exp-d"><b>${esc(e.desc)}</b><small>Pagó ${esc(p ? p.name : "?")} · entre ${esc(splitLabel(e.split))}${e.cat ? " · " + esc(e.cat) : ""}</small></div>
+      return `<li><div class="exp-d"><b>${esc(e.desc)}</b><small>Pagó ${esc(p ? p.name : "?")} · ${e.parts ? esc(e.split.map((id) => `${person(id).name} ${fmt(e.parts[id], e.cur)}`).join(", ")) : "entre " + esc(splitLabel(e.split))}${e.cat ? " · " + esc(e.cat) : ""}</small></div>
         <span class="exp-a">${fmt(e.amt, e.cur)}</span>
         <button type="button" class="btn btn-done" data-edit="${esc(e.id)}" aria-label="Editar ${esc(e.desc)}">Editar</button></li>`;
     }).join("")).join("") + (trs.length ? `<li class="exp-day"><b>Transferencias hechas</b></li>` + trs.map((e) => {
@@ -556,7 +558,21 @@
   function remove(id) { exp = exp.map((e) => (e.id === id ? { id, u: now(), del: true } : e)); saveExp(); }
   function setSplit(ids) { $$("#exp-split input").forEach((i) => (i.checked = ids.includes(i.value))); splitNote(); }
   // Muestra cuánto sale por persona mientras se llena el formulario
+  const readParts = () => Object.fromEntries($$("#exp-parts input").map((i) => [i.dataset.id, readAmt(i.value) || 0]).filter((x) => x[1] > 0));
+  const partsLeft = (a) => Math.round((a - Object.values(readParts()).reduce((s, v) => s + v, 0)) * 100) / 100;
+  function setSplitMode(m) {
+    splitMode = m;
+    $$("#split-mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sm === m)));
+    $("#split-eq").hidden = m !== "igual"; $("#exp-parts").hidden = m === "igual";
+    splitNote();
+  }
   function splitNote() {
+    $("#exp-err").textContent = "";
+    if (splitMode === "montos") {
+      const a = readAmt($("#exp-amt").value), c = $("#exp-cur").value, l = a > 0 ? partsLeft(a) : NaN;
+      $("#exp-each").textContent = isNaN(l) ? "Escriban primero el monto total." : l === 0 ? "Repartido completo." : l > 0 ? `Faltan ${fmt(l, c)} por repartir.` : `Se pasan por ${fmt(-l, c)}.`;
+      return;
+    }
     const n = $$("#exp-split input:checked").length, a = readAmt($("#exp-amt").value), c = $("#exp-cur").value;
     $("#exp-each").textContent = a > 0 && n ? `Sale a ${fmt(a / n, c)} por persona (${n}).` : "";
   }
@@ -564,13 +580,14 @@
     editing = null;
     $("#exp-desc").value = ""; $("#exp-amt").value = ""; $("#exp-err").textContent = "";
     $("#exp-h").textContent = "Anotar un pago"; $("#exp-go").textContent = "Agregar pago"; $("#exp-edit-b").hidden = true;
-    setSplit(PEOPLE.map((p) => p.id)); renderPayMode();
+    $$("#exp-parts input").forEach((i) => (i.value = "")); setSplit(PEOPLE.map((p) => p.id)); setSplitMode("igual"); renderPayMode();
   }
   function startEdit(id) {
     const e = exp.find((x) => x.id === id); if (!e) return;
     editing = id;
     $("#exp-desc").value = e.desc; $("#exp-amt").value = e.amt; $("#exp-cur").value = e.cur; $("#exp-payer").value = e.payer;
     $("#exp-cat").value = e.cat || "Otros"; $("#exp-day").value = EXP_DAYS.some((d) => d[0] === e.day) ? e.day : "antes"; setSplit(e.split);
+    $$("#exp-parts input").forEach((i) => (i.value = (e.parts && e.parts[i.dataset.id]) || "")); setSplitMode(e.parts ? "montos" : "igual");
     $("#exp-err").textContent = "";
     $("#exp-h").textContent = "Corregir pago"; $("#exp-go").textContent = "Guardar cambios"; $("#exp-edit-b").hidden = false;
     renderPayMode();
@@ -584,11 +601,24 @@
     $("#exp-day").value = todayKey();
     $("#exp-cat").innerHTML = EXPENSE_CATS.map((c) => `<option>${esc(c)}</option>`).join("");
     $("#exp-split").innerHTML = PEOPLE.map((p) => `<label class="chk chk-p"><input type="checkbox" value="${p.id}" checked><span class="dot" style="--c:${p.color}">${esc(p.name)}</span></label>`).join("");
+    $("#exp-parts").innerHTML = PEOPLE.map((p) => `<label><span class="dot" style="--c:${p.color}">${esc(p.name)}</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-id="${p.id}" aria-label="Le toca a ${esc(p.name)}"></label>`).join("");
+    $$("#split-mode button").forEach((b) => b.addEventListener("click", () => setSplitMode(b.dataset.sm)));
+    $("#tr-from").innerHTML = opts; $("#tr-to").innerHTML = opts; $("#tr-to").selectedIndex = 1;
+    $("#tr-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const from = $("#tr-from").value, to = $("#tr-to").value, amt = readAmt($("#tr-amt").value), err = $("#tr-err");
+      if (from === to) { err.textContent = "Escojan dos personas distintas."; return $("#tr-to").focus(); }
+      if (!(amt > 0)) { err.textContent = "Pongan un monto mayor que cero."; return $("#tr-amt").focus(); }
+      err.textContent = ""; $("#tr-amt").value = "";
+      const usd = Math.round(($("#tr-cur").value === "usd" ? amt : amt / R()) * 100) / 100;
+      pushTransfer(from, to, usd, { [from]: usd, [to]: -usd }, false);
+      $("#s-lista").open = true;
+    });
     // Atajos: todos, los cinco del jueves (Ariel llega el viernes) o una pareja
     const quick = [["Todos", PEOPLE.map((p) => p.id)], ["Los 5 del jueves", PEOPLE.filter((p) => p.id !== "ariel").map((p) => p.id)]].concat(couples().filter((c) => members(c).length > 1).map((c) => [members(c).map((p) => p.name).join(" y "), members(c).map((p) => p.id)]));
     $("#exp-quick").innerHTML = quick.map((q, i) => `<button type="button" data-q="${i}">${esc(q[0])}</button>`).join("");
     $$("#exp-quick button").forEach((b) => b.addEventListener("click", () => setSplit(quick[+b.dataset.q][1])));
-    ["#exp-split", "#exp-amt", "#exp-cur"].forEach((s) => $(s).addEventListener("input", splitNote));
+    ["#exp-split", "#exp-parts", "#exp-amt", "#exp-cur"].forEach((s) => $(s).addEventListener("input", splitNote));
     $$("#exp-mode button").forEach((b) => b.addEventListener("click", () => { byCouple = b.dataset.m === "pareja"; store.set("byCouple", byCouple); renderExp(); }));
     $$("#pay-mode button").forEach((b) => b.addEventListener("click", () => { payMode = b.dataset.pm; store.set("payMode", payMode); renderPayMode(); }));
     $("#card-owner").addEventListener("change", (e) => { cardOwner = e.target.value; store.set("cardOwner", cardOwner); renderPayMode(); });
@@ -597,15 +627,18 @@
     $("#exp-form").addEventListener("submit", (ev) => {
       ev.preventDefault();
       const desc = $("#exp-desc").value.trim(), amt = readAmt($("#exp-amt").value);
-      const split = $$("#exp-split input:checked").map((i) => i.value);
+      const parts = splitMode === "montos" ? readParts() : null;
+      const split = parts ? Object.keys(parts) : $$("#exp-split input:checked").map((i) => i.value);
       const err = $("#exp-err");
       if (!desc) { err.textContent = "Escriban qué se pagó."; return $("#exp-desc").focus(); }
       if (!(amt > 0)) { err.textContent = "Pongan un monto mayor que cero."; return $("#exp-amt").focus(); }
+      if (parts && partsLeft(amt) !== 0) { err.textContent = "Lo repartido tiene que sumar igual que el monto. " + $("#exp-each").textContent; return; }
       if (!split.length) { err.textContent = "Marquen al menos una persona para dividir."; return; }
       const old = editing && exp.find((e) => e.id === editing), cur = $("#exp-cur").value;
       const payer = payMode === "una" && !old ? cardOwner : $("#exp-payer").value;
       if (!old) store.set("lastPayer", payer);
       const e = { id: old ? old.id : now().toString(36) + Math.random().toString(36).slice(2, 5), u: now(), desc, cat: $("#exp-cat").value, amt, cur, rate: (old && old.rate) || Math.round(R() * 10000) / 10000, payer, split, day: $("#exp-day").value };
+      if (parts) e.parts = parts;
       if (old) exp = exp.map((x) => (x.id === e.id ? e : x)); else exp.push(e);
       resetForm(); saveExp();
     });
@@ -623,7 +656,7 @@
   function packExp() {
     const rows = exp.map((e) => e.del ? [e.id, e.u, 2]
       : isTransfer(e) ? [e.id, e.u, 1, PI(e.from), PI(e.to), e.usd, e.d ? PEOPLE.map((p) => Math.round((e.d[p.id] || 0) * 1e4) / 1e4) : 0, e.pair ? 1 : 0]
-      : [e.id, e.u, 0, e.desc, EXPENSE_CATS.indexOf(e.cat), e.amt, e.cur === "usd" ? 1 : 0, e.rate || 0, PI(e.payer), e.split.reduce((m, id) => m | (1 << PI(id)), 0), EXP_DAYS.findIndex((d) => d[0] === e.day)]);
+      : [e.id, e.u, 0, e.desc, EXPENSE_CATS.indexOf(e.cat), e.amt, e.cur === "usd" ? 1 : 0, e.rate || 0, PI(e.payer), e.split.reduce((m, id) => m | (1 << PI(id)), 0), EXP_DAYS.findIndex((d) => d[0] === e.day)].concat(e.parts ? [PEOPLE.map((p) => e.parts[p.id] || 0)] : []));
     return "2." + btoa(unescape(encodeURIComponent(JSON.stringify(rows)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   function unpackExp(s) {
@@ -632,10 +665,10 @@
       const [id, u, k] = r, P = (i) => (PEOPLE[i] || {}).id;
       if (k === 2) return { id, u, del: true };
       if (k === 1) return { id, u, type: "transfer", from: P(r[3]), to: P(r[4]), usd: r[5], d: r[6] ? Object.fromEntries(PEOPLE.map((p, i) => [p.id, r[6][i] || 0])) : undefined, pair: !!r[7] };
-      return { id, u, desc: r[3], cat: EXPENSE_CATS[r[4]] || "Otros", amt: r[5], cur: r[6] ? "usd" : "gtq", rate: r[7], payer: P(r[8]), split: PEOPLE.filter((p, i) => r[9] & (1 << i)).map((p) => p.id), day: (EXP_DAYS[r[10]] || [])[0] };
+      return { id, u, desc: r[3], cat: EXPENSE_CATS[r[4]] || "Otros", amt: r[5], cur: r[6] ? "usd" : "gtq", rate: r[7], payer: P(r[8]), split: PEOPLE.filter((p, i) => r[9] & (1 << i)).map((p) => p.id), ...(r[11] ? { parts: Object.fromEntries(PEOPLE.map((p, i) => [p.id, +r[11][i] || 0]).filter((x) => x[1] > 0)) } : {}), day: (EXP_DAYS[r[10]] || [])[0] };
     });
   }
-  const validExp = (e) => typeof e.id === "string" && isFinite(e.u) && (e.del || (isTransfer(e) ? person(e.from) && person(e.to) && e.usd > 0 : e.amt > 0 && person(e.payer) && Array.isArray(e.split) && e.split.length && e.split.every(person)));
+  const validExp = (e) => typeof e.id === "string" && isFinite(e.u) && (e.del || (isTransfer(e) ? person(e.from) && person(e.to) && e.usd > 0 : e.amt > 0 && person(e.payer) && Array.isArray(e.split) && e.split.length && e.split.every(person) && (!e.parts || Math.abs(e.split.reduce((s, id) => s + (e.parts[id] || 0), 0) - e.amt) < 0.01)));
   function mergeExp(data) {
     const m = new Map(exp.map((e) => [e.id, e]));
     data.forEach((e) => { const o = m.get(e.id); if (!o || e.u > o.u) m.set(e.id, e); });

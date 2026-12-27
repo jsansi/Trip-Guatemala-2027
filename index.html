@@ -316,8 +316,12 @@
             <label class="field"><span>Tipo de gasto</span><select id="exp-cat"></select></label>
           </div>
           <fieldset class="field"><legend>¿Entre quiénes se divide?</legend>
-            <div class="pills-btn" id="exp-quick"></div>
-            <div class="chips" id="exp-split"></div>
+            <div class="seg seg-wide" id="split-mode" role="group" aria-label="Cómo se divide"><button type="button" data-sm="igual" aria-pressed="true">Partes iguales</button><button type="button" data-sm="montos" aria-pressed="false">Montos distintos</button></div>
+            <div id="split-eq" class="split-eq">
+              <div class="pills-btn" id="exp-quick"></div>
+              <div class="chips" id="exp-split"></div>
+            </div>
+            <div class="parts" id="exp-parts" hidden></div>
             <p class="hint" id="exp-each" aria-live="polite"></p>
           </fieldset>
           <p class="err" id="exp-err" role="alert"></p>
@@ -335,6 +339,21 @@
         <ul class="sum" id="exp-sum"></ul>
         <h3 class="sub" id="exp-settle-h">Para quedar a mano</h3>
         <ul class="settle" id="exp-settle"></ul>
+        <details class="sec" id="s-transf">
+          <summary><span class="sec-t"><b>Anotar una transferencia</b><small>Si pagaron solo una parte o en efectivo</small></span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <div class="sec-b"><form id="tr-form" class="form" novalidate>
+            <div class="field-2">
+              <label class="field"><span>¿Quién transfirió?</span><select id="tr-from"></select></label>
+              <label class="field"><span>¿A quién?</span><select id="tr-to"></select></label>
+            </div>
+            <div class="field-row">
+              <label class="field"><span>Monto</span><input id="tr-amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+              <label class="field"><span>Moneda</span><select id="tr-cur"><option value="usd">$</option><option value="gtq">Q</option></select></label>
+            </div>
+            <p class="err" id="tr-err" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Guardar transferencia</button>
+          </form></div>
+        </details>
         <button class="btn btn-ghost" type="button" id="exp-share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Enviar cuentas al grupo por WhatsApp</button>
         <p class="note">Los pagos se guardan solo en este celular. Cada noche, quien anotó algo manda el link por WhatsApp; al abrirlo, los pagos se juntan con los que ya tenían, sin repetirse. Los pagos en Q se pasan a $ con la tasa del día en que se anotaron.</p>
       </article>
