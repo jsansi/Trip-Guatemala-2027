@@ -45,7 +45,7 @@ const PENDING = [
   { t: "Camioneta de Walter: Kia Sorento 2016", done: true, sec: "grupo" },
   { t: "Kia Sorento con 3 filas: caben los 6", done: true, sec: "grupo" },
   { t: "Manejan Angel y Jaime, turnándose. Los dos llevan licencia vigente", done: true, sec: "frontera" },
-  { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: false, go: "#s-frontera", cta: "Ver", sec: "frontera" },
+  { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: false, sec: "frontera" },
   { t: "Jueves 14: Jenny y Milton salen de Chalatenango a las 12:00 del mediodía; a las 2:00 pm salen los cinco de Santa Tecla", done: true, sec: "grupo" },
   { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
   { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para que Jaime recoja a Ariel a las 5:50 am y regresen a descansar", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
@@ -327,7 +327,7 @@ const DAYS = [
 const MOODS = [
   { id: "tranqui", name: "Tranquilos", plans: [
     { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: Jaime sale al aeropuerto a las 5:15 am y todos viajan al lago a las 10.", 16: "8:30 pm: el domingo los recogen a las 4 am.", 17: "8:30 pm: el lunes es día de carretera." } },
-    { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 16: "10:00 am, después de la fiesta. Es el plan del día.", 17: "En la mañana, si deciden no ir al Rostro Maya." } },
+    { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 17: "En la mañana, si deciden no ir al Rostro Maya." } },
     { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "3:15 a 6:00 pm, antes de la fiesta. Es el plan del día.", 16: "1:30 a 5:30 pm. Es el plan del día.", 17: "1:45 a 4:30 pm. Es el plan del día." } },
     { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Tips › Precios útiles.", on: { 16: "En la tarde, antes de cenar.", 17: "4:30 pm: última oportunidad para los recuerdos." } },
     { t: "Atardecer en el muelle de Panajachel", n: "A pocos minutos a pie. En enero oscurece cerca de las 6 pm.", safe: "Volver a la casa apenas oscurezca, en grupo.", on: { 15: "Antes de las 6 pm, si alguien no quiere siesta.", 16: "Antes de las 6 pm, antes de cenar.", 17: "Antes de las 6 pm, para despedirse del lago." } }
@@ -344,11 +344,11 @@ const MOODS = [
   { id: "fiesta", name: "Fiesta", plans: [
     { t: "Previa en la casa", n: "Compras en el súper de la Calle Principal antes de que oscurezca.", on: { 15: "En la noche, antes de salir a bailar." } },
     { t: "Bailar en Panajachel", n: "Reggaetón en Tipzy Goat; plan B, Lena's Atlantis o El Aleph.", safe: "Ir y volver los seis juntos, caminando por calles iluminadas. Nada de lancha ni carro de noche.", on: { 15: "8:30 pm. Es la noche de fiesta del viaje." } },
-    { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel y Jaime manejan el lunes: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 9 am." } }
+    { t: "Brindis de despedida en la casa", n: "Después de la última cena juntos.", safe: "Angel, Jaime y quien maneje a Chalatenango: sin alcohol.", on: { 17: "En la noche, temprano: el lunes salen a las 9 am." } }
   ] },
   { id: "pueblos", name: "Pueblos y cultura", plans: [
-    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. Lancha pública Q25.", safe: "Ir en la mañana y volver antes del viento de la tarde.", on: { 17: "8:30 a 10:30 am, al bajar del Rostro Maya. Es el plan del día." } },
-    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Lancha pública Q25, 20–25 min.", safe: "Ir en la mañana, volver antes de la 1 pm y llevar efectivo.", on: { 16: "A las 10:45 am, solo si cancelan La Casa del Mundo.", 17: "10:45 am a 12 pm, después de San Juan. Es el plan del día." } },
+    { t: "San Juan La Laguna", n: "Murales, tejidos y chocolate. El domingo llegan con el tour, bajando del Rostro Maya; desde Panajachel, lancha pública Q25.", safe: "Ir en la mañana y volver antes del viento de la tarde.", on: { 17: "8:30 a 10:30 am, al bajar del Rostro Maya. Es el plan del día." } },
+    { t: "San Marcos La Laguna", n: "Cafés, callecitas a pie y el Cerro Tzankujil. Desde Panajachel, lancha pública Q25, 20–25 min; el domingo van desde San Juan, que queda más cerca: confirmen el precio en el muelle.", safe: "Ir en la mañana, volver antes de la 1 pm y llevar efectivo.", on: { 16: "A las 10:45 am, solo si cancelan La Casa del Mundo.", 17: "10:45 am a 12 pm, después de San Juan. Es el plan del día." } },
     { t: "Santa Catarina Palopó", n: "Casas pintadas a 10 min de Panajachel. Paseo corto.", safe: "Ir y volver de día; acuerden el precio antes: en diciembre a un turista le pidieron Q125 por el tuk-tuk.", on: { 16: "A las 11 am, en lugar de Casa del Mundo.", 17: "En la mañana, solo si no van al Rostro Maya ni a San Juan." } },
     { t: "Santiago Atitlán", n: "El pueblo más grande; Maximón con guía local.", safe: "De día y con guía. En noviembre circuló el caso de una turista a la que dos vendedoras siguieron hasta la lancha pidiéndole dinero. Una fuente reporta protestas en julio de 2026: pregunten cómo está antes de ir.", on: { 16: "A las 11 am, en lugar de Casa del Mundo." } },
     { t: "Mercado de Chichicastenango", n: "Solo jueves y domingo; 1–1.5 h en carro cada lado.", safe: "Cuidado con carteristas; volver con luz.", on: { 17: "Desde temprano, en lugar del Rostro Maya y San Juan." } }
@@ -365,7 +365,7 @@ const MOODS = [
   ] },
   { id: "frio", name: "Frío o lluvia", plans: [
     { t: "Chocolate caliente y tejidos en San Juan", n: "Si el lago está calmado en la mañana.", on: { 17: "En la mañana, aunque cancelen el Rostro Maya por nubes." } },
-    { t: "Caldo o pepián para almorzar", n: "Comida caliente en un comedor de Panajachel.", on: { 15: "En la cena.", 16: "Al mediodía, si no salen en lancha.", 17: "12:45 pm, de vuelta en Panajachel." } },
+    { t: "Caldo o pepián caliente", n: "Comida caliente en un comedor de Panajachel.", on: { 15: "En la cena.", 16: "Al mediodía, si no salen en lancha.", 17: "12:45 pm, de vuelta en Panajachel." } },
     { t: "Juegos y película en la casa", n: "Lleven cartas o un juego de mesa.", on: { 15: "En la noche, si no salen a bailar.", 16: "En la tarde.", 17: "En la tarde o en la noche, con las maletas ya hechas." } }
   ] }
 ];
@@ -560,8 +560,7 @@ const EMERGENCY = [
   { name: "ASISTUR WhatsApp", num: "+502 5188-1819", tel: null, wa: "50251881819", note: "Fuente no oficial; confirmar." },
   { name: "Provial (carretera, 24 horas)", num: "1520", tel: "1520", note: "Auxilio y estado de las rutas. Desde número guatemalteco." },
   { name: "Policía Nacional Civil", num: "110", tel: "110", note: "" },
-  { name: "Bomberos Voluntarios", num: "122", tel: "122", note: "" },
-  { name: "Consulado de El Salvador en Guatemala", num: null, tel: null, note: "Teléfono: Dato no disponible. Confirmar en rree.gob.sv." }
+  { name: "Bomberos Voluntarios", num: "122", tel: "122", note: "" }
 ];
 
 /* Checklist por categoría (se guarda en cada celular) */
