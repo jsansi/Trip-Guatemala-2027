@@ -141,7 +141,7 @@
     $("#stay-panel").setAttribute("aria-labelledby", "stay-" + stay);
     $("#stay-title").textContent = st.title;
     $("#stay-sub").textContent = st.sub;
-    $("#lodge").innerHTML = LODGING.options.filter((o) => o.stay === stay).map((o) => {
+    $("#lodge").innerHTML = LODGING.options.filter((o) => o.stay === stay).sort((a, b) => (a.total || Infinity) - (b.total || Infinity)).map((o) => { // de menor a mayor precio
       const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
       const nights = o.stay === "jue" ? "1 noche" : "3 noches";
       return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
