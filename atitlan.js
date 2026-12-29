@@ -106,8 +106,7 @@
       tab.click();
       $("[data-stay-sub]", sec).textContent = $("#stay-sub").textContent;
       $("[data-stay-list]", sec).innerHTML = $("#lodge").innerHTML;
-      const n = $$("[data-stay-list] > li", sec).length, sum = $("[data-stay-sum]", sec);
-      sum.textContent += ` · ${n} ${n === 1 ? "opción" : "opciones"}`;
+      $("[data-stay-sum]", sec).textContent += " · " + $("small", tab).textContent;
       const open = PENDING.filter((p) => p.sec === "hospedaje" && stayOf(p.t) === k && !p.done).length;
       const pill = $("[data-stay-pill]", sec);
       pill.textContent = open ? "Falta" : "Listo"; pill.className = "pill " + (open ? "pill-r" : "pill-g");

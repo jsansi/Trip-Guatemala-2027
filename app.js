@@ -96,7 +96,8 @@
 
   /* ---------- Votos (hospedaje y planes): un solo registro "votes" ---------- */
   const VOTE_L = [["si", "Sí"], ["tal", "Tal vez"], ["no", "No"]];
-  const lodgeVotes = () => LODGING.options.map((o) => ({ id: "h-" + o.id, t: `Hospedaje ${o.stay === "jue" ? "jueves" : "lago"}: ${o.name}` }));
+  const chosen = (s) => LODGING.options.find((o) => o.stay === s && o.chosen); // elegido por el grupo
+  const lodgeVotes = () => LODGING.options.filter((o) => !chosen(o.stay)).map((o) => ({ id: "h-" + o.id, t: `Hospedaje ${o.stay === "jue" ? "jueves" : "lago"}: ${o.name}` }));
   function voteSeg(id, label) {
     const v = store.get("votes", {}), me = person(store.get("me", ""));
     const mark = me ? `<i class="vdot" style="--c:${me.color}" aria-hidden="true"></i>` : "";
@@ -121,6 +122,7 @@
   // El enlace abre el anuncio con nuestras fechas y número de personas ya puestos
   function lodgeUrl(o) {
     const [a, b, n] = o.stay === "jue" ? ["2027-01-14", "2027-01-15", 5] : ["2027-01-15", "2027-01-18", 6];
+    if (o.booked) return o.url; // ya reservado: el anuncio con fechas saldría «no disponible»
     return o.url + (o.site === "Booking"
       ? `?checkin=${a}&checkout=${b}&group_adults=${n}&no_rooms=3&selected_currency=USD`
       : `?check_in=${a}&check_out=${b}&adults=${n}&currency=USD`);
@@ -129,33 +131,35 @@
     const v = store.get("votes", {});
     $("#lodge-status").textContent = LODGING.status;
     $("#lodge-wants").innerHTML = LODGING.wants.map((w) => `<li>${esc(w)}</li>`).join("");
-    const count = (s) => LODGING.options.filter((o) => o.stay === s).length;
-    $("#sum-lodge").textContent = Object.keys(LODGING.stays).map((s) => `${s === "jue" ? "Jueves" : "Lago"}: ${count(s)} opciones`).join(" · ");
+    const list = (s) => LODGING.options.filter((o) => o.stay === s && (!chosen(s) || o.chosen)); // con elegido, solo se muestra ese
+    const state = (s) => { const c = chosen(s), n = list(s).length; return c ? (c.booked ? "reservado" : "falta reservar") : `${n} opciones`; };
+    $("#sum-lodge").textContent = Object.keys(LODGING.stays).map((s) => `${s === "jue" ? "Jueves" : "Lago"}: ${state(s)}`).join(" · ");
     secPill("#pill-lodge", "hospedaje");
     // Dos reservas distintas: una pestaña por parada, nunca mezcladas en la misma lista
     if (!LODGING.stays[stay]) stay = "jue";
     const st = LODGING.stays[stay];
     $("#stay-tabs").innerHTML = Object.entries(LODGING.stays).map(([k, s]) =>
-      `<button type="button" role="tab" id="stay-${k}" aria-controls="stay-panel" aria-selected="${k === stay}" data-s="${k}"><b>${esc(s.place)}</b><span>${esc(s.tab)}</span><small>${count(k)} opciones</small></button>`).join("");
+      `<button type="button" role="tab" id="stay-${k}" aria-controls="stay-panel" aria-selected="${k === stay}" data-s="${k}"><b>${esc(s.place)}</b><span>${esc(s.tab)}</span><small>${state(k)}</small></button>`).join("");
     $$("#stay-tabs button").forEach((b) => b.addEventListener("click", () => { stay = b.dataset.s; store.set("stay", stay); renderLodge(); $("#stay-" + stay).focus({ preventScroll: true }); }));
     $("#stay-panel").setAttribute("aria-labelledby", "stay-" + stay);
     $("#stay-title").textContent = st.title;
     $("#stay-sub").textContent = st.sub;
-    $("#lodge").innerHTML = LODGING.options.filter((o) => o.stay === stay).sort((a, b) => (a.total || Infinity) - (b.total || Infinity)).map((o) => { // de menor a mayor precio
-      const [cls, lbl] = AVAIL[o.avail] || AVAIL.revisar;
+    $("#lodge").innerHTML = list(stay).sort((a, b) => (a.total || Infinity) - (b.total || Infinity)).map((o) => { // de menor a mayor precio
+      const [cls, lbl] = o.booked ? ["tag-ok", "Reservado"] : o.chosen ? ["tag-tbd", "Falta reservar"] : AVAIL[o.avail] || AVAIL.revisar;
       const nights = o.stay === "jue" ? "1 noche" : "3 noches";
       return `<li class="lodge-c${o.avail === "no" ? " off" : ""}">
         <div class="lodge-h"><div><b>${esc(o.name)}</b><small>${esc(o.town)}</small></div><span class="tag ${cls}">${lbl}</span></div>
         <p class="lodge-p"><span><b>${o.total ? fmt(o.total, "usd") : NA}</b> ${nights}</span><span><b>${o.per ? "~" + fmt(o.per, "usd") : NA}</b> por cuarto</span>${o.rating ? `<span>★ ${esc(o.rating)}</span>` : ""}</p>
         ${o.io ? `<p class="lodge-io"><b>Entrada</b> ${esc(o.io.in)} · <b>Salida</b> hasta las ${esc(o.io.out).replace(" ", "&nbsp;")}</p>` : ""}
         ${o.air ? `<p class="lodge-air">${icon("car")}<span><b>~${o.air.min} min</b> al aeropuerto en carro (${o.air.km} km)</span></p>` : ""}
-        <a class="btn btn-primary btn-s lodge-go" href="${esc(lodgeUrl(o))}" target="_blank" rel="noopener" aria-label="Ver ${esc(o.name)} en ${esc(o.site || "Airbnb")}">Ver fotos y precio en ${esc(o.site || "Airbnb")}</a>
-        <p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>
-        ${o.cons[0] ? `<p class="lodge-k con">${icon("x")}<span>${esc(o.cons[0])}</span></p>` : ""}
-        <details class="more"><summary>Ver todo</summary>
-          <ul class="pc">${o.pros.slice(1).map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}${o.cons.slice(1).map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
+        <a class="btn btn-primary btn-s lodge-go" href="${esc(lodgeUrl(o))}" target="_blank" rel="noopener" aria-label="Ver ${esc(o.name)} en ${esc(o.site || "Airbnb")}">${o.booked ? "Ver fotos" : "Ver fotos y precio"} en ${esc(o.site || "Airbnb")}</a>
+        ${o.guide ? `<ul class="pc">${o.guide.map(([h, x]) => `<li class="pro">${icon("check")}<span><b>${esc(h)}</b> ${esc(x)}</span></li>`).join("")}</ul>` : ""}
+        ${o.guide ? "" : `<p class="lodge-k">${icon("check")}<span>${esc(o.pros[0] || "")}</span></p>`}
+        ${!o.guide && o.cons[0] ? `<p class="lodge-k con">${icon("x")}<span>${esc(o.cons[0])}</span></p>` : ""}
+        <details class="more"><summary>${o.guide ? "Camas, servicios y cancelación" : "Ver todo"}</summary>
+          <ul class="pc">${o.pros.slice(o.guide ? 0 : 1).map((x) => `<li class="pro">${icon("check")}<span>${esc(x)}</span></li>`).join("")}${o.cons.slice(o.guide ? 0 : 1).map((x) => `<li class="con">${icon("x")}<span>${esc(x)}</span></li>`).join("")}</ul>
         </details>
-        ${voteSeg("h-" + o.id, "Voto para " + o.name)}
+        ${o.chosen ? "" : voteSeg("h-" + o.id, "Voto para " + o.name)}
       </li>`;
     }).join("");
     bindVotes("#lodge");

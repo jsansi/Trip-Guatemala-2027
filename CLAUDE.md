@@ -19,6 +19,7 @@ Viajeros (grupo final): Jaime, Ariel, Angel, Nicole, Jenny, Milton. Jenny y Milt
 - Antes de cada push, buscar en los archivos términos sensibles.
 
 ## Dónde está cada cosa
+- **Versión vigente: `atitlan.html`** (con `atitlan.css` y `atitlan.js`), la que hizo Ariel. `index.html` ya no se usa (decisión de Jaime, 29 dic 2026): abre, revisa y muestra siempre `atitlan.html`. Las dos comparten `data.js` y `app.js`.
 - `data.js`: **todo el contenido** (TRIP, PEOPLE, CARS, PENDING, DAYS, PLACES, ROUTE, BORDER, FOOD, TOURS, PARTY, PRICES, CLIMA, LOOKS, SAFETY, EMERGENCY, CHECK, VOTES, SOURCES). Casi todo cambio se hace aquí.
 - `app.js`: lógica (etapas, secciones plegables con pastillas de estado, mapa SVG del lago, clima en tiempo real con Open-Meteo, conversor con tasa de open.er-api.com y respaldo, pagos y cómo dividirlos, votos, checklist).
 - `styles.css`: diseño «Camioneta pintada» (rótulo negro, franjas de colores, Anton + Work Sans). Tokens en `:root`.

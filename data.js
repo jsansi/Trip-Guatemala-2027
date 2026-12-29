@@ -48,8 +48,10 @@ const PENDING = [
   { t: "Carta poder notariada de Walter para sacar la camioneta del país, que mencione a Angel y a Jaime: en trámite. Llevar el original en la frontera", done: false, sec: "frontera" },
   { t: "Jueves 14: Jenny y Milton salen de Chalatenango a las 12:00 del mediodía; a las 2:00 pm salen los cinco de Santa Tecla", done: true, sec: "grupo" },
   { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
-  { t: "¿Dónde dormimos el jueves 14? Cerca de La Aurora, para que Jaime recoja a Ariel a las 5:50 am y regresen a descansar", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
-  { t: "Hospedaje: votar y reservar (máx. ~$300 por pareja)", done: false, go: "#s-hospedaje", cta: "Votar", sec: "hospedaje" },
+  { t: "Hospedaje del jueves 14: reservado Apartamento Luna, cerca del aeropuerto, para los 6", done: true, sec: "hospedaje" },
+  { t: "Preguntar a la anfitriona de Luna si Ariel puede registrarse en recepción el viernes 15, cerca de las 7 am", done: false, sec: "planes" },
+  { t: "Guardar las claves de entrada y el wifi: Airbnb las muestra 48 horas antes (Luna, el 12 de enero; casa del lago, el 13)", done: false, sec: "planes" },
+  { t: "Hospedaje del lago, 15 al 18: reservada y pagada la casa a una cuadra de la Calle Santander, en Panajachel ($773.50). Cada quien ya puso su parte", done: true, sec: "hospedaje" },
   { t: "Reservar almuerzo para seis en La Casa del Mundo, sábado 16. Pregunten desde qué hora sirven y si aceptan tarjeta", done: false, sec: "planes" },
   { t: "Reservar el tour al Rostro Maya del domingo 17, que recoja en Panajachel y los deje en San Juan", done: false, sec: "planes" },
   { t: "12 o 13 de enero: revisar otra vez la alerta de seguridad, las obras y el pronóstico", done: false, sec: "planes" },
@@ -61,17 +63,20 @@ const PENDING = [
 /* Tipos de gasto (para ver en qué se va el dinero) */
 const EXPENSE_CATS = ["Hospedaje", "Gasolina", "Comida", "Lanchas", "Tours y entradas", "Fiesta", "Frontera y peajes", "Otros"];
 
-/* Hospedaje: lo que buscamos y opciones para votar.
+/* Hospedaje: lo que buscamos y opciones.
+   chosen = elegido por el grupo: la página muestra solo ese y oculta las demás opciones de su parada (quedan aquí por si algo falla).
+   booked = ya reservado. guide = indicaciones de llegada y reglas [título, texto], sacadas de la reserva el 29 dic 2026.
+   La página es pública: nunca pongas aquí dirección, número de apartamento o parqueo, claves ni códigos (van en privado/reservas.md).
    stay = "jue" (jueves 14, 1 noche cerca de La Aurora) o "lago" (15–18 ene, 3 noches).
    io = horas de entrada (in) y salida (out) del anuncio, vistas el 27 dic 2026.
    air = tiempo en carro hasta la terminal de La Aurora, sin tráfico (OSRM con la ubicación aproximada del anuncio, 23 dic 2026).
    total = precio total que mostraba el sitio el 27 dic 2026 para nuestras fechas. per = total ÷ 3 cuartos. */
 const LODGING = {
-  status: "Aún sin reservar. Son dos reservas distintas: voten en las dos.",
-  checked: "Precios y disponibilidad vistos en Airbnb y Booking el 27 dic 2026 (jueves: 14–15 ene, 5 personas; lago: 15–18 ene, 6 personas). Cambian rápido: revisen antes de reservar.",
+  status: "Los dos lugares están reservados. La dirección exacta y las claves de entrada están en la app de Airbnb, en Viajes.",
+  checked: "Indicaciones sacadas de las reservas en Airbnb el 29 dic 2026. Los precios son lo que se pagó.",
   stays: {
-    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Jaime recoge a Ariel a las 5:50 am y vuelven a descansar hasta el check-out: pregunten si aceptan que llegue ella, la sexta. Van a llegar de noche: confirmen la hora de entrada antes de reservar. Los tiempos al aeropuerto son en carro y sin tráfico, con la ubicación aproximada de cada anuncio." },
-    lago: { tab: "15 al 18", place: "Lago", title: "Tres noches en el lago", sub: "Del viernes 15 al lunes 18, los 6. Presupuesto: hasta unos $300 por pareja en total; más caro, solo si vale la pena." }
+    jue: { tab: "Jueves 14", place: "Aeropuerto", title: "Una noche cerca del aeropuerto", sub: "Del jueves 14 al viernes 15, 5 personas. Jaime recoge a Ariel a las 5:50 am y vuelven a descansar hasta el check-out. La reserva es para 6, así que Ariel está incluida. El tiempo al aeropuerto es en carro y sin tráfico, con la ubicación aproximada del anuncio." },
+    lago: { tab: "15 al 18", place: "Lago", title: "Tres noches en el lago", sub: "Del viernes 15 al lunes 18, los 6." }
   },
   wants: [
     "Lago: mínimo 3 habitaciones, cada una con cama queen o king (una por pareja). Las «matrimoniales» de Airbnb son más pequeñas que una queen: no cuentan.",
@@ -88,11 +93,18 @@ const LODGING = {
       url: "https://www.airbnb.com/rooms/50655286",
       pros: ["La más barata y con muchas reseñas muy buenas.", "3 cuartos: king, matrimonial y uno con 2 individuales.", "Parqueo techado gratis.", "El personal del edificio entrega el apartamento: no dependen del anfitrión.", "Cancelación gratis antes del 13 ene. Superanfitrión."],
       cons: ["Máximo 5 personas: con Ariel el viernes serían 6. Pregunten antes si la aceptan.", "Una de las parejas duerme en cama matrimonial, más pequeña que una queen."] },
-    { id: "luna", io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 5, km: 2.5 }, name: "Apartamento Luna", town: "Ciudad de Guatemala · cerca del zoológico y del aeropuerto", site: "Airbnb",
-      total: 72, per: 24, avail: "si", rating: "4.88 · 130 reseñas",
+    { id: "luna", chosen: true, booked: true, io: { in: "desde las 3 pm", out: "11 am" }, stay: "jue", air: { min: 5, km: 2.5 }, name: "Apartamento Luna", town: "Ciudad de Guatemala · zona 13, cerca del aeropuerto", site: "Airbnb",
+      guide: [
+        ["Al llegar:", "parqueen un momento frente a la entrada del edificio. Todos bajan y se identifican en recepción: lleven DUI o pasaporte a la mano."],
+        ["Parqueo:", "cuando recepción apruebe el ingreso, bajen al sótano. Hay 2 espacios asignados y se parquea de reversa. Los números están en la reserva."],
+        ["Entrada:", "cerradura inteligente. La clave y el wifi aparecen en Airbnb 48 horas antes, el 12 de enero."],
+        ["Reglas:", "no se permite alcohol, visitas, fiestas, fumar ni usar el gimnasio. Silencio de 10 pm a 7 am."],
+        ["Salida:", "antes de las 11 am, con el apartamento vacío. Después cobran una tarifa extra de limpieza."]
+      ],
+      total: 71.81, per: 23.94, avail: "si", rating: "4.89 · 134 reseñas",
       url: "https://www.airbnb.com/rooms/1529058886521605891",
-      pros: ["La más barata con cama grande en los 3 cuartos: queen, queen y king.", "Parqueo en el edificio.", "Llegada autónoma: sirve si llegan de noche.", "Superanfitrión; cancelación gratis antes del 9 ene."],
-      cons: ["Zona exacta: Dato no disponible. Revisen el mapa antes de reservar."] },
+      pros: ["Cama grande en los 3 cuartos: queen, queen y king. 2 baños.", "Llegada autónoma con cerradura inteligente: sirve si llegan de noche.", "Hasta 6 huéspedes: cabe Ariel el viernes.", "Parqueo gratis, elevador y cámaras exteriores.", "Superanfitrión; cancelación gratis antes del 9 ene."],
+      cons: ["Después del 9 de enero ya no devuelven el dinero.", "No se permite alcohol."] },
     { id: "booking-aurora", io: { in: "3 a 7 pm", out: "11 am" }, stay: "jue", air: { min: 4, km: 1.5 }, name: "Apartamento Aeropuerto La Aurora", town: "Ciudad de Guatemala · zona 13", site: "Booking",
       total: 79, per: 40, avail: "si", rating: "9.2 en Booking · 95 reseñas",
       url: "https://www.booking.com/hotel/gt/apartamento-aeropuerto-la-aurora-guatemala.es.html",
@@ -138,11 +150,18 @@ const LODGING = {
       url: "https://www.airbnb.com/rooms/1787876504272613923",
       pros: ["Dentro del presupuesto: unos $222 por pareja.", "4 cuartos: dos con cama queen, uno con litera y una cabañita aparte con cama matrimonial y baño propio.", "Jardín, fogata, parrilla y chimenea.", "Parqueo para 3 carros.", "Wifi rápido."],
       cons: ["Cumple las camas a medias: solo dos parejas tienen queen. La tercera usa la matrimonial de la cabañita.", "El jacuzzi es para 2 personas y se cobra aparte.", "Sin piscina ni cámaras. No permiten fiestas.", "Pocas reseñas.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
-    { id: "casa-santander", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Casa a una cuadra de la Calle Santander", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
-      total: 774, per: 258, avail: "si", rating: "4.68 · 336 reseñas",
+    { id: "casa-santander", chosen: true, booked: true, io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Casa a una cuadra de la Calle Santander", town: "Panajachel · a 5 min a pie del lago", site: "Airbnb",
+      guide: [
+        ["Al llegar:", "la dirección y el link de Waze están en la reserva. Ábranlos antes de salir de la capital. Parqueo gratis adentro."],
+        ["Entrada:", "cerradura inteligente. La clave y el wifi aparecen en Airbnb 48 horas antes, el 13 de enero."],
+        ["Si llegan antes:", "pueden entrar desde la 1 pm por Q250 extra. Hay que pedirlo antes."],
+        ["En la casa:", "el minibar se cobra al salir. Cierren con llave: cada juego perdido cuesta Q100."],
+        ["Salida:", "antes de las 11 am. Ustedes salen a las 9. Hasta la 1 pm cuesta Q250 extra."]
+      ],
+      total: 773.5, per: 257.83, avail: "si", rating: "4.68 · 336 reseñas",
       url: "https://www.airbnb.com/rooms/504208747559095364",
-      pros: ["La casa más barata que cumple las camas: queen, queen y king.", "Parqueo dentro de la propiedad.", "A una cuadra de la Calle Santander: se camina a todo, también de noche."],
-      cons: ["Sin piscina ni jacuzzi.", "Es casa adosada y está en zona movida: puede haber ruido. Lean las reseñas.", "Cancelación gratis solo 24 h; antes del 8 ene, reembolso parcial."] },
+      pros: ["A una cuadra de la Calle Santander: se camina a todo.", "3 cuartos: queen, queen y king con una individual. 2.5 baños.", "Parqueo gratis dentro de la propiedad.", "Llegada autónoma con cerradura inteligente.", "Azotea con mesa y parrilla de gas, cocina y wifi."],
+      cons: ["Cancelación gratis solo las primeras 24 h; antes del 8 ene, reembolso parcial.", "Sin piscina ni jacuzzi. Hay escaleras.", "Es casa adosada y está en zona movida: puede haber ruido."] },
     { id: "perla-maya", io: { in: "desde las 3 pm", out: "11 am" }, stay: "lago", name: "Perla Maya Hotel (con piscina)", town: "Panajachel · a 1.1 km del centro", site: "Booking",
       total: 804, per: 268, avail: "si", rating: "8.0 en Booking · 392 reseñas",
       url: "https://www.booking.com/hotel/gt/perla-maya-panajachel.es.html",
@@ -203,7 +222,7 @@ const DAYS = [
       "CA-8, entre la frontera y El Molino: trabajos en Jalpatagua y Oratorio. Horarios de paso: Dato no disponible. Alterna: frontera San Cristóbal, más larga.",
       "Hoyos cerca del km 50 de la ruta a El Salvador: los mostró un motociclista en TikTok el 25 de octubre. Ahí bajen la velocidad; a esa altura ya irían de noche.",
       "Entrada a la capital: se forma cola en Carretera a El Salvador, más o menos del km 22 al 7. De 4 a 8 pm a veces ponen un carril reversible hacia afuera en el km 12.",
-      "Tráfico: en diciembre de 2026 una salvadoreña contó en TikTok que tardó unas 4 h de la frontera a Antigua. Si les pasa igual, llegarían después de las 8 pm: avisen al anfitrión.",
+      "Tráfico: en diciembre de 2026 una salvadoreña contó en TikTok que tardó unas 4 h de la frontera a Antigua. Si les pasa igual, llegarían después de las 8 pm. La entrada es con cerradura inteligente, pero hay que pasar por recepción: avisen a la anfitriona.",
       "El 15 de enero es la fiesta del Cristo Negro de Esquipulas: puede haber más gente en las fronteras el jueves."
     ],
     eat: "Almuercen antes de salir. En la noche, cenen en el hospedaje: lleven algo o pidan a domicilio.",
@@ -212,7 +231,7 @@ const DAYS = [
       ["2:00 pm", "Salida de Santa Tecla en la Kia Sorento de Walter", "Van Jaime, Angel, Nicole, Jenny y Milton. Manejan Angel y Jaime, turnándose. Hasta la frontera son 106 km, cerca de 1 h 40 sin tráfico, por Ahuachapán. En la salida de Santa Tecla hay obras en Los Chorros: revisen esa semana si hay cierre.", ["warn"], "Tengan la camioneta cargada, con gasolina y revisada (llantas, frenos, luces y refacción) antes de que lleguen Jenny y Milton. Cada minuto cuenta para manejar menos de noche."],
       ["~4:00 pm", "Frontera Las Chinamas–Valle Nuevo (CA-8)", "Lleven DUI, pasaportes, licencias de Angel y Jaime, tarjeta de circulación original y la carta poder notariada de Walter. Tiempo en la fila: Dato no disponible. Ver Antes › Papeles, frontera y carretera.", ["warn"], "Todos los documentos en una carpeta con el que maneja. Cambien dinero en bancos o casas de cambio, no con cambistas en la calle."],
       ["~4:30 pm", "De la frontera a Ciudad de Guatemala", "121 km, unas 2 h y media sin tráfico: Valle Nuevo → Jalpatagua → Barberena → la ciudad. Oscurece cerca de las 6 pm: la segunda mitad será de noche. La CA-8 está en ampliación entre El Molino y la frontera (último reporte: octubre de 2026), así que puede tardar más.", ["warn"], "Sigan directo por la carretera principal, con seguros puestos y Waze abierto. Paren solo en gasolineras grandes e iluminadas. No se detengan si alguien les hace señas. Compartan la ubicación en vivo con un familiar."],
-      ["7:00–8:00 pm", "Llegar al hospedaje cerca de La Aurora", "Lugar por definir. La hora es un estimado: depende de la fila en la frontera, las obras y el tráfico al entrar a la ciudad.", ["tbd", "warn"], "Directo al hospedaje, sin paradas en la ciudad. Avisen al anfitrión que llegan de noche. Parqueen adentro o en parqueo vigilado."]
+      ["7:00–8:00 pm", "Llegar a Apartamento Luna, cerca de La Aurora", "Parqueen un momento frente a la entrada: los cinco bajan y se identifican en recepción. Después bajan la Kia al sótano, de reversa en el espacio asignado. No se permite alcohol y hay silencio desde las 10 pm. La hora es un estimado: depende de la fila en la frontera, las obras y el tráfico al entrar a la ciudad.", ["warn"], "Directo al hospedaje, sin paradas en la ciudad. Antes de cruzar la frontera, guarden la dirección, la clave de entrada y los DUI donde los encuentren rápido."]
     ]
   },
   {
@@ -238,11 +257,11 @@ const DAYS = [
     eat: "Desayuno en el hospedaje, almuerzo en Tecpán y cena cerca de la casa, antes de bailar.",
     ev: [
       ["5:15 am", "Jaime sale solo al aeropuerto", "Los demás siguen durmiendo. El vuelo de Ariel (Avianca AV655) aterriza a las 5:50 am; después pasa migración y recoge maletas.", [], "A esa hora está oscuro: directo, con seguros puestos y Waze. Entren al parqueo oficial del aeropuerto, no esperen en la calle."],
-      ["~7:00 am", "Jaime y Ariel regresan al hospedaje", "La hora depende de migración y maletas. Descansan un rato: los dos vienen desvelados.", ["rest"], "Avisen antes al anfitrión que llega una sexta persona. Directo, sin paradas en la ciudad."],
+      ["~7:00 am", "Jaime y Ariel regresan al hospedaje", "La hora depende de migración y maletas. Descansan un rato: los dos vienen desvelados.", ["rest"], "Ariel se identifica en recepción con su pasaporte o DUI: confirmen antes con la anfitriona que puede hacerlo a esa hora. Directo, sin paradas en la ciudad."],
       ["9:00 am", "Desayuno en el hospedaje y maletas", "Compren algo el jueves antes de salir o pidan a domicilio.", []],
-      ["10:00 am", "Check-out y salida al lago", "Casi todas las opciones piden salir antes de las 11 am. Panamericana (CA-1) → Tecpán → Los Encuentros → Sololá → Panajachel: 3 a 4 h, ya sin la hora pico de Chimaltenango.", ["warn"], "Que empiece manejando Angel, para que Jaime descanse."],
+      ["10:00 am", "Check-out y salida al lago", "Dejen el apartamento vacío antes de las 11 am: después cobran una tarifa extra de limpieza. Panamericana (CA-1) → Tecpán → Los Encuentros → Sololá → Panajachel: 3 a 4 h, ya sin la hora pico de Chimaltenango.", ["warn"], "Que empiece manejando Angel, para que Jaime descanse."],
       ["~12:00 pm", "Almuerzo en Tecpán", "Unos 45 min.", [], "Restaurante con parqueo vigilado. No dejen maletas a la vista."],
-      ["~3:00 pm", "Check-in en Panajachel", "Casi todas las opciones del lago reciben desde las 3 pm. Si llegan antes, pregunten si pueden dejar las maletas.", ["tbd"], "La bajada de Sololá es empinada: marcha baja."],
+      ["~3:00 pm", "Check-in en la casa de Panajachel", "Reciben desde las 3 pm, con cerradura inteligente. Está a una cuadra de la Calle Santander y tiene parqueo adentro. Desde la 1 pm se puede entrar por Q250 extra, si lo piden antes.", [], "La bajada de Sololá es empinada: marcha baja."],
       ["3:15–6:00 pm", "Siesta larga", "Jaime y Ariel vienen desvelados. Sin esta siesta, la fiesta no rinde.", ["rest"]],
       ["6:45 pm", "Cena y previa", "Cenen bien antes de tomar.", [], "Ir y volver en grupo por calles iluminadas."],
       ["8:30 pm", "Salir a bailar en Panajachel", "Primero Tipzy Goat: el viernes es su noche de reggaetón, con cierre a la 1 am. Lleguen antes de las 9: su Instagram (7 dic) pone el happy hour de 6 a 9. Si no les gusta, Lena's Atlantis. Confirmen esa semana que hay evento.", ["tbd", "warn"], "Vayan y vuelvan los seis juntos por calles iluminadas. Poco efectivo y una sola tarjeta. Nada de lancha ni carro. Si alguien ya no da, vuelve acompañado."],
@@ -389,7 +408,7 @@ const SHOPS = {
     { name: "Sandra's Market", where: "Calle Principal y otra en Calle Santander", what: "Tienda con productos para turistas." },
     { name: "Mercado municipal", where: "Parte alta de la Calle Principal", what: "Frutas y verduras más frescas y baratas. Mercado diario." }
   ],
-  distance: "Distancia a la casa: Dato no disponible hasta elegir hospedaje.",
+  distance: "La casa está a una cuadra de la Calle Santander. Distancia exacta a cada súper: Dato no disponible.",
   safety: [
     "Hagan las compras de día. La Calle Principal y la Calle Santander son las calles céntricas y con más gente.",
     "De noche eviten calles laterales oscuras y las afueras del pueblo; si hay que salir, en grupo.",
