@@ -49,12 +49,12 @@ const PENDING = [
   { t: "Jueves 14: Jenny y Milton salen de Chalatenango a las 12:00 del mediodía; a las 2:00 pm salen los cinco de Santa Tecla", done: true, sec: "grupo" },
   { t: "Ruta: Santa Tecla → Las Chinamas–Valle Nuevo → Ciudad de Guatemala, ida y regreso. Plan B: San Cristóbal", done: true, sec: "frontera" },
   { t: "Hospedaje del jueves 14: reservado Apartamento Luna, cerca del aeropuerto, para los 6", done: true, sec: "hospedaje" },
-  { t: "Preguntar a la anfitriona de Luna si Ariel puede registrarse en recepción el viernes 15, cerca de las 7 am", done: false, sec: "planes" },
+  { t: "Preguntar a la anfitriona de Luna si Ariel puede registrarse en recepción el viernes 15, entre 6:30 y 7 am", done: false, sec: "planes" },
   { t: "Guardar las claves de entrada y el wifi: Airbnb las muestra 48 horas antes (Luna, el 12 de enero; casa del lago, el 13)", done: false, sec: "planes" },
   { t: "Hospedaje del lago, 15 al 18: reservada y pagada la casa a una cuadra de la Calle Santander, en Panajachel ($773.50). Cada quien ya puso su parte", done: true, sec: "hospedaje" },
   { t: "Reservar almuerzo para seis en La Casa del Mundo, sábado 16. Pregunten desde qué hora sirven y si aceptan tarjeta", done: false, sec: "planes" },
   { t: "Reservar el tour al Rostro Maya del domingo 17, que recoja en Panajachel y los deje en San Juan", done: false, sec: "planes" },
-  { t: "12 o 13 de enero: revisar otra vez la alerta de seguridad, las obras y el pronóstico", done: false, sec: "planes" },
+  { t: "12 o 13 de enero: revisar otra vez la alerta de seguridad, si prorrogaron el estado de sitio, las obras y el pronóstico", done: false, sec: "planes" },
   { t: "Noche de fiesta: viernes 15 en Panajachel", done: true, sec: "grupo" },
   { t: "Antigua: no van. Del aeropuerto, directo al lago", done: true, sec: "grupo" },
   { t: "Grupo final: Jaime, Ariel, Angel, Nicole, Jenny y Milton", done: true, sec: "grupo" }
@@ -206,13 +206,14 @@ const DAYS = [
   {
     date: "2027-01-14", dow: "Jue", title: "Salida a Guatemala",
     places: [],
-    ask: "¿Dónde dormimos seguros cerca del aeropuerto La Aurora?",
+    ask: "¿Cómo está hoy el paso por Las Chinamas–Valle Nuevo?",
     ojo: [
       "Capital: el 5 de diciembre la Embajada de EE. UU. alertó de posibles ataques de la MS-13 en bares y discotecas de las zonas 4, 9, 10 y 16. No sabemos si sigue vigente: esa noche no salgan.",
       "Papeles: descarguen la reserva del hospedaje con la dirección, porque la pueden pedir en la frontera. Y la autorización del dueño del carro, en original.",
       "Frontera: no cambien dinero ni entreguen papeles a gente en la calle. Solo ventanillas oficiales.",
       "Policías falsos: si los paran y algo no cuadra, pidan ir a la estación más cercana. No los sigan a una calle apartada.",
-      "Carretera (Reino Unido, 18 dic): ha habido asaltos armados en casi todas las rutas turísticas. Aconseja vías principales, no viajar de noche cerca de fronteras y no resistirse. Si pueden, salgan antes de las 2.",
+      "Carretera (Reino Unido, 18 dic): ha habido asaltos armados en casi todas las rutas turísticas. Aconseja vías principales, no viajar de noche cerca de fronteras y no resistirse. Si Jenny y Milton llegan a la 1:30, salgan de una vez, sin esperar a las 2.",
+      "Estado de sitio en Escuintla, Zacapa, Izabal y dos municipios del departamento de San Marcos (Ixchiguán y Tajumulco): 30 días desde el 14 de diciembre. La ruta no pasa por ahí: si Waze los manda por Escuintla, no la tomen. San Marcos La Laguna, en el lago, es otro lugar.",
       "Ladrones en moto: asaltan a conductores en semáforos y en colas de tráfico de la capital; el 1 de diciembre hubo un caso a plena luz del día. Vidrios arriba y celulares abajo, también el de Waze al parar.",
       "Salidas en la capital: una turista salvadoreña contó en diciembre que le robaron en la zona 1 mientras esperaba un Uber en la calle. Si piden uno, espérenlo adentro.",
       "Gasolineras y cajeros: son puntos de robo. Carguen gasolina en Santa Tecla y saquen dinero solo dentro de un banco."
@@ -256,8 +257,8 @@ const DAYS = [
     ],
     eat: "Desayuno en el hospedaje, almuerzo en Tecpán y cena cerca de la casa, antes de bailar.",
     ev: [
-      ["5:15 am", "Jaime sale solo al aeropuerto", "Los demás siguen durmiendo. El vuelo de Ariel (Avianca AV655) aterriza a las 5:50 am; después pasa migración y recoge maletas.", [], "A esa hora está oscuro: directo, con seguros puestos y Waze. Entren al parqueo oficial del aeropuerto, no esperen en la calle."],
-      ["~7:00 am", "Jaime y Ariel regresan al hospedaje", "La hora depende de migración y maletas. Descansan un rato: los dos vienen desvelados.", ["rest"], "Ariel se identifica en recepción con su pasaporte o DUI: confirmen antes con la anfitriona que puede hacerlo a esa hora. Directo, sin paradas en la ciudad."],
+      ["5:40 am", "Jaime sale solo al aeropuerto", "Queda a unos 5 min en carro. Los demás siguen durmiendo. El vuelo de Ariel (Avianca AV655) aterriza a las 5:50 am. Trae solo equipaje de mano: pasa migración y sale. Antes de salir, revisen si el vuelo viene a tiempo.", [], "A esa hora está oscuro: directo, con seguros puestos y Waze. Entren al parqueo oficial del aeropuerto, no esperen en la calle. Ariel espera adentro hasta que Jaime llegue."],
+      ["6:30–7:00 am", "Jaime y Ariel regresan al hospedaje", "La hora depende de la fila en migración. Entren sin ruido: el edificio pide silencio hasta las 7. Descansan un rato: los dos vienen desvelados.", ["rest"], "Ariel se identifica en recepción con su pasaporte o DUI: confirmen antes con la anfitriona que puede hacerlo a esa hora. Directo, sin paradas en la ciudad."],
       ["9:00 am", "Desayuno en el hospedaje y maletas", "Compren algo el jueves antes de salir o pidan a domicilio.", []],
       ["10:00 am", "Check-out y salida al lago", "Dejen el apartamento vacío antes de las 11 am: después cobran una tarifa extra de limpieza. Panamericana (CA-1) → Tecpán → Los Encuentros → Sololá → Panajachel: 3 a 4 h, ya sin la hora pico de Chimaltenango.", ["warn"], "Que empiece manejando Angel, para que Jaime descanse."],
       ["~12:00 pm", "Almuerzo en Tecpán", "Unos 45 min.", [], "Restaurante con parqueo vigilado. No dejen maletas a la vista."],
@@ -324,7 +325,7 @@ const DAYS = [
     ask: "¿Cuánto se tarda hoy de La Aurora a la frontera Valle Nuevo–Las Chinamas?",
     ojo: [
       "Camioneta con maletas: no la dejen sola en la parada de Tecpán. Uno se queda, o parqueen donde la vean.",
-      "Aeropuerto: Ariel espera adentro, con sus maletas a la vista. Nada de cajeros ni taxis afuera.",
+      "Aeropuerto: Ariel espera adentro, con su equipaje a la vista. Nada de cajeros ni taxis afuera.",
       "Carretera (Reino Unido, 18 dic): eviten viajar de noche cerca de la frontera. Salgan de La Aurora a las 2:15, sin alargar la despedida.",
       "Semáforos y colas en la capital: vidrios arriba y celulares abajo, por los ladrones en moto.",
       "Frontera: nada de cambistas ni tramitadores en la calle."
@@ -341,7 +342,7 @@ const DAYS = [
       ["7:30 am", "Desayuno y cargar la camioneta", "Sin madrugar: la salida es a las 9.", [], "Carguen en la mañana, no la noche anterior."],
       ["9:00 am", "Salida del lago", "De 3 a 4 h hasta el aeropuerto, ya pasada la hora pico de Chimaltenango.", ["warn"], "Revisen @ProvialOficial antes de salir. Si hay bloqueo en Los Encuentros, salgan antes."],
       ["~11:00 am", "Almuerzo temprano en Tecpán", "Máximo 45 min, para llegar con margen.", [], "Restaurante con parqueo vigilado."],
-      ["2:00 pm", "Dejar a Ariel en La Aurora", "Su vuelo Avianca AV654 sale a las 8:00 pm. Pregunten a Avianca desde qué hora reciben maletas.", [], "Déjenla en el área de salidas. De ahí, directo a la carretera."],
+      ["2:00 pm", "Dejar a Ariel en La Aurora", "Su vuelo Avianca AV654 sale a las 8:00 pm. Lleva solo equipaje de mano. Que haga antes el check-in en línea.", [], "Déjenla en el área de salidas. De ahí, directo a la carretera."],
       ["2:15 pm", "Salida a la frontera Valle Nuevo–Las Chinamas", "121 km, unas 2 h y media sin tráfico, por Barberena y Jalpatagua. Salir antes de las 3 ayuda a evitar la cola de la tarde.", ["warn"], "Paren solo en gasolineras grandes. No se detengan si alguien les hace señas."],
       ["~5:00 pm", "Cruzar la frontera", "Lleven hecho el prechequeo migratorio. Tiempo en la fila: Dato no disponible.", ["warn"], "Documentos a mano y dinero guardado."],
       ["~8:00 pm", "Llegar a Santa Tecla", "106 km desde la frontera, cerca de 1 h 40 sin tráfico. Oscurece cerca de las 6: casi todo este tramo es de noche.", ["warn"], "Directo y sin paradas, con Waze y ubicación en vivo. Si a las 3 pm no han salido de la capital, llegarán después de las 8:30."],
@@ -355,7 +356,7 @@ const DAYS = [
    Un ánimo sin planes ese día no se muestra. safe = nota de seguridad para ese plan */
 const MOODS = [
   { id: "tranqui", name: "Tranquilos", plans: [
-    { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: Jaime sale al aeropuerto a las 5:15 am y todos viajan al lago a las 10.", 16: "8:30 pm: el domingo los recogen a las 4 am.", 17: "8:30 pm: el lunes es día de carretera." } },
+    { t: "Dormir temprano", n: "Descansen, sobre todo los que manejan.", on: { 14: "En la noche: Jaime sale al aeropuerto a las 5:40 am y todos viajan al lago a las 10.", 16: "8:30 pm: el domingo los recogen a las 4 am.", 17: "8:30 pm: el lunes es día de carretera." } },
     { t: "Desayuno largo sin alarma", n: "Cocinar en la casa o desayunar en Calle Santander.", on: { 17: "En la mañana, si deciden no ir al Rostro Maya." } },
     { t: "Tarde de descanso en la casa", n: "Con snacks del súper. Cero carro, cero lancha.", on: { 15: "3:15 a 6:00 pm, antes de la fiesta. Es el plan del día.", 16: "1:30 a 5:30 pm. Es el plan del día.", 17: "1:45 a 4:30 pm. Es el plan del día." } },
     { t: "Compras de artesanías en Calle Santander", n: "Regateen con amabilidad; precios en Tips › Precios útiles.", on: { 16: "En la tarde, antes de cenar.", 17: "4:30 pm: última oportunidad para los recuerdos." } },
@@ -617,6 +618,7 @@ const VOTES = [
 
 /* Fuentes de la investigación */
 const SOURCES = [
+  ["Prensa Libre: estado de sitio en Zacapa, Izabal, Escuintla y dos municipios de San Marcos (17 dic 2026)", "https://www.prensalibre.com/guatemala/justicia/congreso-ratifica-prorroga-del-estado-de-sitio-en-zacapa-e-izabal-y-su-ampliacion-a-escuintla-y-dos-municipios-de-san-marcos-breaking/"],
   ["TikTok: cómo operan los ladrones en moto en la capital (4 dic 2026)", "https://www.tiktok.com/@chirmolpoliticogt/video/7715662264593812757"],
   ["TikTok: robo a una turista salvadoreña en la zona 1 (15 dic 2026)", "https://www.tiktok.com/@quetzaltv_gt/video/7719550279699401992"],
   ["TikTok: cobro de Q125 por un tuk-tuk en Panajachel (12 dic 2026)", "https://www.tiktok.com/@vivaguate75/video/7718473802849553694"],
